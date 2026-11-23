@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>Lecture 19</title>
+<!--Generated on Mon Nov 23 16:34:36 2026 by LaTeXML (version 0.8.8) http://dlmf.nist.gov/LaTeXML/.-->
+<!--Document created on November 23, 2026.-->
+
+<link rel="stylesheet" href="LaTeXML.css" type="text/css">
+<link rel="stylesheet" href="ltx-book.css" type="text/css">
+<link rel="stylesheet" href="ltx-listings.css" type="text/css">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="stylesheet" href="lectures.css" type="text/css">
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="ltx_page_main">
+<div class="ltx_page_content">
+<article class="ltx_document ltx_authors_1line"><section id="Ch0.Sx10" class="ltx_section"><div class="ltx_logical-block"><div id="Ch0.Sx10.p2" class="ltx_para"><p class="ltx_p ltx_align_center"><span class="ltx_text ltx_font_smallcaps" style="font-size:120%;">Lecture 19</span></p>
+<p class="ltx_p ltx_align_center"><span class="ltx_text ltx_font_bold" style="font-size:207%;">Stability and Accuracy</span></p>
+</div>
+    
+</div>
+</section>
+<section id="Ch0.Sx11" class="ltx_section">
+<h3 class="ltx_title ltx_title_section">Defining stability</h3>
+
+<div id="Ch0.Sx11.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Consider an initial value problem</p>
+<table id="Ch0.Ex276" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex276.m1" class="ltx_Math" alttext="\begin{cases}y^{\prime}=f(t,y),\\
+y(0)=y_{0}.\end{cases}" display="block"><mrow><mo>{</mo><mtable columnspacing="5pt" displaystyle="true" rowspacing="0pt"><mtr><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><msup><mi>y</mi><mo>′</mo></msup><mo>=</mo><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><mo>,</mo></mrow></mtd><mtd></mtd></mtr><mtr><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><mi>y</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><msub><mi>y</mi><mn>0</mn></msub></mrow><mo lspace="0em">.</mo></mrow></mtd><mtd></mtd></mtr></mtable></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(1)</span></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx11.p2" class="ltx_para ltx_noindent">
+<p class="ltx_p">We have learned two methods for solving this problem numerically:</p>
+<table id="Ch0.Ex277" class="ltx_equationgroup ltx_eqn_table">
+
+<tbody id="Ch0.Ex277X"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex277X.m2" class="ltx_Math" alttext="\displaystyle y_{k+1}-\Delta t\,f(t_{k+1},y_{k+1})=y_{k}" display="inline"><mrow><mrow><msub><mi>y</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo lspace="0.170em">⁢</mo><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>y</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow></mrow></mrow><mo>=</mo><msub><mi>y</mi><mi>k</mi></msub></mrow></math></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex277X.m4" class="ltx_Math" alttext="\displaystyle\text{Backward Euler}," display="inline"><mrow><mtext>Backward Euler</mtext><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex277Xa"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex277Xa.m2" class="ltx_Math" alttext="\displaystyle y_{k+1}=y_{k}+\Delta t\,f(t_{k},y_{k})" display="inline"><mrow><msub><mi>y</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mrow><msub><mi>y</mi><mi>k</mi></msub><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo lspace="0.170em">⁢</mo><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mi>k</mi></msub><mo>,</mo><msub><mi>y</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow></mrow></mrow></mrow></math></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex277Xa.m4" class="ltx_Math" alttext="\displaystyle\text{Forward Euler}." display="inline"><mrow><mtext>Forward Euler</mtext><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx11.p3" class="ltx_para ltx_noindent">
+<p class="ltx_p">Last time we saw:</p>
+<ul id="Ch0.Sx11.I38" class="ltx_itemize">
+<li id="Ch0.Sx11.I38.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch0.Sx11.I38.i1.p1" class="ltx_para">
+<p class="ltx_p">Forward and Backward Euler methods are both first-order accurate.</p>
+</div>
+</li>
+<li id="Ch0.Sx11.I38.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch0.Sx11.I38.i2.p1" class="ltx_para">
+<p class="ltx_p">Backward Euler is way slower than Forward Euler.</p>
+</div>
+</li>
+<li id="Ch0.Sx11.I38.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span> 
+<div id="Ch0.Sx11.I38.i3.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">But Backward Euler appears more “stable” than Forward Euler in
+that BE can run with any step sizes, while FE requires the step size
+to be small for certain problems.</p>
+</div>
+</li>
+</ul>
+</div>
+<div id="lecture19.Thmtheorem1" class="ltx_theorem ltx_theorem_definition">
+<h6 class="ltx_title ltx_runin ltx_title_theorem">
+<span class="ltx_tag ltx_tag_theorem"><span class="ltx_text ltx_font_bold">Definition 19.1</span></span><span class="ltx_text ltx_font_bold"> </span>(Stability)<span class="ltx_text ltx_font_bold">.</span>
+</h6>
+<div id="lecture19.Thmtheorem1.p1" class="ltx_para">
+<p class="ltx_p">A method (for IVP) is stable if it
+exhibits no exponential growth when the true solution does not.</p>
+</div>
+</div>
+<div id="Ch0.Sx11.p4" class="ltx_para ltx_noindent">
+<p class="ltx_p">To study stability, we use the model ODE</p>
+<table id="Ch0.Ex278" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex278.m1" class="ltx_Math" alttext="\frac{dy}{dt}=\lambda y\quad\Longleftrightarrow\quad y_{\mathrm{true}}=y_{0}e^%
+{\lambda t}." display="block"><mrow><mrow><mrow><mfrac><mrow><mi>d</mi><mo>⁢</mo><mi>y</mi></mrow><mrow><mi>d</mi><mo>⁢</mo><mi>t</mi></mrow></mfrac><mo>=</mo><mrow><mrow><mi>λ</mi><mo>⁢</mo><mi>y</mi></mrow><mspace width="1em"></mspace><mo stretchy="false">⟺</mo></mrow></mrow><mspace width="1em"></mspace><mrow><msub><mi>y</mi><mi>true</mi></msub><mo>=</mo><mrow><msub><mi>y</mi><mn>0</mn></msub><mo>⁢</mo><msup><mi>e</mi><mrow><mi>λ</mi><mo>⁢</mo><mi>t</mi></mrow></msup></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(1)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Thus, if <math id="Ch0.Sx11.p4.m1" class="ltx_Math" alttext="\lambda&gt;0" display="inline"><mrow><mi>λ</mi><mo>&gt;</mo><mn>0</mn></mrow></math>, the solution grows exponentially in time. We are
+interested in the opposite scenario, and hence we assume, for the model
+problem, that <math id="Ch0.Sx11.p4.m2" class="ltx_Math" alttext="\lambda\leq 0" display="inline"><mrow><mi>λ</mi><mo>≤</mo><mn>0</mn></mrow></math>.</p>
+</div>
+<section id="Ch0.Sx11.SSx1" class="ltx_subsection">
+<h4 class="ltx_title ltx_title_subsection">Stability analysis of Forward Euler</h4>
+
+<div id="Ch0.Sx11.SSx1.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Apply FE to the test problem (1):</p>
+<table id="Ch0.Ex279" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex279.m1" class="ltx_Math" alttext="\frac{y_{n+1}-y_{n}}{\Delta t}=\lambda y_{n}," display="block"><mrow><mrow><mfrac><mrow><msub><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>y</mi><mi>n</mi></msub></mrow><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow></mfrac><mo>=</mo><mrow><mi>λ</mi><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<table id="Ch0.Ex280" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex280.m1" class="ltx_Math" alttext="y_{n+1}=y_{n}+\Delta t\lambda y_{n}=(1+\Delta t\lambda)y_{n}." display="block"><mrow><mrow><msub><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><mi>λ</mi><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow><mo>=</mo><mrow><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><mi>λ</mi></mrow></mrow><mo stretchy="false">)</mo></mrow><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">For this <math id="Ch0.Sx11.SSx1.p1.m1" class="ltx_Math" alttext="\{y_{n}\}" display="inline"><mrow><mo stretchy="false">{</mo><msub><mi>y</mi><mi>n</mi></msub><mo stretchy="false">}</mo></mrow></math> to be non-growing, the following must hold:</p>
+<table id="Ch0.Ex281" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex281.m1" class="ltx_Math" alttext="\lvert 1+\Delta t\lambda\rvert\leq 1." display="block"><mrow><mrow><mrow><mo stretchy="false">|</mo><mrow><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><mi>λ</mi></mrow></mrow><mo stretchy="false">|</mo></mrow><mo>≤</mo><mn>1</mn></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(2)</span></td>
+</tr></tbody>
+</table>
+<table id="Ch0.Ex282" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex282.m1" class="ltx_Math" alttext="-1\leq 1+\Delta t\lambda\leq 1." display="block"><mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow><mo>≤</mo><mrow><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><mi>λ</mi></mrow></mrow><mo>≤</mo><mn>1</mn></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">The inequality <math id="Ch0.Sx11.SSx1.p1.m2" class="ltx_Math" alttext="1+\Delta t\lambda\leq 1" display="inline"><mrow><mrow><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><mi>λ</mi></mrow></mrow><mo>≤</mo><mn>1</mn></mrow></math> is true as long as <math id="Ch0.Sx11.SSx1.p1.m3" class="ltx_Math" alttext="\lambda&lt;0" display="inline"><mrow><mi>λ</mi><mo>&lt;</mo><mn>0</mn></mrow></math>
+and <math id="Ch0.Sx11.SSx1.p1.m4" class="ltx_Math" alttext="\Delta t&gt;0" display="inline"><mrow><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mo>&gt;</mo><mn>0</mn></mrow></math>.</p>
+</div>
+<div id="Ch0.Sx11.SSx1.p2" class="ltx_para ltx_noindent">
+<p class="ltx_p">For <math id="Ch0.Sx11.SSx1.p2.m1" class="ltx_Math" alttext="1+\Delta t\lambda\geq-1" display="inline"><mrow><mrow><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><mi>λ</mi></mrow></mrow><mo>≥</mo><mrow><mo>−</mo><mn>1</mn></mrow></mrow></math>,</p>
+<table id="Ch0.Ex283" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex283.m1" class="ltx_Math" alttext="\Delta t\lambda\geq-2,\qquad\Delta t\leq\frac{-2}{\lambda}." display="block"><mrow><mrow><mrow><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><mi>λ</mi></mrow><mo>≥</mo><mrow><mo>−</mo><mn>2</mn></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mo>≤</mo><mfrac><mrow><mo>−</mo><mn>2</mn></mrow><mi>λ</mi></mfrac></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">This is the condition for a non-growing sequence and the condition for
+stability. Forward Euler is <em class="ltx_emph ltx_font_italic">conditionally stable</em>.</p>
+</div>
+</section>
+<section id="Ch0.Sx11.SSx2" class="ltx_subsection">
+<h4 class="ltx_title ltx_title_subsection">Stability analysis for Backward Euler</h4>
+
+<div id="Ch0.Sx11.SSx2.p1" class="ltx_para ltx_noindent">
+<table id="Ch0.Ex284" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex284.m1" class="ltx_Math" alttext="\frac{dy}{dt}=\lambda y,\qquad\frac{y_{n}-y_{n-1}}{\Delta t}=\lambda y_{n}," display="block"><mrow><mrow><mrow><mfrac><mrow><mi>d</mi><mo>⁢</mo><mi>y</mi></mrow><mrow><mi>d</mi><mo>⁢</mo><mi>t</mi></mrow></mfrac><mo>=</mo><mrow><mi>λ</mi><mo>⁢</mo><mi>y</mi></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mfrac><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>−</mo><msub><mi>y</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow></mfrac><mo>=</mo><mrow><mi>λ</mi><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<table id="Ch0.Ex285" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex285.m1" class="ltx_Math" alttext="y_{n}-y_{n-1}=\Delta t\lambda y_{n},\qquad(1-\Delta t\lambda)y_{n}=y_{n-1},%
+\qquad y_{n}=\frac{1}{1-\Delta t\lambda}y_{n-1}." display="block"><mrow><mrow><mrow><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>−</mo><msub><mi>y</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><mo>=</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><mi>λ</mi><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mrow><mrow><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><mi>λ</mi></mrow></mrow><mo stretchy="false">)</mo></mrow><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow><mo>=</mo><msub><mi>y</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><mo rspace="2.167em">,</mo><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>=</mo><mrow><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><mi>λ</mi></mrow></mrow></mfrac><mo>⁢</mo><msub><mi>y</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">For the sequence to be non-growing, the following needs to hold:</p>
+<table id="Ch0.Ex286" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex286.m1" class="ltx_Math" alttext="\left|\frac{1}{1-\Delta t\lambda}\right|\leq 1,\qquad\lvert 1-\Delta t\lambda%
+\rvert\geq 1." display="block"><mrow><mrow><mrow><mrow><mo>|</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><mi>λ</mi></mrow></mrow></mfrac><mo>|</mo></mrow><mo>≤</mo><mn>1</mn></mrow><mo rspace="2.167em">,</mo><mrow><mrow><mo stretchy="false">|</mo><mrow><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><mi>λ</mi></mrow></mrow><mo stretchy="false">|</mo></mrow><mo>≥</mo><mn>1</mn></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Note that <math id="Ch0.Sx11.SSx2.p1.m1" class="ltx_Math" alttext="\lambda&lt;0" display="inline"><mrow><mi>λ</mi><mo>&lt;</mo><mn>0</mn></mrow></math> and <math id="Ch0.Sx11.SSx2.p1.m2" class="ltx_Math" alttext="\Delta t&gt;0" display="inline"><mrow><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mo>&gt;</mo><mn>0</mn></mrow></math>. The last inequality is always true.
+The sequence <math id="Ch0.Sx11.SSx2.p1.m3" class="ltx_Math" alttext="\{y_{n}\}" display="inline"><mrow><mo stretchy="false">{</mo><msub><mi>y</mi><mi>n</mi></msub><mo stretchy="false">}</mo></mrow></math> is always non-growing, no matter what <math id="Ch0.Sx11.SSx2.p1.m4" class="ltx_Math" alttext="\Delta t" display="inline"><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow></math> is
+(<math id="Ch0.Sx11.SSx2.p1.m5" class="ltx_Math" alttext="\Delta t&gt;0" display="inline"><mrow><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mo>&gt;</mo><mn>0</mn></mrow></math> by default). The stability of BE requires no special condition.
+BE is <em class="ltx_emph ltx_font_italic">unconditionally stable</em>.</p>
+</div>
+</section>
+</section>
+<section id="Ch0.Sx12" class="ltx_section">
+<h3 class="ltx_title ltx_title_section">Accuracy</h3>
+
+<div id="Ch0.Sx12.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">In order to quantify the accuracy of any given numerical method, we need a definition of the errors from the method. For numerical methods for solving the initial value problems of ODEs, a common definition is the following,</p>
+<table id="Ch0.Ex287" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex287.m1" class="ltx_Math" alttext="\mathrm{Err}=\max_{1\leq i\leq n}\left|y_{\mathrm{true}}(t_{i})-y_{i}\right|." display="block"><mrow><mrow><mi>Err</mi><mo>=</mo><mrow><munder><mi>max</mi><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mi>n</mi></mrow></munder><mo>⁡</mo><mrow><mo>|</mo><mrow><mrow><msub><mi>y</mi><mi>true</mi></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow></mrow><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub></mrow><mo>|</mo></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<svg id="Ch0.Sx12.p1.pic1" class="ltx_picture ltx_centering" height="140.32" overflow="visible" version="1.1" width="295.83"><g fill="#000000" stroke="#000000" stroke-width="0.4pt" transform="translate(0,140.32) matrix(1 0 0 -1 0 0) translate(12.09,0) translate(0,10.12)"><path d="M -11.81 0 L 282.91 0" style="fill:none"></path><g stroke-dasharray="none" stroke-dashoffset="0.0pt" stroke-linecap="round" stroke-linejoin="round" transform="matrix(1.0 0.0 0.0 1.0 283.19 0)"><path d="M -2.88 3.32 C -2.35 1.33 -1.18 0.39 0 0 C -1.18 -0.39 -2.35 -1.33 -2.88 -3.32" style="fill:none"></path></g><path d="M 0 -9.84 L 0 129.37" style="fill:none"></path><g stroke-dasharray="none" stroke-dashoffset="0.0pt" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.0 1.0 -1.0 0.0 0 129.64)"><path d="M -2.88 3.32 C -2.35 1.33 -1.18 0.39 0 0 C -1.18 -0.39 -2.35 -1.33 -2.88 -3.32" style="fill:none"></path></g><g stroke-width="0.8pt"><path d="M 0 21.65 C 0 21.65 24.08 21.61 39.37 22.83 C 54.66 24.06 63.45 24.74 78.74 27.95 C 94.03 31.16 102.82 34.25 118.11 39.37 C 133.41 44.49 142.19 47.07 157.48 54.33 C 172.78 61.6 181.56 66.68 196.85 76.77 C 212.15 86.87 236.22 106.3 236.22 106.3" style="fill:none"></path></g><path d="M 0 21.65 M 2.21 21.65 C 2.21 22.88 1.22 23.87 0 23.87 C -1.22 23.87 -2.21 22.88 -2.21 21.65 C -2.21 20.43 -1.22 19.44 0 19.44 C 1.22 19.44 2.21 20.43 2.21 21.65 Z M 0 21.65" style="stroke:none"></path><path d="M 39.37 22.83 M 41.58 22.83 C 41.58 24.06 40.59 25.05 39.37 25.05 C 38.15 25.05 37.16 24.06 37.16 22.83 C 37.16 21.61 38.15 20.62 39.37 20.62 C 40.59 20.62 41.58 21.61 41.58 22.83 Z M 39.37 22.83" style="stroke:none"></path><path d="M 39.37 24.96 L 39.37 28.19" style="fill:none"></path><g stroke-dasharray="none" stroke-dashoffset="0.0pt" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.0 -1.0 1.0 0.0 39.37 24.69)"><path d="M -2.88 3.32 C -2.35 1.33 -1.18 0.39 0 0 C -1.18 -0.39 -2.35 -1.33 -2.88 -3.32" style="fill:none"></path></g><g stroke-dasharray="none" stroke-dashoffset="0.0pt" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.0 1.0 -1.0 0.0 39.37 28.46)"><path d="M -2.88 3.32 C -2.35 1.33 -1.18 0.39 0 0 C -1.18 -0.39 -2.35 -1.33 -2.88 -3.32" style="fill:none"></path></g><path d="M 39.37 28.74 M 41.03 28.74 C 41.03 29.66 40.29 30.4 39.37 30.4 C 38.45 30.4 37.71 29.66 37.71 28.74 C 37.71 27.82 38.45 27.08 39.37 27.08 C 40.29 27.08 41.03 27.82 41.03 28.74 Z M 39.37 28.74" style="stroke:none"></path><path d="M 78.74 27.95 M 80.95 27.95 C 80.95 29.18 79.96 30.17 78.74 30.17 C 77.52 30.17 76.53 29.18 76.53 27.95 C 76.53 26.73 77.52 25.74 78.74 25.74 C 79.96 25.74 80.95 26.73 80.95 27.95 Z M 78.74 27.95" style="stroke:none"></path><path d="M 78.74 30.08 L 78.74 37.64" style="fill:none"></path><g stroke-dasharray="none" stroke-dashoffset="0.0pt" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.0 -1.0 1.0 0.0 78.74 29.8)"><path d="M -2.88 3.32 C -2.35 1.33 -1.18 0.39 0 0 C -1.18 -0.39 -2.35 -1.33 -2.88 -3.32" style="fill:none"></path></g><g stroke-dasharray="none" stroke-dashoffset="0.0pt" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.0 1.0 -1.0 0.0 78.74 37.91)"><path d="M -2.88 3.32 C -2.35 1.33 -1.18 0.39 0 0 C -1.18 -0.39 -2.35 -1.33 -2.88 -3.32" style="fill:none"></path></g><path d="M 78.74 38.19 M 80.4 38.19 C 80.4 39.11 79.66 39.85 78.74 39.85 C 77.82 39.85 77.08 39.11 77.08 38.19 C 77.08 37.27 77.82 36.53 78.74 36.53 C 79.66 36.53 80.4 37.27 80.4 38.19 Z M 78.74 38.19" style="stroke:none"></path><path d="M 118.11 39.37 M 120.32 39.37 C 120.32 40.59 119.33 41.58 118.11 41.58 C 116.89 41.58 115.9 40.59 115.9 39.37 C 115.9 38.15 116.89 37.16 118.11 37.16 C 119.33 37.16 120.32 38.15 120.32 39.37 Z M 118.11 39.37" style="stroke:none"></path><path d="M 118.11 41.5 L 118.11 53.78" style="fill:none"></path><g stroke-dasharray="none" stroke-dashoffset="0.0pt" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.0 -1.0 1.0 0.0 118.11 41.22)"><path d="M -2.88 3.32 C -2.35 1.33 -1.18 0.39 0 0 C -1.18 -0.39 -2.35 -1.33 -2.88 -3.32" style="fill:none"></path></g><g stroke-dasharray="none" stroke-dashoffset="0.0pt" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.0 1.0 -1.0 0.0 118.11 54.05)"><path d="M -2.88 3.32 C -2.35 1.33 -1.18 0.39 0 0 C -1.18 -0.39 -2.35 -1.33 -2.88 -3.32" style="fill:none"></path></g><path d="M 118.11 54.33 M 119.77 54.33 C 119.77 55.25 119.03 55.99 118.11 55.99 C 117.19 55.99 116.45 55.25 116.45 54.33 C 116.45 53.41 117.19 52.67 118.11 52.67 C 119.03 52.67 119.77 53.41 119.77 54.33 Z M 118.11 54.33" style="stroke:none"></path><path d="M 157.48 54.33 M 159.69 54.33 C 159.69 55.55 158.7 56.54 157.48 56.54 C 156.26 56.54 155.27 55.55 155.27 54.33 C 155.27 53.11 156.26 52.12 157.48 52.12 C 158.7 52.12 159.69 53.11 159.69 54.33 Z M 157.48 54.33" style="stroke:none"></path><path d="M 157.48 56.46 L 157.48 76.61" style="fill:none"></path><g stroke-dasharray="none" stroke-dashoffset="0.0pt" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.0 -1.0 1.0 0.0 157.48 56.18)"><path d="M -2.88 3.32 C -2.35 1.33 -1.18 0.39 0 0 C -1.18 -0.39 -2.35 -1.33 -2.88 -3.32" style="fill:none"></path></g><g stroke-dasharray="none" stroke-dashoffset="0.0pt" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.0 1.0 -1.0 0.0 157.48 76.89)"><path d="M -2.88 3.32 C -2.35 1.33 -1.18 0.39 0 0 C -1.18 -0.39 -2.35 -1.33 -2.88 -3.32" style="fill:none"></path></g><path d="M 157.48 77.17 M 159.14 77.17 C 159.14 78.08 158.4 78.83 157.48 78.83 C 156.56 78.83 155.82 78.08 155.82 77.17 C 155.82 76.25 156.56 75.51 157.48 75.51 C 158.4 75.51 159.14 76.25 159.14 77.17 Z M 157.48 77.17" style="stroke:none"></path><path d="M 196.85 76.77 M 199.06 76.77 C 199.06 77.99 198.07 78.99 196.85 78.99 C 195.63 78.99 194.64 77.99 194.64 76.77 C 194.64 75.55 195.63 74.56 196.85 74.56 C 198.07 74.56 199.06 75.55 199.06 76.77 Z M 196.85 76.77" style="stroke:none"></path><path d="M 196.85 78.9 L 196.85 106.14" style="fill:none"></path><g stroke-dasharray="none" stroke-dashoffset="0.0pt" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.0 -1.0 1.0 0.0 196.85 78.62)"><path d="M -2.88 3.32 C -2.35 1.33 -1.18 0.39 0 0 C -1.18 -0.39 -2.35 -1.33 -2.88 -3.32" style="fill:none"></path></g><g stroke-dasharray="none" stroke-dashoffset="0.0pt" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.0 1.0 -1.0 0.0 196.85 106.42)"><path d="M -2.88 3.32 C -2.35 1.33 -1.18 0.39 0 0 C -1.18 -0.39 -2.35 -1.33 -2.88 -3.32" style="fill:none"></path></g><path d="M 196.85 106.69 M 198.51 106.69 C 198.51 107.61 197.77 108.35 196.85 108.35 C 195.93 108.35 195.19 107.61 195.19 106.69 C 195.19 105.78 195.93 105.03 196.85 105.03 C 197.77 105.03 198.51 105.78 198.51 106.69 Z M 196.85 106.69" style="stroke:none"></path></g></svg>
+</div>
+<div id="Ch0.Sx12.p2" class="ltx_para ltx_noindent">
+<p class="ltx_p">We will not get into the depth of error analysis for the numerical methods studied in the course. Here is a <span class="ltx_text ltx_font_italic">rule of thumb</span>: the accuracy of the numerical methods (for IVPs) is the same
+as the accuracy of the underlying difference formula.
+Since both the Forward Difference and Backward Difference formulas for the first-order derivative are only first-order accurate,
+the Forward and Backward Euler methods, which are based on the Forward Difference and Backward Difference formulas, respectively, are also first-order accurate, i.e.,</p>
+<table id="Ch0.Ex288" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex288.m1" class="ltx_Math" alttext="\mathrm{Err}=O(\Delta t)." display="block"><mrow><mrow><mi>Err</mi><mo>=</mo><mrow><mi>O</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx12.p3" class="ltx_para ltx_noindent">
+<p class="ltx_p">Below is a table summarizing the comparision between the Forward Euler and Backward Euler methods:</p>
+<table class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle">
+<tbody class="ltx_tbody">
+<tr class="ltx_tr">
+<th class="ltx_td ltx_th ltx_th_row ltx_border_t"></th>
+<td class="ltx_td ltx_align_center ltx_border_t">FE</td>
+<td class="ltx_td ltx_align_center ltx_border_t">BE</td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_t">Implement.</th>
+<td class="ltx_td ltx_align_center ltx_border_t">Easy</td>
+<td class="ltx_td ltx_align_center ltx_border_t">Harder</td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_t">Speed</th>
+<td class="ltx_td ltx_align_center ltx_border_t">Fast</td>
+<td class="ltx_td ltx_align_center ltx_border_t">Slower</td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_t">Accuracy</th>
+<td class="ltx_td ltx_align_center ltx_border_t"><math id="Ch0.Sx12.p3.m1" class="ltx_Math" alttext="O(\Delta t)" display="inline"><mrow><mi>O</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow></mrow></math></td>
+<td class="ltx_td ltx_align_center ltx_border_t"><math id="Ch0.Sx12.p3.m2" class="ltx_Math" alttext="O(\Delta t)" display="inline"><mrow><mi>O</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow></mrow></math></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_b ltx_border_t">Stability</th>
+<td class="ltx_td ltx_align_center ltx_border_b ltx_border_t">Conditionally stable</td>
+<td class="ltx_td ltx_align_center ltx_border_b ltx_border_t">Unconditionally stable</td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="Ch0.Sx12.SSx1" class="ltx_subsection">
+<h4 class="ltx_title ltx_title_subsection">Example</h4>
+
+<div id="Ch0.Sx12.SSx1.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">For the initial value problem</p>
+<table id="Ch0.Ex289" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex289.m1" class="ltx_Math" alttext="y^{\prime}=-1000y,\qquad 0\leq t\leq 2,\qquad y(0)=1," display="block"><mrow><mrow><mrow><mrow><msup><mi>y</mi><mo>′</mo></msup><mo>=</mo><mrow><mo>−</mo><mrow><mn>1000</mn><mo>⁢</mo><mi>y</mi></mrow></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>2</mn></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mrow><mi>y</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>1</mn></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">which method has advantage here, and why?</p>
+</div>
+<div class="ltx_proof">
+<h6 class="ltx_title ltx_runin ltx_font_italic ltx_title_proof">Solution.</h6>
+<div id="Ch0.Sx12.SSx1.p2" class="ltx_para">
+<p class="ltx_p">Here, <math id="Ch0.Sx12.SSx1.p2.m1" class="ltx_Math" alttext="\lambda=-1000" display="inline"><mrow><mi>λ</mi><mo>=</mo><mrow><mo>−</mo><mn>1000</mn></mrow></mrow></math>. Stability condition for FE:</p>
+<table id="Ch0.Ex290" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex290.m1" class="ltx_Math" alttext="\Delta t\leq\frac{-2}{\lambda}=\frac{2}{1000}=0.002=\frac{1}{500}." display="block"><mrow><mrow><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mo>≤</mo><mfrac><mrow><mo>−</mo><mn>2</mn></mrow><mi>λ</mi></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>1000</mn></mfrac><mo>=</mo><mn>0.002</mn><mo>=</mo><mfrac><mn>1</mn><mn>500</mn></mfrac></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">The BE scheme is unconditionally stable and can use any time step size.
+Running FE for this problem requires at least 500 steps, while the BE
+requires far fewer steps. The BE method has advantage in this case.
+∎</p>
+</div>
+</div>
+<div class="ltx_pagination ltx_role_newpage"></div>
+<div class="ltx_logical-block">
+        
+<div id="Ch0.Sx12.SSx1.p3" class="ltx_para">
+</div></div></section></section></article>
+</div>
+<footer class="ltx_page_footer">
+<div class="ltx_page_logo">Generated  on Mon Nov 23 16:34:36 2026 by <a href="http://dlmf.nist.gov/LaTeXML/" class="ltx_LaTeXML_logo"><span style="letter-spacing:-0.2em; margin-right:0.1em;">L<span class="ltx_font_smallcaps" style="position:relative; bottom:2.2pt;">a</span>T<span class="ltx_font_smallcaps" style="font-size:120%;position:relative; bottom:-0.2ex;">e</span></span><span style="font-size:90%; position:relative; bottom:-0.2ex;">XML</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9wKExQZLWTEaOUAAAAddEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIFRoZSBHSU1Q72QlbgAAAdpJREFUKM9tkL+L2nAARz9fPZNCKFapUn8kyI0e4iRHSR1Kb8ng0lJw6FYHFwv2LwhOpcWxTjeUunYqOmqd6hEoRDhtDWdA8ApRYsSUCDHNt5ul13vz4w0vWCgUnnEc975arX6ORqN3VqtVZbfbTQC4uEHANM3jSqXymFI6yWazP2KxWAXAL9zCUa1Wy2tXVxheKA9YNoR8Pt+aTqe4FVVVvz05O6MBhqUIBGk8Hn8HAOVy+T+XLJfLS4ZhTiRJgqIoVBRFIoric47jPnmeB1mW/9rr9ZpSSn3Lsmir1fJZlqWlUonKsvwWwD8ymc/nXwVBeLjf7xEKhdBut9Hr9WgmkyGEkJwsy5eHG5vN5g0AKIoCAEgkEkin0wQAfN9/cXPdheu6P33fBwB4ngcAcByHJpPJl+fn54mD3Gg0NrquXxeLRQAAwzAYj8cwTZPwPH9/sVg8PXweDAauqqr2cDjEer1GJBLBZDJBs9mE4zjwfZ85lAGg2+06hmGgXq+j3+/DsixYlgVN03a9Xu8jgCNCyIegIAgx13Vfd7vdu+FweG8YRkjXdWy329+dTgeSJD3ieZ7RNO0VAXAPwDEAO5VKndi2fWrb9jWl9Esul6PZbDY9Go1OZ7PZ9z/lyuD3OozU2wAAAABJRU5ErkJggg==" alt="Mascot Sammy"></a>
+</div></footer>
+</div>
+</body>
+</html>
