@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>Lecture 4</title>
+<!--Generated on Thu Nov 26 14:32:53 2026 by LaTeXML (version 0.8.8) http://dlmf.nist.gov/LaTeXML/.-->
+<!--Document created on   %****␣aem‐lectures.tex␣Line␣25␣**** .-->
+
+<link rel="stylesheet" href="LaTeXML.css" type="text/css">
+<link rel="stylesheet" href="ltx-book.css" type="text/css">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="stylesheet" href="lectures.css" type="text/css">
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="ltx_page_main">
+<div class="ltx_page_content">
+<article class="ltx_document ltx_authors_1line"><section id="Ch0.Sx1" class="ltx_section"><div class="ltx_logical-block"><div id="Ch0.Sx1.p17" class="ltx_para"><p class="ltx_p ltx_align_center"><span class="ltx_text ltx_font_smallcaps" style="font-size:120%;">Lecture 4</span></p>
+<p class="ltx_p ltx_align_center"><span class="ltx_text ltx_font_bold" style="font-size:207%;">Even and odd functions and half-range expansions</span></p>
+</div>
+    
+</div>
+<div id="Ch0.Sx1.p18" class="ltx_para">
+<p class="ltx_p">Suppose the function <math id="Ch0.Sx1.p18.m1" class="ltx_Math" alttext="f(t)" display="inline"><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></math> is an even function, then</p>
+<table id="Ch0.Ex114" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex114.m1" class="ltx_Math" alttext="a_{0}=\frac{1}{L}\int_{-L}^{L}f(t)\,dt=\frac{2}{L}\int_{0}^{L}f(t)\,dt," display="block"><mrow><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mrow><mfrac><mn>1</mn><mi>L</mi></mfrac><mo>⁢</mo><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mi>L</mi></mrow><mi>L</mi></msubsup><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow><mo>=</mo><mrow><mfrac><mn>2</mn><mi>L</mi></mfrac><mo>⁢</mo><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">and</p>
+<table id="Ch0.Ex115" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex115.m1" class="ltx_Math" alttext="a_{n}=\frac{1}{L}\int_{-L}^{L}f(t)\cos\left(\frac{n\pi t}{L}\right)dt=\frac{2}%
+{L}\int_{0}^{L}f(t)\cos\left(\frac{n\pi t}{L}\right)dt,\qquad n\geq 1." display="block"><mrow><mrow><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mrow><mfrac><mn>1</mn><mi>L</mi></mfrac><mo>⁢</mo><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mi>L</mi></mrow><mi>L</mi></msubsup><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>t</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow><mo lspace="0em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow><mo>=</mo><mrow><mfrac><mn>2</mn><mi>L</mi></mfrac><mo>⁢</mo><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>t</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow><mo lspace="0em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Here, the facts that cosine is an even function, and the product
+of two even function remains even ( <math id="Ch0.Sx1.p18.m2" class="ltx_math_unparsed" alttext="\mathrm{even}\cdot\mathrm{even}=\mathrm{even})" display="inline"><mrow><mi>even</mi><mo lspace="0.222em" rspace="0.222em">⋅</mo><mi>even</mi><mo>=</mo><mi>even</mi><mo stretchy="false">)</mo></mrow></math>. Similarly,</p>
+<table id="Ch0.Ex116" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex116.m1" class="ltx_Math" alttext="b_{n}=\frac{1}{L}\int_{-L}^{L}f(t)\sin\left(\frac{n\pi t}{L}\right)dt=0,\qquad
+n%
+\geq 1." display="block"><mrow><mrow><mrow><msub><mi>b</mi><mi>n</mi></msub><mo>=</mo><mrow><mfrac><mn>1</mn><mi>L</mi></mfrac><mo>⁢</mo><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mi>L</mi></mrow><mi>L</mi></msubsup><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>t</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow><mo lspace="0em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo rspace="2.167em">,</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Here, the fact that <math id="Ch0.Sx1.p18.m3" class="ltx_Math" alttext="\mathrm{even}\cdot\mathrm{odd}=\mathrm{odd}" display="inline"><mrow><mrow><mi>even</mi><mo lspace="0.222em" rspace="0.222em">⋅</mo><mi>odd</mi></mrow><mo>=</mo><mi>odd</mi></mrow></math> is
+in play.
+Hence the Fourier series expansion of <math id="Ch0.Sx1.p18.m4" class="ltx_Math" alttext="f(t)" display="inline"><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></math> takes a simpler form,</p>
+<table id="Ch0.Ex117" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex117.m1" class="ltx_Math" alttext="f(t)=\frac{a_{0}}{2}+\sum_{n=1}^{\infty}a_{n}\cos\left(\frac{n\pi t}{L}\right)." display="block"><mrow><mrow><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mfrac><msub><mi>a</mi><mn>0</mn></msub><mn>2</mn></mfrac><mo rspace="0.055em">+</mo><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mrow><msub><mi>a</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>t</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx1.p19" class="ltx_para">
+<p class="ltx_p">If, on the other hand, <math id="Ch0.Sx1.p19.m1" class="ltx_Math" alttext="f(t)" display="inline"><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></math> is an odd function, we deduce, as in the
+above, that</p>
+<table id="Ch0.Sx5.EGx10" class="ltx_equationgroup ltx_eqn_align ltx_eqn_table">
+
+<tbody id="Ch0.Ex118"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex118.m1" class="ltx_Math" alttext="\displaystyle a_{0}=\frac{1}{L}\int_{-L}^{L}f(t)\,dt=0," display="inline"><mrow><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>L</mi></mfrac></mstyle><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mrow><mo>−</mo><mi>L</mi></mrow><mi>L</mi></msubsup></mstyle><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex119"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex119.m1" class="ltx_Math" alttext="\displaystyle a_{n}=\frac{1}{L}\int_{-L}^{L}f(t)\cos\left(\frac{n\pi t}{L}%
+\right)dt=0,\qquad n&gt;1," display="inline"><mrow><mrow><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>L</mi></mfrac></mstyle><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mrow><mo>−</mo><mi>L</mi></mrow><mi>L</mi></msubsup></mstyle><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>t</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow><mo lspace="0em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo rspace="2.167em">,</mo><mrow><mi>n</mi><mo>&gt;</mo><mn>1</mn></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex120"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex120.m1" class="ltx_Math" alttext="\displaystyle b_{n}=\frac{1}{L}\int_{-L}^{L}f(t)\sin\left(\frac{n\pi t}{L}%
+\right)dt=\frac{2}{L}\int_{0}^{L}f(t)\sin\left(\frac{n\pi t}{L}\right)dt." display="inline"><mrow><mrow><msub><mi>b</mi><mi>n</mi></msub><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>L</mi></mfrac></mstyle><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mrow><mo>−</mo><mi>L</mi></mrow><mi>L</mi></msubsup></mstyle><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>t</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow><mo lspace="0em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>L</mi></mfrac></mstyle><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup></mstyle><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>t</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow><mo lspace="0em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">In the above, the facts that <math id="Ch0.Sx1.p19.m2" class="ltx_Math" alttext="\mathrm{odd}\cdot\mathrm{even}=\mathrm{odd}" display="inline"><mrow><mrow><mi>odd</mi><mo lspace="0.222em" rspace="0.222em">⋅</mo><mi>even</mi></mrow><mo>=</mo><mi>odd</mi></mrow></math> and <math id="Ch0.Sx1.p19.m3" class="ltx_Math" alttext="\mathrm{odd}\cdot\mathrm{odd}=\mathrm{even}" display="inline"><mrow><mrow><mi>odd</mi><mo lspace="0.222em" rspace="0.222em">⋅</mo><mi>odd</mi></mrow><mo>=</mo><mi>even</mi></mrow></math> have
+been used.
+Thus we have</p>
+<table id="Ch0.Ex121" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex121.m1" class="ltx_Math" alttext="f(t)=\sum_{n=1}^{\infty}b_{n}\sin\left(\frac{n\pi t}{L}\right)." display="block"><mrow><mrow><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo rspace="0.111em">=</mo><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mrow><msub><mi>b</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>t</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">T summarize: An even function can be expanded in terms of cosine
+functions only, and an odd function can be expanded in terms of sine
+functions only.</p>
+</div>
+<div id="Ch0.Sx1.p20" class="ltx_para">
+<p class="ltx_p">When a function <math id="Ch0.Sx1.p20.m1" class="ltx_Math" alttext="f(t)" display="inline"><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></math> is given over an interval <math id="Ch0.Sx1.p20.m2" class="ltx_Math" alttext="[0,L]" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mi>L</mi><mo stretchy="false">]</mo></mrow></math>, several
+types of Fourier series expansion can be found, depending on the
+assumptions we make about the behavior function outside the
+interval. First, we can view
+<math id="Ch0.Sx1.p20.m3" class="ltx_Math" alttext="[0,L]" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mi>L</mi><mo stretchy="false">]</mo></mrow></math> as the whole range for which <math id="Ch0.Sx1.p20.m4" class="ltx_Math" alttext="f(t)" display="inline"><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></math> is explicitly defined, and
+the function is extended periodically outside the interval. In this
+case, a conventional Fourier series results, which involves both the
+sine and cosine functions. Second, we can extend the function as an
+odd function onto the interval <math id="Ch0.Sx1.p20.m5" class="ltx_Math" alttext="[-L,0]" display="inline"><mrow><mo stretchy="false">[</mo><mrow><mo>−</mo><mi>L</mi></mrow><mo>,</mo><mn>0</mn><mo stretchy="false">]</mo></mrow></math>, and compute the Fourier
+series for the extended function over <math id="Ch0.Sx1.p20.m6" class="ltx_Math" alttext="[-L,L]" display="inline"><mrow><mo stretchy="false">[</mo><mrow><mo>−</mo><mi>L</mi></mrow><mo>,</mo><mi>L</mi><mo stretchy="false">]</mo></mrow></math>. In this case, as we
+have just investigated in the above, a series of sine functions
+results. Finally, we can extend the function as an even function onto
+the interval <math id="Ch0.Sx1.p20.m7" class="ltx_Math" alttext="[-L,0]" display="inline"><mrow><mo stretchy="false">[</mo><mrow><mo>−</mo><mi>L</mi></mrow><mo>,</mo><mn>0</mn><mo stretchy="false">]</mo></mrow></math>, and then compute the Fourier series of the
+extended function over the interval <math id="Ch0.Sx1.p20.m8" class="ltx_Math" alttext="[-L,L]" display="inline"><mrow><mo stretchy="false">[</mo><mrow><mo>−</mo><mi>L</mi></mrow><mo>,</mo><mi>L</mi><mo stretchy="false">]</mo></mrow></math>. In this case, as we have
+already seen, a series of cosine functions results. All these
+possibilities are explored in the example below.</p>
+</div>
+<div id="Ch0.Sx1.p21" class="ltx_para">
+<p class="ltx_p">Fourier expansions with sine or cosine functions only are called <span class="ltx_text ltx_font_italic">half-range expansions</span>, because they only need the information about
+the function over half of the interval.</p>
+</div>
+<figure id="Ch0.F9" class="ltx_figure"><img src="figures/chapter02_ft_equals_t_endpoints.png" id="Ch0.F9.g1" class="ltx_graphics ltx_centering ltx_img_square" width="299" height="299" alt="Refer to caption">
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure">Figure 9: </span>An extended odd function</figcaption>
+</figure>
+<div id="Ch0.Sx1.p22" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Example 1.</span>
+Find an expansion for <math id="Ch0.Sx1.p22.m1" class="ltx_Math" alttext="f(t)=t" display="inline"><mrow><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mi>t</mi></mrow></math> on <math id="Ch0.Sx1.p22.m2" class="ltx_Math" alttext="[0,\pi]" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mi>π</mi><mo stretchy="false">]</mo></mrow></math>.</p>
+</div>
+<div id="Ch0.Sx1.p23" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_italic">Solution 1.</span> We extend <math id="Ch0.Sx1.p23.m1" class="ltx_Math" alttext="f(t)" display="inline"><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></math> onto <math id="Ch0.Sx1.p23.m2" class="ltx_Math" alttext="[-\pi,0]" display="inline"><mrow><mo stretchy="false">[</mo><mrow><mo>−</mo><mi>π</mi></mrow><mo>,</mo><mn>0</mn><mo stretchy="false">]</mo></mrow></math> as an
+odd function (Figure <a href="#Ch0.F9" title="Figure 9 ‣ Fourier coefficients over a general interval ‣ Numerical Methods for Engineers" class="ltx_ref"><span class="ltx_text ltx_ref_tag">9</span></a>):</p>
+<table id="Ch0.Ex122" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex122.m1" class="ltx_Math" alttext="f(t)=t,\qquad[-\pi,\pi]." display="block"><mrow><mrow><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>t</mi><mo rspace="2.167em">,</mo><mrow><mo stretchy="false">[</mo><mrow><mo>−</mo><mi>π</mi></mrow><mo>,</mo><mi>π</mi><mo stretchy="false">]</mo></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">As an odd function, <math id="Ch0.Sx1.p23.m3" class="ltx_Math" alttext="f(t)" display="inline"><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></math> can be expanded with sine only. With <math id="Ch0.Sx1.p23.m4" class="ltx_Math" alttext="L=\pi" display="inline"><mrow><mi>L</mi><mo>=</mo><mi>π</mi></mrow></math> in this case, and using
+the formula derived at the beginning of this section, we find</p>
+<table id="Ch0.Ex123" class="ltx_equationgroup ltx_eqn_table">
+
+<tbody id="Ch0.Ex123X"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex123X.m2" class="ltx_Math" alttext="\displaystyle b_{n}" display="inline"><msub><mi>b</mi><mi>n</mi></msub></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex123X.m3" class="ltx_Math" alttext="\displaystyle=\frac{2}{L}\int_{0}^{L}f(t)\sin\left(\frac{n\pi t}{L}\right)dt=%
+\frac{2}{\pi}\int_{0}^{\pi}t\sin(nt)\,dt" display="inline"><mrow><mi></mi><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>L</mi></mfrac></mstyle><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup></mstyle><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>t</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow><mo lspace="0em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>π</mi></mfrac></mstyle><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup></mstyle><mrow><mi>t</mi><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mrow><mi>n</mi><mo>⁢</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex123Xa"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex123Xa.m2" class="ltx_Math" alttext="\displaystyle=\frac{2}{\pi}\left[-\frac{t}{n}\cos nt\Big{|}_{0}^{\pi}+\int_{0}%
+^{\pi}\frac{\cos nt}{n}\,dt\right]=-\frac{2}{\pi}\frac{\pi}{n}(-1)^{n}=\frac{2%
+(-1)^{n+1}}{n}." display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>π</mi></mfrac></mstyle><mo>⁢</mo><mrow><mo>[</mo><mrow><mrow><mo>−</mo><msubsup><mrow><mrow><mstyle displaystyle="true"><mfrac><mi>t</mi><mi>n</mi></mfrac></mstyle><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><mrow><mi>n</mi><mo>⁢</mo><mi>t</mi></mrow></mrow></mrow><mo maxsize="160%" minsize="160%">|</mo></mrow><mn>0</mn><mi>π</mi></msubsup></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup></mstyle><mrow><mstyle displaystyle="true"><mfrac><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><mrow><mi>n</mi><mo>⁢</mo><mi>t</mi></mrow></mrow><mi>n</mi></mfrac></mstyle><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow><mo>]</mo></mrow></mrow><mo>=</mo><mrow><mo>−</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>π</mi></mfrac></mstyle><mo>⁢</mo><mstyle displaystyle="true"><mfrac><mi>π</mi><mi>n</mi></mfrac></mstyle><mo>⁢</mo><msup><mrow><mo stretchy="false">(</mo><mrow><mo>−</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow><mi>n</mi></msup></mrow></mrow><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mn>2</mn><mo>⁢</mo><msup><mrow><mo stretchy="false">(</mo><mrow><mo>−</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><mi>n</mi></mfrac></mstyle></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Thus, an half-range expansion of <math id="Ch0.Sx1.p23.m5" class="ltx_Math" alttext="f(t)=t" display="inline"><mrow><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mi>t</mi></mrow></math> as an odd function can be
+written as</p>
+<table id="Ch0.Ex124" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex124.m1" class="ltx_Math" alttext="f(t)=\sum_{n=1}^{\infty}\frac{2(-1)^{n+1}}{n}\sin(nt)." display="block"><mrow><mrow><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo rspace="0.111em">=</mo><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mrow><mfrac><mrow><mn>2</mn><mo>⁢</mo><msup><mrow><mo stretchy="false">(</mo><mrow><mo>−</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><mi>n</mi></mfrac><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mrow><mi>n</mi><mo>⁢</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+<figure id="Ch0.F10" class="ltx_figure"><img src="figures/chapter02_ft_piecewise_abs.png" id="Ch0.F10.g1" class="ltx_graphics ltx_centering ltx_img_square" width="299" height="299" alt="Refer to caption">
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure">Figure 10: </span>An extended even function</figcaption>
+</figure>
+<div id="Ch0.Sx1.p24" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_italic">Solution 2.</span> Here we extend <math id="Ch0.Sx1.p24.m1" class="ltx_Math" alttext="f(t)" display="inline"><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></math> onto <math id="Ch0.Sx1.p24.m2" class="ltx_Math" alttext="[-\pi,0]" display="inline"><mrow><mo stretchy="false">[</mo><mrow><mo>−</mo><mi>π</mi></mrow><mo>,</mo><mn>0</mn><mo stretchy="false">]</mo></mrow></math> as
+an even function (Figure <a href="#Ch0.F10" title="Figure 10 ‣ Fourier coefficients over a general interval ‣ Numerical Methods for Engineers" class="ltx_ref"><span class="ltx_text ltx_ref_tag">10</span></a>),</p>
+<table id="Ch0.Ex125" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex125.m1" class="ltx_Math" alttext="f(t)=\begin{cases}t,&amp;0\leq t\leq\pi,\\
+-t,&amp;-\pi\leq t\leq 0.\end{cases}" display="block"><mrow><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mo>{</mo><mtable columnspacing="5pt" displaystyle="true" rowspacing="0pt"><mtr><mtd class="ltx_align_left" columnalign="left"><mrow><mi>t</mi><mo>,</mo></mrow></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>π</mi></mrow><mo>,</mo></mrow></mtd></mtr><mtr><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mo>−</mo><mi>t</mi></mrow><mo>,</mo></mrow></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><mo>−</mo><mi>π</mi></mrow><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>0</mn></mrow><mo lspace="0em">.</mo></mrow></mtd></mtr></mtable></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx1.p25" class="ltx_para">
+<p class="ltx_p">As an even function, <math id="Ch0.Sx1.p25.m1" class="ltx_Math" alttext="f(t)" display="inline"><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></math> can be expanded as a Fourier cosine
+series. Again, in this case, <math id="Ch0.Sx1.p25.m2" class="ltx_Math" alttext="L=\pi" display="inline"><mrow><mi>L</mi><mo>=</mo><mi>π</mi></mrow></math>, and by the formulas derived
+above,</p>
+<table id="Ch0.Ex126" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex126.m1" class="ltx_Math" alttext="a_{0}=\frac{2}{L}\int_{0}^{L}f(t)dt=\frac{2}{\pi}\int_{0}^{\pi}t\,dt=\frac{2}{%
+\pi}\frac{\pi^{2}}{2}=\pi," display="block"><mrow><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mrow><mfrac><mn>2</mn><mi>L</mi></mfrac><mo>⁢</mo><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo lspace="0em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow><mo>=</mo><mrow><mfrac><mn>2</mn><mi>π</mi></mfrac><mo>⁢</mo><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup><mrow><mi>t</mi><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow><mo>=</mo><mrow><mfrac><mn>2</mn><mi>π</mi></mfrac><mo>⁢</mo><mfrac><msup><mi>π</mi><mn>2</mn></msup><mn>2</mn></mfrac></mrow><mo>=</mo><mi>π</mi></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<table id="Ch0.Ex127" class="ltx_equationgroup ltx_eqn_table">
+
+<tbody id="Ch0.Ex127X"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex127X.m2" class="ltx_Math" alttext="\displaystyle a_{n}" display="inline"><msub><mi>a</mi><mi>n</mi></msub></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex127X.m3" class="ltx_Math" alttext="\displaystyle=\frac{2}{\pi}\int_{0}^{\pi}t\cos nt\,dt=\frac{2}{\pi}\left[\frac%
+{t}{n}\sin nt\Big{|}_{0}^{\pi}-\int_{0}^{\pi}\frac{\sin nt}{n}\,dt\right]" display="inline"><mrow><mi></mi><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>π</mi></mfrac></mstyle><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup></mstyle><mrow><mi>t</mi><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><mrow><mi>n</mi><mo>⁢</mo><mi>t</mi><mo lspace="0.170em">⁢</mo><mi>d</mi><mo>⁢</mo><mi>t</mi></mrow></mrow></mrow></mrow></mrow><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>π</mi></mfrac></mstyle><mo>⁢</mo><mrow><mo>[</mo><mrow><msubsup><mrow><mrow><mstyle displaystyle="true"><mfrac><mi>t</mi><mi>n</mi></mfrac></mstyle><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><mrow><mi>n</mi><mo>⁢</mo><mi>t</mi></mrow></mrow></mrow><mo maxsize="160%" minsize="160%">|</mo></mrow><mn>0</mn><mi>π</mi></msubsup><mo>−</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup></mstyle><mrow><mstyle displaystyle="true"><mfrac><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><mrow><mi>n</mi><mo>⁢</mo><mi>t</mi></mrow></mrow><mi>n</mi></mfrac></mstyle><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow><mo>]</mo></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex127Xa"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex127Xa.m2" class="ltx_Math" alttext="\displaystyle=\frac{2}{\pi}\frac{\cos nt}{n^{2}}\Big{|}_{0}^{\pi}=\frac{2}{\pi
+n%
+^{2}}\left[(-1)^{n}-1\right]." display="inline"><mrow><mrow><mi></mi><mo>=</mo><msubsup><mrow><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>π</mi></mfrac></mstyle><mo>⁢</mo><mstyle displaystyle="true"><mfrac><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><mrow><mi>n</mi><mo>⁢</mo><mi>t</mi></mrow></mrow><msup><mi>n</mi><mn>2</mn></msup></mfrac></mstyle></mrow><mo maxsize="160%" minsize="160%">|</mo></mrow><mn>0</mn><mi>π</mi></msubsup><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mrow><mi>π</mi><mo>⁢</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac></mstyle><mo>⁢</mo><mrow><mo>[</mo><mrow><msup><mrow><mo stretchy="false">(</mo><mrow><mo>−</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow><mo>]</mo></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Thus, a second half-range expansion of <math id="Ch0.Sx1.p25.m3" class="ltx_Math" alttext="f(t)" display="inline"><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></math>, as an even function,
+has the form</p>
+<table id="Ch0.Ex128" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex128.m1" class="ltx_Math" alttext="f(t)=\frac{\pi}{2}+\sum_{n=1}^{\infty}\frac{2}{\pi n^{2}}\left[(-1)^{n}-1%
+\right]\cos nt=\frac{\pi}{2}-\frac{4}{\pi}\sum_{m=1}^{\infty}\frac{\cos(2m-1)t%
+}{(2m-1)^{2}}." display="block"><mrow><mrow><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mfrac><mi>π</mi><mn>2</mn></mfrac><mo rspace="0.055em">+</mo><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mrow><mfrac><mn>2</mn><mrow><mi>π</mi><mo>⁢</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac><mo>⁢</mo><mrow><mo>[</mo><mrow><msup><mrow><mo stretchy="false">(</mo><mrow><mo>−</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow><mo>]</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><mrow><mi>n</mi><mo>⁢</mo><mi>t</mi></mrow></mrow></mrow></mrow></mrow><mo>=</mo><mrow><mfrac><mi>π</mi><mn>2</mn></mfrac><mo>−</mo><mrow><mfrac><mn>4</mn><mi>π</mi></mfrac><mo>⁢</mo><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mfrac><mrow><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mrow><mrow><mn>2</mn><mo>⁢</mo><mi>m</mi></mrow><mo>−</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow></mrow><mo>⁢</mo><mi>t</mi></mrow><msup><mrow><mo stretchy="false">(</mo><mrow><mrow><mn>2</mn><mo>⁢</mo><mi>m</mi></mrow><mo>−</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></mfrac></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+<figure id="Ch0.F11" class="ltx_figure"><img src="figures/chapter02_ft_piecewise_pi_plus_t.png" id="Ch0.F11.g1" class="ltx_graphics ltx_centering ltx_img_square" width="299" height="299" alt="Refer to caption">
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure">Figure 11: </span>An periodically extended function</figcaption>
+</figure>
+<div id="Ch0.Sx1.p26" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_italic">Solution 3.</span> As a third possibility, we simply extend
+the function periodically outside the interval <math id="Ch0.Sx1.p26.m1" class="ltx_Math" alttext="[0,\,\pi]" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo rspace="0.337em">,</mo><mi>π</mi><mo stretchy="false">]</mo></mrow></math>. In this
+case, <math id="Ch0.Sx1.p26.m2" class="ltx_Math" alttext="L=\frac{\pi}{2}" display="inline"><mrow><mi>L</mi><mo>=</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow></math>, and the
+Fourier series expansion of this function takes the standard form,</p>
+<table id="Ch0.Ex129" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex129.m1" class="ltx_Math" alttext="f(t)=\frac{a_{0}}{2}+\sum_{n=1}^{\infty}\left(a_{n}\cos\frac{n\pi t}{L}+b_{n}%
+\sin\frac{n\pi t}{L}\right)=\frac{a_{0}}{2}+\sum_{n=1}^{\infty}\left(a_{n}\cos
+2%
+nt+b_{n}\sin 2nt\right)." display="block"><mrow><mrow><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mfrac><msub><mi>a</mi><mn>0</mn></msub><mn>2</mn></mfrac><mo rspace="0.055em">+</mo><mrow><munderover><mo movablelimits="false" rspace="0em">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mrow><mo>(</mo><mrow><mrow><msub><mi>a</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>t</mi></mrow><mi>L</mi></mfrac></mrow></mrow><mo>+</mo><mrow><msub><mi>b</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>t</mi></mrow><mi>L</mi></mfrac></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow><mo>=</mo><mrow><mfrac><msub><mi>a</mi><mn>0</mn></msub><mn>2</mn></mfrac><mo rspace="0.055em">+</mo><mrow><munderover><mo movablelimits="false" rspace="0em">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mrow><mo>(</mo><mrow><mrow><msub><mi>a</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><mrow><mn>2</mn><mo>⁢</mo><mi>n</mi><mo>⁢</mo><mi>t</mi></mrow></mrow></mrow><mo>+</mo><mrow><msub><mi>b</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><mrow><mn>2</mn><mo>⁢</mo><mi>n</mi><mo>⁢</mo><mi>t</mi></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">By the formulas from the last section,</p>
+<table id="Ch0.Ex130" class="ltx_equationgroup ltx_eqn_table">
+
+<tbody id="Ch0.Ex130X"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex130X.m2" class="ltx_Math" alttext="\displaystyle a_{0}" display="inline"><msub><mi>a</mi><mn>0</mn></msub></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex130X.m3" class="ltx_Math" alttext="\displaystyle=\frac{2}{\pi}\int_{0}^{\pi}t\,dt=\frac{2}{\pi}\frac{t^{2}}{2}%
+\Big{|}_{0}^{\pi}=\pi," display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>π</mi></mfrac></mstyle><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup></mstyle><mrow><mi>t</mi><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow><mo>=</mo><msubsup><mrow><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>π</mi></mfrac></mstyle><mo>⁢</mo><mstyle displaystyle="true"><mfrac><msup><mi>t</mi><mn>2</mn></msup><mn>2</mn></mfrac></mstyle></mrow><mo maxsize="160%" minsize="160%">|</mo></mrow><mn>0</mn><mi>π</mi></msubsup><mo>=</mo><mi>π</mi></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex130Xa"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex130Xa.m2" class="ltx_Math" alttext="\displaystyle a_{n}" display="inline"><msub><mi>a</mi><mi>n</mi></msub></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex130Xa.m3" class="ltx_Math" alttext="\displaystyle=\frac{2}{\pi}\int_{0}^{\pi}t\cos(2nt)\,dt=\frac{2}{\pi}\left[%
+\frac{t}{2n}\sin(2nt)\Big{|}_{0}^{\pi}-\int_{0}^{\pi}\frac{\sin(2nt)}{2n}\,dt\right]" display="inline"><mrow><mi></mi><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>π</mi></mfrac></mstyle><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup></mstyle><mrow><mi>t</mi><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mrow><mn>2</mn><mo>⁢</mo><mi>n</mi><mo>⁢</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>π</mi></mfrac></mstyle><mo>⁢</mo><mrow><mo>[</mo><mrow><msubsup><mrow><mrow><mstyle displaystyle="true"><mfrac><mi>t</mi><mrow><mn>2</mn><mo>⁢</mo><mi>n</mi></mrow></mfrac></mstyle><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mrow><mn>2</mn><mo>⁢</mo><mi>n</mi><mo>⁢</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow></mrow></mrow><mo maxsize="160%" minsize="160%">|</mo></mrow><mn>0</mn><mi>π</mi></msubsup><mo>−</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup></mstyle><mrow><mstyle displaystyle="true"><mfrac><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mrow><mn>2</mn><mo>⁢</mo><mi>n</mi><mo>⁢</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow></mrow><mrow><mn>2</mn><mo>⁢</mo><mi>n</mi></mrow></mfrac></mstyle><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow><mo>]</mo></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex130Xb"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex130Xb.m2" class="ltx_Math" alttext="\displaystyle=-\frac{2}{\pi}\int_{0}^{\pi}\frac{\sin(2nt)}{2n}\,dt=\frac{1}{%
+\pi n}\frac{\cos(2nt)}{2n}\Big{|}_{0}^{\pi}=0," display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mo>−</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>π</mi></mfrac></mstyle><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup></mstyle><mrow><mstyle displaystyle="true"><mfrac><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mrow><mn>2</mn><mo>⁢</mo><mi>n</mi><mo>⁢</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow></mrow><mrow><mn>2</mn><mo>⁢</mo><mi>n</mi></mrow></mfrac></mstyle><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow></mrow><mo>=</mo><msubsup><mrow><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>π</mi><mo>⁢</mo><mi>n</mi></mrow></mfrac></mstyle><mo>⁢</mo><mstyle displaystyle="true"><mfrac><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mrow><mn>2</mn><mo>⁢</mo><mi>n</mi><mo>⁢</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow></mrow><mrow><mn>2</mn><mo>⁢</mo><mi>n</mi></mrow></mfrac></mstyle></mrow><mo maxsize="160%" minsize="160%">|</mo></mrow><mn>0</mn><mi>π</mi></msubsup><mo>=</mo><mn>0</mn></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex130Xc"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex130Xc.m2" class="ltx_Math" alttext="\displaystyle b_{n}" display="inline"><msub><mi>b</mi><mi>n</mi></msub></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex130Xc.m3" class="ltx_Math" alttext="\displaystyle=\frac{2}{\pi}\int_{0}^{\pi}t\sin(2nt)\,dt=\frac{2}{\pi}\left[-%
+\frac{t}{2n}\cos(2nt)\Big{|}_{0}^{\pi}+\int_{0}^{\pi}\frac{\cos(2nt)}{2n}\,dt\right]" display="inline"><mrow><mi></mi><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>π</mi></mfrac></mstyle><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup></mstyle><mrow><mi>t</mi><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mrow><mn>2</mn><mo>⁢</mo><mi>n</mi><mo>⁢</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>π</mi></mfrac></mstyle><mo>⁢</mo><mrow><mo>[</mo><mrow><mrow><mo>−</mo><msubsup><mrow><mrow><mstyle displaystyle="true"><mfrac><mi>t</mi><mrow><mn>2</mn><mo>⁢</mo><mi>n</mi></mrow></mfrac></mstyle><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mrow><mn>2</mn><mo>⁢</mo><mi>n</mi><mo>⁢</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow></mrow></mrow><mo maxsize="160%" minsize="160%">|</mo></mrow><mn>0</mn><mi>π</mi></msubsup></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup></mstyle><mrow><mstyle displaystyle="true"><mfrac><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mrow><mn>2</mn><mo>⁢</mo><mi>n</mi><mo>⁢</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow></mrow><mrow><mn>2</mn><mo>⁢</mo><mi>n</mi></mrow></mfrac></mstyle><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>t</mi></mrow></mrow></mrow></mrow><mo>]</mo></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex130Xd"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex130Xd.m2" class="ltx_Math" alttext="\displaystyle=\frac{2}{\pi}\left[-\frac{\pi}{2n}\right]=-\frac{1}{n}." display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>π</mi></mfrac></mstyle><mo>⁢</mo><mrow><mo>[</mo><mrow><mo>−</mo><mstyle displaystyle="true"><mfrac><mi>π</mi><mrow><mn>2</mn><mo>⁢</mo><mi>n</mi></mrow></mfrac></mstyle></mrow><mo>]</mo></mrow></mrow><mo>=</mo><mrow><mo>−</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>n</mi></mfrac></mstyle></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">The Fourier series expansion of <math id="Ch0.Sx1.p26.m3" class="ltx_Math" alttext="f(t)" display="inline"><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></math> takes the form</p>
+<table id="Ch0.Ex131" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex131.m1" class="ltx_Math" alttext="f(t)=\frac{\pi}{2}-\sum_{n=1}^{\infty}\frac{1}{n}\sin(2nt)." display="block"><mrow><mrow><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mfrac><mi>π</mi><mn>2</mn></mfrac><mo rspace="0.055em">−</mo><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mrow><mn>2</mn><mo>⁢</mo><mi>n</mi><mo>⁢</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow></mrow></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">We note that, in the final form, all the cosine terms have curiously
+disappeared. How does this happen? Well, it turns out that, even
+though the extended function <math id="Ch0.Sx1.p26.m4" class="ltx_Math" alttext="f(t)" display="inline"><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></math> is not exactly an odd function, it
+is after a vertical shifting!</p>
+</div>
+<figure id="Ch0.F12" class="ltx_figure"><img src="figures/chapter02_halfrange_even_odd.png" id="Ch0.F12.g1" class="ltx_graphics ltx_centering ltx_img_landscape" width="568" height="319" alt="Refer to caption">
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure">Figure 12: </span>Plots of half-range Fourier series expansion of <math id="Ch0.F12.m3" class="ltx_Math" alttext="f(t)=t" display="inline"><mrow><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mi>t</mi></mrow></math>
+over <math id="Ch0.F12.m4" class="ltx_Math" alttext="[0,\,\pi]" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo rspace="0.337em">,</mo><mi>π</mi><mo stretchy="false">]</mo></mrow></math>.</figcaption>
+</figure>
+<div id="Ch0.Sx1.p27" class="ltx_para">
+<p class="ltx_p">Plots of the cosine and sine series expansions of the function are
+given in Figure <a href="#Ch0.F12" title="Figure 12 ‣ Fourier coefficients over a general interval ‣ Numerical Methods for Engineers" class="ltx_ref"><span class="ltx_text ltx_ref_tag">12</span></a>.</p>
+</div>
+<div class="ltx_pagination ltx_role_newpage"></div>
+<div class="ltx_logical-block">
+      
+<div id="Ch0.Sx1.p28" class="ltx_para">
+</div></div></section></article>
+</div>
+<footer class="ltx_page_footer">
+<div class="ltx_page_logo">Generated  on Thu Nov 26 14:32:53 2026 by <a href="http://dlmf.nist.gov/LaTeXML/" class="ltx_LaTeXML_logo"><span style="letter-spacing:-0.2em; margin-right:0.1em;">L<span class="ltx_font_smallcaps" style="position:relative; bottom:2.2pt;">a</span>T<span class="ltx_font_smallcaps" style="font-size:120%;position:relative; bottom:-0.2ex;">e</span></span><span style="font-size:90%; position:relative; bottom:-0.2ex;">XML</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9wKExQZLWTEaOUAAAAddEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIFRoZSBHSU1Q72QlbgAAAdpJREFUKM9tkL+L2nAARz9fPZNCKFapUn8kyI0e4iRHSR1Kb8ng0lJw6FYHFwv2LwhOpcWxTjeUunYqOmqd6hEoRDhtDWdA8ApRYsSUCDHNt5ul13vz4w0vWCgUnnEc975arX6ORqN3VqtVZbfbTQC4uEHANM3jSqXymFI6yWazP2KxWAXAL9zCUa1Wy2tXVxheKA9YNoR8Pt+aTqe4FVVVvz05O6MBhqUIBGk8Hn8HAOVy+T+XLJfLS4ZhTiRJgqIoVBRFIoric47jPnmeB1mW/9rr9ZpSSn3Lsmir1fJZlqWlUonKsvwWwD8ymc/nXwVBeLjf7xEKhdBut9Hr9WgmkyGEkJwsy5eHG5vN5g0AKIoCAEgkEkin0wQAfN9/cXPdheu6P33fBwB4ngcAcByHJpPJl+fn54mD3Gg0NrquXxeLRQAAwzAYj8cwTZPwPH9/sVg8PXweDAauqqr2cDjEer1GJBLBZDJBs9mE4zjwfZ85lAGg2+06hmGgXq+j3+/DsixYlgVN03a9Xu8jgCNCyIegIAgx13Vfd7vdu+FweG8YRkjXdWy329+dTgeSJD3ieZ7RNO0VAXAPwDEAO5VKndi2fWrb9jWl9Esul6PZbDY9Go1OZ7PZ9z/lyuD3OozU2wAAAABJRU5ErkJggg==" alt="Mascot Sammy"></a>
+</div></footer>
+</div>
+</body>
+</html>

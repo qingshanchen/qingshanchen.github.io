@@ -1,0 +1,857 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>Lecture 15</title>
+<!--Generated on Thu Nov 26 14:32:53 2026 by LaTeXML (version 0.8.8) http://dlmf.nist.gov/LaTeXML/.-->
+<!--Document created on   %****␣aem‐lectures.tex␣Line␣25␣**** .-->
+
+<link rel="stylesheet" href="LaTeXML.css" type="text/css">
+<link rel="stylesheet" href="ltx-book.css" type="text/css">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="stylesheet" href="lectures.css" type="text/css">
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="ltx_page_main">
+<div class="ltx_page_content">
+<article class="ltx_document ltx_authors_1line"><section id="Ch0.Sx2" class="ltx_section"><section id="Ch0.Sx2.SSx33" class="ltx_subsection"><section id="Ch0.Sx2.SSx33.SSS0.Px1" class="ltx_paragraph"><div class="ltx_logical-block"><div id="Ch0.Sx2.SSx33.SSS0.Px1.p3" class="ltx_para"><p class="ltx_p ltx_align_center"><span class="ltx_text ltx_font_smallcaps" style="font-size:120%;">Lecture 15</span></p>
+<p class="ltx_p ltx_align_center"><span class="ltx_text ltx_font_bold" style="font-size:207%;">Laplace Equation</span></p>
+</div>
+        
+</div>
+<div id="Ch0.Sx2.SSx33.SSS0.Px1.p4" class="ltx_para">
+<p class="ltx_p">The Laplace equation is a classic mathematical model that describes a
+system at equilibrium, be it a physical system, a
+chemical system, or a biological system. The equation reads</p>
+<table id="Ch0.Ex502" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex502.m1" class="ltx_Math" alttext="\frac{\partial^{2}u}{\partial x^{2}}+\frac{\partial^{2}u}{\partial y^{2}}=0." display="block"><mrow><mrow><mrow><mfrac><mrow><msup><mo>∂</mo><mn>2</mn></msup><mi>u</mi></mrow><mrow><mo rspace="0em">∂</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mo>∂</mo><mn>2</mn></msup><mi>u</mi></mrow><mrow><mo rspace="0em">∂</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac></mrow><mo>=</mo><mn>0</mn></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Here, <math id="Ch0.Sx2.SSx33.SSS0.Px1.p4.m1" class="ltx_Math" alttext="u=u(x,y)" display="inline"><mrow><mi>u</mi><mo>=</mo><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></mrow></math> represents a quantity of interest, and is an unknown
+to be sought. The equation is usually posed on a certain region, which
+we denote as <math id="Ch0.Sx2.SSx33.SSS0.Px1.p4.m2" class="ltx_Math" alttext="\Omega" display="inline"><mi mathvariant="normal">Ω</mi></math>.</p>
+</div>
+<div id="Ch0.Sx2.SSx33.SSS0.Px1.p5" class="ltx_para">
+<p class="ltx_p">The differential equation itself alone can not fully determine the
+unknown function <math id="Ch0.Sx2.SSx33.SSS0.Px1.p5.m1" class="ltx_Math" alttext="U(x,y)" display="inline"><mrow><mi>U</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></math>, or the equlibrium state of the system. To
+see why, let’s suppose that <math id="Ch0.Sx2.SSx33.SSS0.Px1.p5.m2" class="ltx_Math" alttext="u=g(x,y)" display="inline"><mrow><mi>u</mi><mo>=</mo><mrow><mi>g</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></mrow></math> is a function solving the
+equation. Then, <math id="Ch0.Sx2.SSx33.SSS0.Px1.p5.m3" class="ltx_Math" alttext="g(x,y)+c" display="inline"><mrow><mrow><mi>g</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>+</mo><mi>c</mi></mrow></math>, for an arbitrary constant number<math id="Ch0.Sx2.SSx33.SSS0.Px1.p5.m4" class="ltx_Math" alttext="c" display="inline"><mi>c</mi></math>,
+will also be a solution of the equation. Hence, additional conditions
+must be imposed in order to fully determine the unknown function
+<math id="Ch0.Sx2.SSx33.SSS0.Px1.p5.m5" class="ltx_Math" alttext="u(x,y)" display="inline"><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></math>. A common practice is to specify conditions for <math id="Ch0.Sx2.SSx33.SSS0.Px1.p5.m6" class="ltx_Math" alttext="u(x,y)" display="inline"><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></math>
+and/or its derivatives on the boundary of the region <math id="Ch0.Sx2.SSx33.SSS0.Px1.p5.m7" class="ltx_Math" alttext="\Omega" display="inline"><mi mathvariant="normal">Ω</mi></math>. These
+are called boundary conditions, and we can put them into three
+categories:</p>
+<ol id="Ch0.Sx2.I3" class="ltx_enumerate">
+<li id="Ch0.Sx2.I3.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">1.</span> 
+<div id="Ch0.Sx2.I3.i1.p1" class="ltx_para">
+<p class="ltx_p">Dirichlet condition: the value of <math id="Ch0.Sx2.I3.i1.p1.m1" class="ltx_Math" alttext="u" display="inline"><mi>u</mi></math> is given.</p>
+</div>
+</li>
+<li id="Ch0.Sx2.I3.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">2.</span> 
+<div id="Ch0.Sx2.I3.i2.p1" class="ltx_para">
+<p class="ltx_p">Neumann condition: the value of <math id="Ch0.Sx2.I3.i2.p1.m1" class="ltx_Math" alttext="\frac{\partial u}{\partial n}" display="inline"><mfrac><mrow><mo rspace="0em">∂</mo><mi>u</mi></mrow><mrow><mo rspace="0em">∂</mo><mi>n</mi></mrow></mfrac></math>, the derivative of <math id="Ch0.Sx2.I3.i2.p1.m2" class="ltx_Math" alttext="u" display="inline"><mi>u</mi></math> in the out normal direction, is given.</p>
+</div>
+</li>
+<li id="Ch0.Sx2.I3.i3" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">3.</span> 
+<div id="Ch0.Sx2.I3.i3.p1" class="ltx_para">
+<p class="ltx_p">Robin condition: <math id="Ch0.Sx2.I3.i3.p1.m1" class="ltx_Math" alttext="u+\alpha\frac{\partial u}{\partial n}" display="inline"><mrow><mi>u</mi><mo>+</mo><mrow><mi>α</mi><mo>⁢</mo><mfrac><mrow><mo rspace="0em">∂</mo><mi>u</mi></mrow><mrow><mo rspace="0em">∂</mo><mi>n</mi></mrow></mfrac></mrow></mrow></math> is given.</p>
+</div>
+</li>
+</ol>
+</div>
+<div id="Ch0.Sx2.SSx33.SSS0.Px1.p6" class="ltx_para">
+<p class="ltx_p">The Laplace equation has no sense of time, and not surprisingly, it does
+not care what the initial state of the system is. But
+on a bounded domain, as we shall see later, the values of the function
+on the boundary can
+affect the equilibrium that can be reached.</p>
+</div>
+</section>
+</section>
+<section id="Ch0.Sx2.SSx34" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">Example 1. Laplace equation in a bounded domain</h3>
+
+<figure id="Ch0.F21" class="ltx_figure"><img src="figures/chapter05_bounded_domain_rectangle.png" id="Ch0.F21.g1" class="ltx_graphics ltx_centering ltx_img_landscape" width="329" height="199" alt="Refer to caption">
+<figcaption class="ltx_caption"><span class="ltx_tag ltx_tag_figure">Figure 21: </span>Laplace equation on a rectangular domain.</figcaption>
+</figure>
+<div id="Ch0.Sx2.SSx34.p1" class="ltx_para">
+<p class="ltx_p">Find the solution to the Laplace equation on a rectangular domain (Figure
+<a href="#Ch0.F21" title="Figure 21 ‣ Example 1. Laplace equation in a bounded domain ‣ Fourier series and Fourier transform ‣ Numerical Methods for Engineers" class="ltx_ref"><span class="ltx_text ltx_ref_tag">21</span></a>),</p>
+<table id="Ch0.Sx5.EGx17" class="ltx_equationgroup ltx_eqn_align ltx_eqn_table">
+
+<tbody id="Ch0.Ex503"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex503.m1" class="ltx_Math" alttext="\displaystyle\frac{\partial^{2}u}{\partial x^{2}}+\frac{\partial^{2}u}{%
+\partial y^{2}}=0," display="inline"><mrow><mrow><mrow><mstyle displaystyle="true"><mfrac><mrow><msup><mo>∂</mo><mn>2</mn></msup><mi>u</mi></mrow><mrow><mo rspace="0em">∂</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><msup><mo>∂</mo><mn>2</mn></msup><mi>u</mi></mrow><mrow><mo rspace="0em">∂</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac></mstyle></mrow><mo>=</mo><mn>0</mn></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex503.m2" class="ltx_Math" alttext="\displaystyle\left\{\begin{subarray}{c}0&lt;x&lt;L,\\
+0&lt;y&lt;D,\end{subarray}\right\}" display="inline"><mrow><mo>{</mo><mtable rowspacing="0pt"><mtr><mtd><mrow><mrow><mn mathsize="70%">0</mn><mo mathsize="70%">&lt;</mo><mi mathsize="70%">x</mi><mo mathsize="70%">&lt;</mo><mi mathsize="70%">L</mi></mrow><mo mathsize="70%">,</mo></mrow></mtd></mtr><mtr><mtd><mrow><mrow><mn mathsize="70%">0</mn><mo mathsize="70%">&lt;</mo><mi mathsize="70%">y</mi><mo mathsize="70%">&lt;</mo><mi mathsize="70%">D</mi></mrow><mo mathsize="70%">,</mo></mrow></mtd></mtr></mtable><mo>}</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(1)</span></td>
+</tr></tbody>
+<tbody id="Ch0.Ex504"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex504.m1" class="ltx_Math" alttext="\displaystyle u(0,y)=0,\qquad u(L,y)=0," display="inline"><mrow><mrow><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo rspace="2.167em">,</mo><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>L</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex504.m2" class="ltx_Math" alttext="\displaystyle 0&lt;y&lt;D," display="inline"><mrow><mrow><mn>0</mn><mo>&lt;</mo><mi>y</mi><mo>&lt;</mo><mi>D</mi></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(2)</span></td>
+</tr></tbody>
+<tbody id="Ch0.Ex505"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex505.m1" class="ltx_Math" alttext="\displaystyle u(x,0)=f(x),\qquad u(x,D)=g(x)," display="inline"><mrow><mrow><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>D</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>g</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex505.m2" class="ltx_Math" alttext="\displaystyle 0&lt;x&lt;L." display="inline"><mrow><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mi>L</mi></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(3)</span></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx2.SSx34.p2" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_italic">Solution:</span>
+Unlike what we have previously seen with algebraic or ordinary
+differential
+equations, solutions to partial differential equations like (1)–(3)
+can rarely be expressed in elementary function forms (<math id="Ch0.Sx2.SSx34.p2.m1" class="ltx_Math" alttext="x^{2}" display="inline"><msup><mi>x</mi><mn>2</mn></msup></math>, <math id="Ch0.Sx2.SSx34.p2.m2" class="ltx_Math" alttext="e^{x}" display="inline"><msup><mi>e</mi><mi>x</mi></msup></math>,
+<math id="Ch0.Sx2.SSx34.p2.m3" class="ltx_Math" alttext="\sin(x)" display="inline"><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></math>, etc.) For the problem of (1)–(3) that is
+posed on a domain with a simple geometry, we
+can try to express the solution in a different way, namely, function
+series. We will start with an <span class="ltx_text ltx_font_italic">ansatz</span> for the soluton, which then leads us
+to a Sturm-Liouville problem. After solving the S–L problem using
+techniques from the last Chapter, we have a sequence of eigenfunctions
+at hand, on which we can expand our unknown functions, in a form that
+are similar, and in many cases dealt here, identical, to the Fourier
+series we learned in <span class="ltx_text ltx_font_bold">Chapter 1</span>. Below, we present the solution process in
+detailed four steps.</p>
+</div>
+<div id="Ch0.Sx2.SSx34.p3" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Step 1. Separation of variables
+<br class="ltx_break"></span>On a rectangular domain, we can find the sol’n by separation of variables. We assume that</p>
+<table id="Ch0.Ex506" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex506.m1" class="ltx_Math" alttext="u(x,y)=X(x)Y(y)." display="block"><mrow><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>X</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo>⁢</mo><mi>Y</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(4)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Substituting (4) into (1) yields</p>
+<table id="Ch0.Ex507" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex507.m1" class="ltx_Math" alttext="X^{\prime\prime}Y+XY^{\prime\prime}=0." display="block"><mrow><mrow><mrow><mrow><msup><mi>X</mi><mo>′′</mo></msup><mo>⁢</mo><mi>Y</mi></mrow><mo>+</mo><mrow><mi>X</mi><mo>⁢</mo><msup><mi>Y</mi><mo>′′</mo></msup></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<table id="Ch0.Ex508" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex508.m1" class="ltx_Math" alttext="-\frac{X^{\prime\prime}(x)}{X(x)}=\frac{Y^{\prime\prime}(y)}{Y(y)}." display="block"><mrow><mrow><mrow><mo>−</mo><mfrac><mrow><msup><mi>X</mi><mo>′′</mo></msup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow><mrow><mi>X</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></mfrac></mrow><mo>=</mo><mfrac><mrow><msup><mi>Y</mi><mo>′′</mo></msup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mrow><mi>Y</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></mfrac></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(5)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">The left-hand side is a function of <math id="Ch0.Sx2.SSx34.p3.m1" class="ltx_Math" alttext="x" display="inline"><mi>x</mi></math>, and the right-hand side is a
+function of <math id="Ch0.Sx2.SSx34.p3.m2" class="ltx_Math" alttext="y" display="inline"><mi>y</mi></math>, and the identity holds for arbitrary <math id="Ch0.Sx2.SSx34.p3.m3" class="ltx_Math" alttext="(x,y)\in[0,L]\times[0,D]" display="inline"><mrow><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><mo>∈</mo><mrow><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mi>L</mi><mo rspace="0.055em" stretchy="false">]</mo></mrow><mo rspace="0.222em">×</mo><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mi>D</mi><mo stretchy="false">]</mo></mrow></mrow></mrow></math>, which can only happen if both the left-hand side
+and the right-hand side equal to some constant, say <math id="Ch0.Sx2.SSx34.p3.m4" class="ltx_Math" alttext="\lambda" display="inline"><mi>λ</mi></math>,</p>
+<table id="Ch0.Ex509" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex509.m1" class="ltx_Math" alttext="-\frac{X^{\prime\prime}}{X}=\frac{Y^{\prime\prime}}{Y}=\lambda," display="block"><mrow><mrow><mrow><mo>−</mo><mfrac><msup><mi>X</mi><mo>′′</mo></msup><mi>X</mi></mfrac></mrow><mo>=</mo><mfrac><msup><mi>Y</mi><mo>′′</mo></msup><mi>Y</mi></mfrac><mo>=</mo><mi>λ</mi></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(6)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">from which we derive that</p>
+<table id="Ch0.Ex510" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex510.m1" class="ltx_Math" alttext="X^{\prime\prime}+\lambda X=0," display="block"><mrow><mrow><mrow><msup><mi>X</mi><mo>′′</mo></msup><mo>+</mo><mrow><mi>λ</mi><mo>⁢</mo><mi>X</mi></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(7)</span></td>
+</tr></tbody>
+</table>
+<table id="Ch0.Ex511" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex511.m1" class="ltx_Math" alttext="Y^{\prime\prime}-\lambda Y=0." display="block"><mrow><mrow><mrow><msup><mi>Y</mi><mo>′′</mo></msup><mo>−</mo><mrow><mi>λ</mi><mo>⁢</mo><mi>Y</mi></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(8)</span></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx2.SSx34.p4" class="ltx_para">
+<p class="ltx_p">The <span class="ltx_text ltx_font_italic">homogeneous</span> boundary conditions in (2) imply for <math id="Ch0.Sx2.SSx34.p4.m1" class="ltx_Math" alttext="X" display="inline"><mi>X</mi></math> that</p>
+<table id="Ch0.Sx5.EGx18" class="ltx_equationgroup ltx_eqn_align ltx_eqn_table">
+
+<tbody id="Ch0.Ex512"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex512.m1" class="ltx_Math" alttext="\displaystyle u(0,y)=X(0)Y(y)=0\,\textrm{ for any }0&lt;y&lt;D\Longrightarrow X(0)=0," display="inline"><mrow><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>X</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><mo>⁢</mo><mi>Y</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mn>0</mn><mo lspace="0.170em">⁢</mo><mtext> for any </mtext><mo>⁢</mo><mn>0</mn></mrow><mo>&lt;</mo><mi>y</mi><mo>&lt;</mo><mi>D</mi><mo stretchy="false">⟹</mo><mrow><mi>X</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(9)</span></td>
+</tr></tbody>
+<tbody id="Ch0.Ex513"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex513.m1" class="ltx_Math" alttext="\displaystyle u(L,y)=X(L)Y(y)=0\,\textrm{ for any }0&lt;y&lt;D\Longrightarrow X(L)=0." display="inline"><mrow><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>L</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>X</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow><mo>⁢</mo><mi>Y</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mn>0</mn><mo lspace="0.170em">⁢</mo><mtext> for any </mtext><mo>⁢</mo><mn>0</mn></mrow><mo>&lt;</mo><mi>y</mi><mo>&lt;</mo><mi>D</mi><mo stretchy="false">⟹</mo><mrow><mi>X</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(10)</span></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx2.SSx34.p5" class="ltx_para">
+<p class="ltx_p">The nonhomogeneous boundary conditions at <math id="Ch0.Sx2.SSx34.p5.m1" class="ltx_Math" alttext="y=0" display="inline"><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math> and <math id="Ch0.Sx2.SSx34.p5.m2" class="ltx_Math" alttext="y=D" display="inline"><mrow><mi>y</mi><mo>=</mo><mi>D</mi></mrow></math> do not
+yield any useful information for either <math id="Ch0.Sx2.SSx34.p5.m3" class="ltx_Math" alttext="X(x)" display="inline"><mrow><mi>X</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></math> or <math id="Ch0.Sx2.SSx34.p5.m4" class="ltx_Math" alttext="Y(y)" display="inline"><mrow><mi>Y</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></math>, and is
+unused for now.</p>
+</div>
+<div id="Ch0.Sx2.SSx34.p6" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Step 2. Solve the Sturm-Liouville problem
+<br class="ltx_break"></span>Equation (7) and boundary conditions (8) and (9) form a
+Sturm-Liouville problem for <math id="Ch0.Sx2.SSx34.p6.m1" class="ltx_Math" alttext="X" display="inline"><mi>X</mi></math>,</p>
+<table id="Ch0.Ex514" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex514.m1" class="ltx_math_unparsed" alttext="\left\{\begin{aligned} &amp;X^{\prime\prime}+\lambda X=0,&amp;&amp;0&lt;x&lt;L,\\
+&amp;X(0)=X(L)=0.\end{aligned}\right." display="block"><mrow><mo>{</mo><mtable columnspacing="0pt" displaystyle="true" rowspacing="0pt"><mtr><mtd></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><msup><mi>X</mi><mo>′′</mo></msup><mo>+</mo><mrow><mi>λ</mi><mo>⁢</mo><mi>X</mi></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo>,</mo></mrow></mtd><mtd></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mi>L</mi></mrow><mo>,</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><mi>X</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>X</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo lspace="0em">.</mo></mrow></mtd></mtr></mtable></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(11)</span></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx2.SSx34.p7" class="ltx_para">
+<p class="ltx_p">This is a regular Sturm-Liouville problem, and it has infinite number
+of solutions (eigenfunctions) corresponding to infinite number of
+values for <math id="Ch0.Sx2.SSx34.p7.m1" class="ltx_Math" alttext="\lambda" display="inline"><mi>λ</mi></math> (eigenvalues). Using techniques
+from last Chapter, we find that problem (11) has</p>
+<table id="Ch0.Sx5.EGx19" class="ltx_equationgroup ltx_eqn_align ltx_eqn_table">
+
+<tbody id="Ch0.Ex515"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><span class="ltx_text ltx_markedasmath">eigenvalues</span></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex515.m2" class="ltx_Math" alttext="\displaystyle\lambda_{n}=\left(\frac{n\pi}{L}\right)^{2},\qquad n\geq 1," display="inline"><mrow><mrow><mrow><msub><mi>λ</mi><mi>n</mi></msub><mo>=</mo><msup><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow><mn>2</mn></msup></mrow><mo rspace="2.167em">,</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex516"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><span class="ltx_text ltx_markedasmath">eigenfunctions</span></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex516.m2" class="ltx_Math" alttext="\displaystyle X_{n}=\sin\left(\frac{n\pi x}{L}\right),\qquad n\geq 1." display="inline"><mrow><mrow><mrow><msub><mi>X</mi><mi>n</mi></msub><mo>=</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx2.SSx34.p8" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Step 3. Solve the equation for <math id="Ch0.Sx2.SSx34.p8.m1" class="ltx_Math" alttext="Y" display="inline"><mi>Y</mi></math>
+<br class="ltx_break"></span>Substitute <math id="Ch0.Sx2.SSx34.p8.m2" class="ltx_Math" alttext="\lambda_{n}" display="inline"><msub><mi>λ</mi><mi>n</mi></msub></math> into (8),</p>
+<table id="Ch0.Ex517" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex517.m1" class="ltx_Math" alttext="Y^{\prime\prime}-\left(\frac{n\pi}{L}\right)^{2}Y=0." display="block"><mrow><mrow><mrow><msup><mi>Y</mi><mo>′′</mo></msup><mo>−</mo><mrow><msup><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>⁢</mo><mi>Y</mi></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(12)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">The solutions to this equation can be found using the method of
+charasteristic equations (See last chapter),</p>
+<table id="Ch0.Sx5.EGx20" class="ltx_equationgroup ltx_eqn_align ltx_eqn_table">
+
+<tbody id="Ch0.Ex518"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex518.m1" class="ltx_Math" alttext="\displaystyle Y_{n}(y)=A_{n}\cosh\left(\frac{n\pi y}{L}\right)+B_{n}\sinh\left%
+(\frac{n\pi y}{L}\right)." display="inline"><mrow><mrow><mrow><msub><mi>Y</mi><mi>n</mi></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><msub><mi>A</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>cosh</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>y</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow></mrow><mo>+</mo><mrow><msub><mi>B</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>sinh</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>y</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx2.SSx34.p9" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Step 4. Assembly of the final solution
+<br class="ltx_break"></span>For each <math id="Ch0.Sx2.SSx34.p9.m1" class="ltx_Math" alttext="n\geq 1" display="inline"><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>, the product,</p>
+<table id="Ch0.Ex519" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex519.m1" class="ltx_Math" alttext="u_{n}(x,y)\equiv X_{n}Y_{n}=\sin\left(\frac{n\pi x}{L}\right)\left(A_{n}\cosh%
+\left(\frac{n\pi y}{L}\right)+B_{n}\sinh\left(\frac{n\pi y}{L}\right)\right)" display="block"><mrow><mrow><msub><mi>u</mi><mi>n</mi></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>≡</mo><mrow><msub><mi>X</mi><mi>n</mi></msub><mo>⁢</mo><msub><mi>Y</mi><mi>n</mi></msub></mrow><mo>=</mo><mrow><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow><mo>⁢</mo><mrow><mo>(</mo><mrow><mrow><msub><mi>A</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>cosh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>y</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow><mo>+</mo><mrow><msub><mi>B</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>sinh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>y</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">solves the Laplace equation (1), and satisfy two of the homogeneous
+boundary conditions at <math id="Ch0.Sx2.SSx34.p9.m2" class="ltx_Math" alttext="x=0" display="inline"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> and <math id="Ch0.Sx2.SSx34.p9.m3" class="ltx_Math" alttext="x=L" display="inline"><mrow><mi>x</mi><mo>=</mo><mi>L</mi></mrow></math>. It is easy to see that, the
+sum of these products,</p>
+<table id="Ch0.Ex520" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex520.m1" class="ltx_Math" alttext="u(x,y)\equiv\sum_{n=1}^{\infty}u_{n}(x,y)=\sum_{n=1}^{\infty}\sin\left(\frac{n%
+\pi x}{L}\right)\left(A_{n}\cosh\left(\frac{n\pi y}{L}\right)+B_{n}\sinh\left(%
+\frac{n\pi y}{L}\right)\right)" display="block"><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo rspace="0.111em">≡</mo><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mrow><msub><mi>u</mi><mi>n</mi></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><mo rspace="0.111em">=</mo><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mrow><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow><mo>⁢</mo><mrow><mo>(</mo><mrow><mrow><msub><mi>A</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>cosh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>y</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow><mo>+</mo><mrow><msub><mi>B</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>sinh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>y</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(13)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">also solves the equation and satisfy the homogeneous boundary
+conditions. The coefficients can be determined using the remaining
+boundary conditions at <math id="Ch0.Sx2.SSx34.p9.m4" class="ltx_Math" alttext="y=0" display="inline"><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math> and <math id="Ch0.Sx2.SSx34.p9.m5" class="ltx_Math" alttext="y=D" display="inline"><mrow><mi>y</mi><mo>=</mo><mi>D</mi></mrow></math>, which so far haven’t been
+used.</p>
+</div>
+<div id="Ch0.Sx2.SSx34.p10" class="ltx_para">
+<p class="ltx_p">Set <math id="Ch0.Sx2.SSx34.p10.m1" class="ltx_Math" alttext="y=0" display="inline"><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math> in (13),</p>
+<table id="Ch0.Ex521" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex521.m1" class="ltx_Math" alttext="u(x,0)=\sum_{n=1}^{\infty}A_{n}\sin\left(\frac{n\pi x}{L}\right)=f(x)." display="block"><mrow><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mrow><mo rspace="0.111em">=</mo><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mrow><msub><mi>A</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mrow><mo>=</mo><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Here, at the bottom boundary <math id="Ch0.Sx2.SSx34.p10.m2" class="ltx_Math" alttext="y=0" display="inline"><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>, the entire equation reduces a sine
+series expansion of function <math id="Ch0.Sx2.SSx34.p10.m3" class="ltx_Math" alttext="f(x)" display="inline"><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></math>, and the coefficients <math id="Ch0.Sx2.SSx34.p10.m4" class="ltx_Math" alttext="A_{n}" display="inline"><msub><mi>A</mi><mi>n</mi></msub></math> can be
+calculated using the standard techniques for Fourier series (Chapter 2),</p>
+<table id="Ch0.Sx5.EGx21" class="ltx_equationgroup ltx_eqn_align ltx_eqn_table">
+
+<tbody id="Ch0.Ex522"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex522.m1" class="ltx_Math" alttext="\displaystyle A_{n}\int_{0}^{L}\sin\left(\frac{n\pi x}{L}\right)\sin\left(%
+\frac{n\pi x}{L}\right)\,dx" display="inline"><mrow><msub><mi>A</mi><mi>n</mi></msub><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup></mstyle><mrow><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>x</mi></mrow></mrow></mrow></mrow></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex522.m2" class="ltx_Math" alttext="\displaystyle=\int_{0}^{L}\sin\left(\frac{n\pi x}{L}\right)f(x)\,dx," display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup></mstyle><mrow><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow><mo>⁢</mo><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>x</mi></mrow></mrow></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex523"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex523.m1" class="ltx_Math" alttext="\displaystyle A_{n}\frac{L}{2}" display="inline"><mrow><msub><mi>A</mi><mi>n</mi></msub><mo>⁢</mo><mstyle displaystyle="true"><mfrac><mi>L</mi><mn>2</mn></mfrac></mstyle></mrow></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex523.m2" class="ltx_Math" alttext="\displaystyle=\int_{0}^{L}f(x)\sin\left(\frac{n\pi x}{L}\right)\,dx," display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup></mstyle><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>x</mi></mrow></mrow></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex524"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex524.m1" class="ltx_Math" alttext="\displaystyle A_{n}" display="inline"><msub><mi>A</mi><mi>n</mi></msub></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex524.m2" class="ltx_Math" alttext="\displaystyle=\frac{2}{L}\int_{0}^{L}f(x)\sin\left(\frac{n\pi x}{L}\right)\,dx." display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>L</mi></mfrac></mstyle><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup></mstyle><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>x</mi></mrow></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(14)</span></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx2.SSx34.p11" class="ltx_para">
+<p class="ltx_p">Set <math id="Ch0.Sx2.SSx34.p11.m1" class="ltx_Math" alttext="y=D" display="inline"><mrow><mi>y</mi><mo>=</mo><mi>D</mi></mrow></math> in (13),</p>
+<table id="Ch0.Sx5.EGx22" class="ltx_equationgroup ltx_eqn_align ltx_eqn_table">
+
+<tbody id="Ch0.Ex525"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex525.m1" class="ltx_Math" alttext="\displaystyle u(x,D)=\sum_{n=1}^{\infty}\sin\left(\frac{n\pi x}{L}\right)\left%
+(A_{n}\cosh\left(\frac{n\pi D}{L}\right)+B_{n}\sinh\left(\frac{n\pi D}{L}%
+\right)\right)=g(x)." display="inline"><mrow><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>D</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mstyle displaystyle="true"><munderover><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover></mstyle><mrow><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow><mo>⁢</mo><mrow><mo>(</mo><mrow><mrow><msub><mi>A</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>cosh</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>D</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow></mrow><mo>+</mo><mrow><msub><mi>B</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>sinh</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>D</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow><mo>=</mo><mrow><mi>g</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">This equation is slight more complex than the previous one, but if we
+view the expression involving <math id="Ch0.Sx2.SSx34.p11.m2" class="ltx_Math" alttext="A_{n}" display="inline"><msub><mi>A</mi><mi>n</mi></msub></math> and <math id="Ch0.Sx2.SSx34.p11.m3" class="ltx_Math" alttext="B_{n}" display="inline"><msub><mi>B</mi><mi>n</mi></msub></math> as a whole, and call it
+<math id="Ch0.Sx2.SSx34.p11.m4" class="ltx_Math" alttext="C_{n}" display="inline"><msub><mi>C</mi><mi>n</mi></msub></math>,</p>
+<table id="Ch0.Ex526" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex526.m1" class="ltx_Math" alttext="C_{n}=A_{n}\cosh\left(\frac{n\pi D}{L}\right)+B_{n}\sinh\left(\frac{n\pi D}{L}%
+\right)," display="block"><mrow><mrow><msub><mi>C</mi><mi>n</mi></msub><mo>=</mo><mrow><mrow><msub><mi>A</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>cosh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>D</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow><mo>+</mo><mrow><msub><mi>B</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>sinh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>D</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">then the equation takes the form</p>
+<table id="Ch0.Ex527" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex527.m1" class="ltx_Math" alttext="\sum_{n=1}^{\infty}C_{n}\sin\left(\frac{n\pi x}{L}\right)=g(x)." display="block"><mrow><mrow><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mrow><msub><mi>C</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mrow><mo>=</mo><mrow><mi>g</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Now it is clear that it still a sine series expansion, of <math id="Ch0.Sx2.SSx34.p11.m5" class="ltx_Math" alttext="g(x)" display="inline"><mrow><mi>g</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></math> on
+the top boundary.
+The coefficient <math id="Ch0.Sx2.SSx34.p11.m6" class="ltx_Math" alttext="C_{n}" display="inline"><msub><mi>C</mi><mi>n</mi></msub></math> can be calculated,</p>
+<table id="Ch0.Ex528" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex528.m1" class="ltx_Math" alttext="C_{n}=\frac{2}{L}\int_{0}^{L}g(x)\sin\left(\frac{n\pi x}{L}\right)\,dx." display="block"><mrow><mrow><msub><mi>C</mi><mi>n</mi></msub><mo>=</mo><mrow><mfrac><mn>2</mn><mi>L</mi></mfrac><mo>⁢</mo><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup><mrow><mi>g</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>x</mi></mrow></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(15)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">The coefficient <math id="Ch0.Sx2.SSx34.p11.m7" class="ltx_Math" alttext="B_{n}" display="inline"><msub><mi>B</mi><mi>n</mi></msub></math> can be calculated from it, since <math id="Ch0.Sx2.SSx34.p11.m8" class="ltx_Math" alttext="A_{n}" display="inline"><msub><mi>A</mi><mi>n</mi></msub></math> has
+already been found,</p>
+<table id="Ch0.Ex529" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex529.m1" class="ltx_Math" alttext="B_{n}=\frac{1}{\sinh\left(\frac{n\pi D}{L}\right)}\left[C_{n}-A_{n}\cosh\left(%
+\frac{n\pi D}{L}\right)\right]." display="block"><mrow><mrow><msub><mi>B</mi><mi>n</mi></msub><mo>=</mo><mrow><mfrac><mn>1</mn><mrow><mi>sinh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>D</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mfrac><mo>⁢</mo><mrow><mo>[</mo><mrow><msub><mi>C</mi><mi>n</mi></msub><mo>−</mo><mrow><msub><mi>A</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>cosh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>D</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mrow><mo>]</mo></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(16)</span></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx2.SSx34.p12" class="ltx_para">
+<p class="ltx_p">To summarize, the solution to the boundary value problem (1)–(3) is
+given by (13), with the coefficients <math id="Ch0.Sx2.SSx34.p12.m1" class="ltx_Math" alttext="A_{n}" display="inline"><msub><mi>A</mi><mi>n</mi></msub></math> and <math id="Ch0.Sx2.SSx34.p12.m2" class="ltx_Math" alttext="B_{n}" display="inline"><msub><mi>B</mi><mi>n</mi></msub></math> given in
+(14)–(16). It is generally not possible to express the solution to
+this problem in a finite form of elementary functions, but it can be
+expressed in an infinite function series.</p>
+</div>
+</section>
+<section id="Ch0.Sx2.SSx35" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">Example 2 (Neumann BC’s)</h3>
+
+<div id="Ch0.Sx2.SSx35.p1" class="ltx_para">
+<p class="ltx_p">Solve the following elliptic boundary value problem, with the Laplace
+equation on a rectangular domain, with homogeneous Neumann boundary
+conditons in the <math id="Ch0.Sx2.SSx35.p1.m1" class="ltx_Math" alttext="x" display="inline"><mi>x</mi></math>-direction,</p>
+<table id="Ch0.Sx5.EGx23" class="ltx_equationgroup ltx_eqn_align ltx_eqn_table">
+
+<tbody id="Ch0.Ex530"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex530.m1" class="ltx_Math" alttext="\displaystyle\frac{\partial^{2}u}{\partial x^{2}}+\frac{\partial^{2}u}{%
+\partial y^{2}}=0,\qquad 0&lt;x&lt;L,\quad 0&lt;y&lt;D." display="inline"><mrow><mrow><mrow><mrow><mrow><mstyle displaystyle="true"><mfrac><mrow><msup><mo>∂</mo><mn>2</mn></msup><mi>u</mi></mrow><mrow><mo rspace="0em">∂</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><msup><mo>∂</mo><mn>2</mn></msup><mi>u</mi></mrow><mrow><mo rspace="0em">∂</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac></mstyle></mrow><mo>=</mo><mn>0</mn></mrow><mo rspace="2.167em">,</mo><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mi>L</mi></mrow></mrow><mo rspace="1.167em">,</mo><mrow><mn>0</mn><mo>&lt;</mo><mi>y</mi><mo>&lt;</mo><mi>D</mi></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(1)</span></td>
+</tr></tbody>
+<tbody id="Ch0.Ex531"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex531.m1" class="ltx_Math" alttext="\displaystyle\left.\frac{\partial u}{\partial x}\right|_{x=0}=0,\qquad\left.%
+\frac{\partial u}{\partial x}\right|_{x=L}=0,\qquad 0&lt;y&lt;D." display="inline"><mrow><mrow><mrow><msub><mrow><mstyle displaystyle="true"><mfrac><mrow><mo rspace="0em">∂</mo><mi>u</mi></mrow><mrow><mo rspace="0em">∂</mo><mi>x</mi></mrow></mfrac></mstyle><mo>|</mo></mrow><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></msub><mo>=</mo><mn>0</mn></mrow><mo rspace="2.167em">,</mo><mrow><mrow><msub><mrow><mstyle displaystyle="true"><mfrac><mrow><mo rspace="0em">∂</mo><mi>u</mi></mrow><mrow><mo rspace="0em">∂</mo><mi>x</mi></mrow></mfrac></mstyle><mo>|</mo></mrow><mrow><mi>x</mi><mo>=</mo><mi>L</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><mo rspace="2.167em">,</mo><mrow><mn>0</mn><mo>&lt;</mo><mi>y</mi><mo>&lt;</mo><mi>D</mi></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(2)</span></td>
+</tr></tbody>
+<tbody id="Ch0.Ex532"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex532.m1" class="ltx_Math" alttext="\displaystyle u(x,0)=0,\qquad u(x,D)=f(x),\qquad 0&lt;x&lt;L." display="inline"><mrow><mrow><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo rspace="2.167em">,</mo><mrow><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>D</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mi>L</mi></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(3)</span></td>
+</tr></tbody>
+</table>
+</div>
+<figure id="Ch0.F22" class="ltx_figure"><img src="figures/chapter05_neumann_bc_rectangle.png" id="Ch0.F22.g1" class="ltx_graphics ltx_centering ltx_img_landscape" width="431" height="198" alt="Refer to caption">
+<figcaption class="ltx_caption"><span class="ltx_tag ltx_tag_figure">Figure 22: </span>Laplace equation on a rectangular domain with homogeneous
+Neumann boundary conditions in the <math id="Ch0.F22.m2" class="ltx_Math" alttext="x" display="inline"><mi>x</mi></math>-direction.</figcaption>
+</figure>
+<div id="Ch0.Sx2.SSx35.p2" class="ltx_para">
+<p class="ltx_p">In the context of heat transfer, Dirichlet BCs represent specified
+temperature along the boundary, while Neumann BCs represent specified
+heat fluxes across the boundary. Homogeneous Neumann BCs imply that
+the boundary is insulated for heat. See Figure <a href="#Ch0.F22" title="Figure 22 ‣ Example 2 (Neumann BC’s) ‣ Fourier series and Fourier transform ‣ Numerical Methods for Engineers" class="ltx_ref"><span class="ltx_text ltx_ref_tag">22</span></a>.</p>
+</div>
+<div id="Ch0.Sx2.SSx35.p3" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_italic">Solution:
+<br class="ltx_break"></span><span class="ltx_text ltx_font_bold">Step 1. Separation of variables
+<br class="ltx_break"></span>As before we assume that the solution can be written as</p>
+<table id="Ch0.Ex533" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex533.m1" class="ltx_Math" alttext="u(x,y)=X(x)Y(y)." display="block"><mrow><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>X</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo>⁢</mo><mi>Y</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(4)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Substitute (4) into (1), we obtain that</p>
+<table id="Ch0.Ex534" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex534.m1" class="ltx_Math" alttext="X^{\prime\prime}+\lambda X=0," display="block"><mrow><mrow><mrow><msup><mi>X</mi><mo>′′</mo></msup><mo>+</mo><mrow><mi>λ</mi><mo>⁢</mo><mi>X</mi></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(5)</span></td>
+</tr></tbody>
+</table>
+<table id="Ch0.Ex535" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex535.m1" class="ltx_Math" alttext="Y^{\prime\prime}-\lambda Y=0," display="block"><mrow><mrow><mrow><msup><mi>Y</mi><mo>′′</mo></msup><mo>−</mo><mrow><mi>λ</mi><mo>⁢</mo><mi>Y</mi></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(6)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">where <math id="Ch0.Sx2.SSx35.p3.m1" class="ltx_Math" alttext="\lambda" display="inline"><mi>λ</mi></math> are some constants. Substitute (4) into BCs (2),</p>
+<table id="Ch0.Ex536" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex536.m1" class="ltx_Math" alttext="X^{\prime}(0)Y(y)=0,\qquad X^{\prime}(L)Y(y)=0,\qquad 0&lt;y&lt;D." display="block"><mrow><mrow><mrow><mrow><msup><mi>X</mi><mo>′</mo></msup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><mo>⁢</mo><mi>Y</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo rspace="2.167em">,</mo><mrow><mrow><mrow><msup><mi>X</mi><mo>′</mo></msup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow><mo>⁢</mo><mi>Y</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo rspace="2.167em">,</mo><mrow><mn>0</mn><mo>&lt;</mo><mi>y</mi><mo>&lt;</mo><mi>D</mi></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Since <math id="Ch0.Sx2.SSx35.p3.m2" class="ltx_Math" alttext="y" display="inline"><mi>y</mi></math> is arbitrary and <math id="Ch0.Sx2.SSx35.p3.m3" class="ltx_Math" alttext="Y(y)" display="inline"><mrow><mi>Y</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></math> is expected to be a non-trivial function, then we must have</p>
+<table id="Ch0.Ex537" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex537.m1" class="ltx_Math" alttext="X^{\prime}(0)=0,\qquad X^{\prime}(L)=0." display="block"><mrow><mrow><mrow><mrow><msup><mi>X</mi><mo>′</mo></msup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo rspace="2.167em">,</mo><mrow><mrow><msup><mi>X</mi><mo>′</mo></msup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(7)</span></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx2.SSx35.p4" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Step 2. Solve the Sturm-Liouville problem
+<br class="ltx_break"></span>Equation (5) and boundary conditions (7) form a Sturm-Liouville
+problem for <math id="Ch0.Sx2.SSx35.p4.m1" class="ltx_Math" alttext="X(x)" display="inline"><mrow><mi>X</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></math>. It is of a familiar type, and by techniques we
+learned in the last chapter, we find that
+the only non-trivial solutions to (5)+(7) are the eigenfunctions</p>
+<table id="Ch0.Ex538" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex538.m1" class="ltx_Math" alttext="X_{n}(x)=\cos\left(\frac{n\pi x}{L}\right),\qquad n\geq 0." display="block"><mrow><mrow><mrow><mrow><msub><mi>X</mi><mi>n</mi></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(8)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Corresponding to eigenvalues</p>
+<table id="Ch0.Ex539" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex539.m1" class="ltx_Math" alttext="\lambda_{n}=\left(\frac{n\pi}{L}\right)^{2},\qquad n\geq 0." display="block"><mrow><mrow><mrow><msub><mi>λ</mi><mi>n</mi></msub><mo>=</mo><msup><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup></mrow><mo rspace="2.167em">,</mo><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(9)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">We note that, when <math id="Ch0.Sx2.SSx35.p4.m2" class="ltx_Math" alttext="n=0" display="inline"><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math>, <math id="Ch0.Sx2.SSx35.p4.m3" class="ltx_Math" alttext="\lambda_{0}=0" display="inline"><mrow><msub><mi>λ</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow></math>, and <math id="Ch0.Sx2.SSx35.p4.m4" class="ltx_Math" alttext="y_{0}=1" display="inline"><mrow><msub><mi>y</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow></math> is
+technically a non-trivial (i.e. non-zero) solution to the S–L
+problem.</p>
+</div>
+<div id="Ch0.Sx2.SSx35.p5" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Step 3. Solve the equation for <math id="Ch0.Sx2.SSx35.p5.m1" class="ltx_Math" alttext="Y" display="inline"><mi>Y</mi></math>
+<br class="ltx_break"></span>Substitute (9) into (6)</p>
+<table id="Ch0.Ex540" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex540.m1" class="ltx_Math" alttext="Y^{\prime\prime}-\left(\frac{n\pi}{L}\right)^{2}Y=0." display="block"><mrow><mrow><mrow><msup><mi>Y</mi><mo>′′</mo></msup><mo>−</mo><mrow><msup><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>⁢</mo><mi>Y</mi></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">If <math id="Ch0.Sx2.SSx35.p5.m2" class="ltx_Math" alttext="n=0" display="inline"><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math>, the sol’n has the general form</p>
+<table id="Ch0.Ex541" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex541.m1" class="ltx_Math" alttext="Y_{0}(y)=A_{0}y+B_{0}." display="block"><mrow><mrow><mrow><msub><mi>Y</mi><mn>0</mn></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>⁢</mo><mi>y</mi></mrow><mo>+</mo><msub><mi>B</mi><mn>0</mn></msub></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">For <math id="Ch0.Sx2.SSx35.p5.m3" class="ltx_Math" alttext="n\geq 1" display="inline"><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>, its solutions have the general form</p>
+<table id="Ch0.Ex542" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex542.m1" class="ltx_Math" alttext="Y_{n}(y)=A_{n}\cosh\left(\frac{n\pi y}{L}\right)+B_{n}\sinh\left(\frac{n\pi y}%
+{L}\right)." display="block"><mrow><mrow><mrow><msub><mi>Y</mi><mi>n</mi></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><msub><mi>A</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>cosh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>y</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow><mo>+</mo><mrow><msub><mi>B</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>sinh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>y</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx2.SSx35.p6" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Step 4. Assemble the final solution
+<br class="ltx_break"></span>For each <math id="Ch0.Sx2.SSx35.p6.m1" class="ltx_Math" alttext="n\geq 0" display="inline"><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></math>, the product <math id="Ch0.Sx2.SSx35.p6.m2" class="ltx_Math" alttext="X_{n}Y_{n}" display="inline"><mrow><msub><mi>X</mi><mi>n</mi></msub><mo>⁢</mo><msub><mi>Y</mi><mi>n</mi></msub></mrow></math> solve the Laplace equation and
+satisfy the homogeneous BCs of (2).
+For each <math id="Ch0.Sx2.SSx35.p6.m3" class="ltx_Math" alttext="n" display="inline"><mi>n</mi></math>, in general, the product can not satisfy an arbitrary
+non-homogeneous BCs at <math id="Ch0.Sx2.SSx35.p6.m4" class="ltx_Math" alttext="y=D" display="inline"><mrow><mi>y</mi><mo>=</mo><mi>D</mi></mrow></math>. But a series that is made up of the
+product may be able to satisfy the non-homogeneous BCs.</p>
+</div>
+<div id="Ch0.Sx2.SSx35.p7" class="ltx_para">
+<p class="ltx_p">Thus we write</p>
+<table id="Ch0.Ex543" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex543.m1" class="ltx_Math" alttext="u(x,y)=A_{0}y+B_{0}+\sum_{n=1}^{\infty}\left[A_{n}\cosh\left(\frac{n\pi y}{L}%
+\right)+B_{n}\sinh\left(\frac{n\pi y}{L}\right)\right]\cos\left(\frac{n\pi x}{%
+L}\right)." display="block"><mrow><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>⁢</mo><mi>y</mi></mrow><mo>+</mo><msub><mi>B</mi><mn>0</mn></msub><mo rspace="0.055em">+</mo><mrow><munderover><mo movablelimits="false" rspace="0em">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mrow><mrow><mo>[</mo><mrow><mrow><msub><mi>A</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>cosh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>y</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow><mo>+</mo><mrow><msub><mi>B</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>sinh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>y</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mrow><mo>]</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(10)</span></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx2.SSx35.p8" class="ltx_para">
+<p class="ltx_p">Enforce the boundary conditions in (3),</p>
+<table id="Ch0.Ex544" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex544.m1" class="ltx_Math" alttext="u(x,0)=B_{0}+\sum_{n=1}^{\infty}A_{n}\cos\left(\frac{n\pi x}{L}\right)=0," display="block"><mrow><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><msub><mi>B</mi><mn>0</mn></msub><mo rspace="0.055em">+</mo><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mrow><msub><mi>A</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">which implies that</p>
+<table id="Ch0.Ex545" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex545.m1" class="ltx_Math" alttext="A_{n}=0\text{ for }n\geq 1,\quad B_{0}=0." display="block"><mrow><mrow><mrow><msub><mi>A</mi><mi>n</mi></msub><mo>=</mo><mrow><mn>0</mn><mo>⁢</mo><mtext> for </mtext><mo>⁢</mo><mi>n</mi></mrow><mo>≥</mo><mn>1</mn></mrow><mo rspace="1.167em">,</mo><mrow><msub><mi>B</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(11)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">At <math id="Ch0.Sx2.SSx35.p8.m1" class="ltx_Math" alttext="y=D" display="inline"><mrow><mi>y</mi><mo>=</mo><mi>D</mi></mrow></math>,</p>
+<table id="Ch0.Ex546" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex546.m1" class="ltx_Math" alttext="u(x,D)=A_{0}D+\sum_{n=1}^{\infty}B_{n}\sinh\left(\frac{n\pi D}{L}\right)\cos%
+\left(\frac{n\pi x}{L}\right)=f(x)." display="block"><mrow><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>D</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>⁢</mo><mi>D</mi></mrow><mo rspace="0.055em">+</mo><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mrow><msub><mi>B</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>sinh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>D</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mrow></mrow><mo>=</mo><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Integrating both sides on <math id="Ch0.Sx2.SSx35.p8.m2" class="ltx_Math" alttext="[0,L]" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mi>L</mi><mo stretchy="false">]</mo></mrow></math> yields</p>
+<table id="Ch0.Sx5.EGx24" class="ltx_equationgroup ltx_eqn_align ltx_eqn_table">
+
+<tbody id="Ch0.Ex547"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex547.m1" class="ltx_Math" alttext="\displaystyle A_{0}DL" display="inline"><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>⁢</mo><mi>D</mi><mo>⁢</mo><mi>L</mi></mrow></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex547.m2" class="ltx_Math" alttext="\displaystyle=\int_{0}^{L}f(x)\,dx," display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup></mstyle><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>x</mi></mrow></mrow></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex548"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex548.m1" class="ltx_Math" alttext="\displaystyle A_{0}" display="inline"><msub><mi>A</mi><mn>0</mn></msub></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex548.m2" class="ltx_Math" alttext="\displaystyle=\frac{1}{DL}\int_{0}^{L}f(x)\,dx." display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>D</mi><mo>⁢</mo><mi>L</mi></mrow></mfrac></mstyle><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup></mstyle><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>x</mi></mrow></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(12)</span></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx2.SSx35.p9" class="ltx_para">
+<p class="ltx_p">Multiplying both sides by <math id="Ch0.Sx2.SSx35.p9.m1" class="ltx_Math" alttext="\cos\left(\frac{m\pi x}{L}\right)" display="inline"><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>m</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></math> and
+integrating over <math id="Ch0.Sx2.SSx35.p9.m2" class="ltx_Math" alttext="[0,L]" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mi>L</mi><mo stretchy="false">]</mo></mrow></math>, and remembering the orthogonality between
+the eigenfunctions, we have</p>
+<table id="Ch0.Sx5.EGx25" class="ltx_equationgroup ltx_eqn_align ltx_eqn_table">
+
+<tbody id="Ch0.Ex549"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex549.m1" class="ltx_Math" alttext="\displaystyle B_{m}\sinh\left(\frac{m\pi D}{L}\right)\int_{0}^{L}\cos^{2}\left%
+(\frac{m\pi x}{L}\right)\,dx" display="inline"><mrow><msub><mi>B</mi><mi>m</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>sinh</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>m</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>D</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup></mstyle><mrow><mrow><msup><mi>cos</mi><mn>2</mn></msup><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>m</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>x</mi></mrow></mrow></mrow></mrow></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex549.m2" class="ltx_Math" alttext="\displaystyle=\int_{0}^{L}f(x)\cos\left(\frac{m\pi x}{L}\right)\,dx," display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup></mstyle><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>m</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>x</mi></mrow></mrow></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex550"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex550.m1" class="ltx_Math" alttext="\displaystyle B_{m}" display="inline"><msub><mi>B</mi><mi>m</mi></msub></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex550.m2" class="ltx_Math" alttext="\displaystyle=\frac{2}{L\sinh\left(\frac{m\pi D}{L}\right)}\int_{0}^{L}f(x)%
+\cos\left(\frac{m\pi x}{L}\right)\,dx." display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mrow><mi>L</mi><mo lspace="0.167em">⁢</mo><mrow><mi>sinh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>m</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>D</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mfrac></mstyle><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup></mstyle><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>m</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>x</mi></mrow></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx2.SSx35.p10" class="ltx_para">
+<p class="ltx_p">In summary, the sol’n can be written as</p>
+<table id="Ch0.Ex551" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex551.m1" class="ltx_Math" alttext="u(x,y)=\frac{y}{DL}\int_{0}^{L}f(x)\,dx+\sum_{n=1}^{\infty}B_{n}\sinh\left(%
+\frac{n\pi y}{L}\right)\cos\left(\frac{n\pi x}{L}\right)," display="block"><mrow><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><mfrac><mi>y</mi><mrow><mi>D</mi><mo>⁢</mo><mi>L</mi></mrow></mfrac><mo>⁢</mo><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>x</mi></mrow></mrow></mrow></mrow><mo rspace="0.055em">+</mo><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mrow><msub><mi>B</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>sinh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>y</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mrow></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">where</p>
+<table id="Ch0.Ex552" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex552.m1" class="ltx_Math" alttext="B_{n}=\frac{2}{L\sinh\left(\frac{n\pi D}{L}\right)}\int_{0}^{L}f(x)\cos\left(%
+\frac{n\pi x}{L}\right)\,dx." display="block"><mrow><mrow><msub><mi>B</mi><mi>n</mi></msub><mo>=</mo><mrow><mfrac><mn>2</mn><mrow><mi>L</mi><mo lspace="0.167em">⁢</mo><mrow><mi>sinh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>D</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mfrac><mo>⁢</mo><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>x</mi></mrow></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+</section>
+<section id="Ch0.Sx2.SSx36" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">The superposition Principle</h3>
+
+<div id="Ch0.Sx2.SSx36.p1" class="ltx_para">
+<p class="ltx_p">In each of the last two examples, there are a set of homogeneous
+boundary conditions, whether Dirichlet or Neumann, along one direction
+across the domain. The homogeneous boundary conditions allow us to
+form a Sturm-Liouville problem in each case, and obtain a sequence of
+eigenvalues and eigenfunctions, which become basis on which we build
+the solution to the original problem. What can we do if all the
+boundary conditions given are non-homogeneous?</p>
+</div>
+<figure id="Ch0.F23" class="ltx_figure"><img src="figures/chapter05_nonhomogeneous_rectangle.png" id="Ch0.F23.g1" class="ltx_graphics ltx_centering ltx_img_landscape" width="431" height="186" alt="Refer to caption">
+<figcaption class="ltx_caption"><span class="ltx_tag ltx_tag_figure">Figure 23: </span>Laplace equation on a rectangular domain with
+non-homogeneous boundary conditions</figcaption>
+</figure>
+<div id="Ch0.Sx2.SSx36.p2" class="ltx_para">
+<p class="ltx_p">Let us consider one simple example, with the Laplace equation with
+non-homogeneous Dirichlet boundary conditions on all sides of a
+rectangular domain (Figure <a href="#Ch0.F23" title="Figure 23 ‣ The superposition Principle ‣ Fourier series and Fourier transform ‣ Numerical Methods for Engineers" class="ltx_ref"><span class="ltx_text ltx_ref_tag">23</span></a>),</p>
+<table id="Ch0.Ex553" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex553.m1" class="ltx_math_unparsed" alttext="\left\{\begin{aligned} &amp;\frac{\partial^{2}u}{\partial x^{2}}+\frac{\partial^{2%
+}u}{\partial y^{2}}=0,&amp;&amp;0&lt;x&lt;L,\quad 0&lt;y&lt;D,\\
+&amp;u(0,y)=F(y),\,\,u(L,y)=G(y),&amp;&amp;0&lt;y&lt;D,\\
+&amp;u(x,0)=f(x),\,\,u(x,D)=g(x),&amp;&amp;0&lt;x&lt;L.\\
+\end{aligned}\right." display="block"><mrow><mo>{</mo><mtable columnspacing="0pt" displaystyle="true" rowspacing="0pt"><mtr><mtd></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><mfrac><mrow><msup><mo>∂</mo><mn>2</mn></msup><mi>u</mi></mrow><mrow><mo rspace="0em">∂</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mo>∂</mo><mn>2</mn></msup><mi>u</mi></mrow><mrow><mo rspace="0em">∂</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac></mrow><mo>=</mo><mn>0</mn></mrow><mo>,</mo></mrow></mtd><mtd></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mi>L</mi></mrow><mo rspace="1.167em">,</mo><mrow><mn>0</mn><mo>&lt;</mo><mi>y</mi><mo>&lt;</mo><mi>D</mi></mrow></mrow><mo>,</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>F</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><mo rspace="0.497em">,</mo><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>L</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>G</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></mrow></mrow><mo>,</mo></mrow></mtd><mtd></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mn>0</mn><mo>&lt;</mo><mi>y</mi><mo>&lt;</mo><mi>D</mi></mrow><mo>,</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><mo rspace="0.497em">,</mo><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>D</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>g</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></mrow></mrow><mo>,</mo></mrow></mtd><mtd></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mi>L</mi></mrow><mo lspace="0em">.</mo></mrow></mtd></mtr></mtable></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(1)</span></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx2.SSx36.p3" class="ltx_para">
+<p class="ltx_p">Because of the all-non-homogeneous boundary conditions, the procedure
+we laid out for <span class="ltx_text ltx_font_bold">Example 1 &amp; 2</span> above cannot be directly
+applied. Instead of (1), we consider the following two problems, each
+of which satisfy homogeneous boundary conditions along one direction
+across the domain,</p>
+<table id="Ch0.Ex554" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex554.m1" class="ltx_math_unparsed" alttext="\left\{\begin{aligned} &amp;\frac{\partial^{2}u_{1}}{\partial x^{2}}+\frac{%
+\partial^{2}u_{1}}{\partial y^{2}}=0,\\
+&amp;u_{1}(0,y)=F(y),&amp;u_{1}(L,y)&amp;=G(y),\\
+&amp;u_{1}(x,0)=0,&amp;u_{1}(x,D)&amp;=0,\end{aligned}\right." display="block"><mrow><mo>{</mo><mtable columnspacing="0pt" displaystyle="true" rowspacing="0pt"><mtr><mtd></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><mfrac><mrow><msup><mo>∂</mo><mn>2</mn></msup><msub><mi>u</mi><mn>1</mn></msub></mrow><mrow><mo rspace="0em">∂</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mo>∂</mo><mn>2</mn></msup><msub><mi>u</mi><mn>1</mn></msub></mrow><mrow><mo rspace="0em">∂</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac></mrow><mo>=</mo><mn>0</mn></mrow><mo>,</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>F</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><mo>,</mo></mrow></mtd><mtd class="ltx_align_right" columnalign="right"><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>L</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mi></mi><mo>=</mo><mrow><mi>G</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><mo>,</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo>,</mo></mrow></mtd><mtd class="ltx_align_right" columnalign="right"><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>D</mi><mo stretchy="false">)</mo></mrow></mrow></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mi></mi><mo>=</mo><mn>0</mn></mrow><mo>,</mo></mrow></mtd></mtr></mtable></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(2)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">and</p>
+<table id="Ch0.Ex555" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex555.m1" class="ltx_math_unparsed" alttext="\left\{\begin{aligned} &amp;\frac{\partial^{2}u_{2}}{\partial x^{2}}+\frac{%
+\partial^{2}u_{2}}{\partial y^{2}}=0,\\
+&amp;u_{2}(0,y)=0,&amp;u_{2}(L,y)&amp;=0,\\
+&amp;u_{2}(x,0)=f(x),&amp;u_{2}(x,D)&amp;=g(x).\end{aligned}\right." display="block"><mrow><mo>{</mo><mtable columnspacing="0pt" displaystyle="true" rowspacing="0pt"><mtr><mtd></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><mfrac><mrow><msup><mo>∂</mo><mn>2</mn></msup><msub><mi>u</mi><mn>2</mn></msub></mrow><mrow><mo rspace="0em">∂</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mo>∂</mo><mn>2</mn></msup><msub><mi>u</mi><mn>2</mn></msub></mrow><mrow><mo rspace="0em">∂</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac></mrow><mo>=</mo><mn>0</mn></mrow><mo>,</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><msub><mi>u</mi><mn>2</mn></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo>,</mo></mrow></mtd><mtd class="ltx_align_right" columnalign="right"><mrow><msub><mi>u</mi><mn>2</mn></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>L</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mi></mi><mo>=</mo><mn>0</mn></mrow><mo>,</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><msub><mi>u</mi><mn>2</mn></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><mo>,</mo></mrow></mtd><mtd class="ltx_align_right" columnalign="right"><mrow><msub><mi>u</mi><mn>2</mn></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>D</mi><mo stretchy="false">)</mo></mrow></mrow></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mi></mi><mo>=</mo><mrow><mi>g</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></mtd></mtr></mtable></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(3)</span></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx2.SSx36.p4" class="ltx_para">
+<p class="ltx_p">If <math id="Ch0.Sx2.SSx36.p4.m1" class="ltx_Math" alttext="u_{1}" display="inline"><msub><mi>u</mi><mn>1</mn></msub></math> is a solution of (2), and <math id="Ch0.Sx2.SSx36.p4.m2" class="ltx_Math" alttext="u_{2}" display="inline"><msub><mi>u</mi><mn>2</mn></msub></math> a solution of (3), then</p>
+<table id="Ch0.Ex556" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex556.m1" class="ltx_Math" alttext="u=u_{1}+u_{2}" display="block"><mrow><mi>u</mi><mo>=</mo><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>+</mo><msub><mi>u</mi><mn>2</mn></msub></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">satisfies the Laplace equation as well as the non-homogeneous BCs on
+all sides, and thus is a solution to the original problem (1).
+This is an application of the general <span class="ltx_text ltx_font_italic">superposition
+principle</span>. It allows us to break down a complex problems into
+several simpler problems.</p>
+</div>
+<div id="Ch0.Sx2.SSx36.p5" class="ltx_para">
+<p class="ltx_p">Each of the problems (2) and (3) can be solved using the 4-step
+procedure that we laid down before. It is unnecessary to repeat them
+here, as (2) and (3) each is very similar to <span class="ltx_text ltx_font_bold">Example 1</span> we dealt
+before. We will simply write down the solutions.</p>
+</div>
+<div id="Ch0.Sx2.SSx36.p6" class="ltx_para">
+<p class="ltx_p">The solution of (2) is given by the series</p>
+<table id="Ch0.Ex557" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex557.m1" class="ltx_math_unparsed" alttext="4)u_{1}(x,y)=\sum_{n=1}^{\infty}\left[A_{n}\cosh\left(\frac{n\pi x}{D}\right)+%
+B_{n}\sinh\left(\frac{n\pi x}{D}\right)\right]\sin\left(\frac{n\pi y}{D}\right)," display="block"><mrow><mn>4</mn><mo stretchy="false">)</mo><mi>u</mi><msub><mi></mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo><mo rspace="0.111em">=</mo><mo movablelimits="false">∑</mo><msub><mi></mi><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow></msub><msup><mi></mi><mi mathvariant="normal">∞</mi></msup><mo>[</mo><msub><mi>A</mi><mi>n</mi></msub><mi>cosh</mi><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>D</mi></mfrac><mo>)</mo></mrow><mo>+</mo><msub><mi>B</mi><mi>n</mi></msub><mi>sinh</mi><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>D</mi></mfrac><mo>)</mo></mrow><mo rspace="0.167em">]</mo><mi>sin</mi><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>y</mi></mrow><mi>D</mi></mfrac><mo>)</mo><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(()</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">with</p>
+<table id="Ch0.Sx5.EGx26" class="ltx_equationgroup ltx_eqn_align ltx_eqn_table">
+
+<tbody id="Ch0.Ex558"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex558.m1" class="ltx_Math" alttext="\displaystyle A_{n}=\frac{2}{D}\int_{0}^{D}F(y)\sin\left(\frac{n\pi y}{D}%
+\right)\,dy," display="inline"><mrow><mrow><msub><mi>A</mi><mi>n</mi></msub><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>D</mi></mfrac></mstyle><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>D</mi></msubsup></mstyle><mrow><mi>F</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>y</mi></mrow><mi>D</mi></mfrac></mstyle><mo>)</mo></mrow></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>y</mi></mrow></mrow></mrow></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex559"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex559.m1" class="ltx_Math" alttext="\displaystyle\widetilde{B}_{n}=\frac{2}{D}\int_{0}^{D}G(y)\sin\left(\frac{n\pi
+y%
+}{D}\right)\,dy," display="inline"><mrow><mrow><msub><mover accent="true"><mi>B</mi><mo>~</mo></mover><mi>n</mi></msub><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>D</mi></mfrac></mstyle><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>D</mi></msubsup></mstyle><mrow><mi>G</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>y</mi></mrow><mi>D</mi></mfrac></mstyle><mo>)</mo></mrow></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>y</mi></mrow></mrow></mrow></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex560"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex560.m1" class="ltx_Math" alttext="\displaystyle B_{n}=\frac{1}{\sinh\left(\frac{n\pi L}{D}\right)}\left[%
+\widetilde{B}_{n}-\cosh\left(\frac{n\pi L}{D}\right)A_{n}\right]." display="inline"><mrow><mrow><msub><mi>B</mi><mi>n</mi></msub><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>sinh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>L</mi></mrow><mi>D</mi></mfrac><mo>)</mo></mrow></mrow></mfrac></mstyle><mo>⁢</mo><mrow><mo>[</mo><mrow><msub><mover accent="true"><mi>B</mi><mo>~</mo></mover><mi>n</mi></msub><mo>−</mo><mrow><mrow><mi>cosh</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>L</mi></mrow><mi>D</mi></mfrac></mstyle><mo>)</mo></mrow></mrow><mo>⁢</mo><msub><mi>A</mi><mi>n</mi></msub></mrow></mrow><mo>]</mo></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx2.SSx36.p7" class="ltx_para">
+<p class="ltx_p">The solution to the problem (3) is given by the series</p>
+<table id="Ch0.Ex561" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex561.m1" class="ltx_Math" alttext="u_{2}(x,y)=\sum_{n=1}^{\infty}\left[C_{n}\cosh\left(\frac{n\pi y}{L}\right)+D_%
+{n}\sinh\left(\frac{n\pi y}{L}\right)\right]\sin\left(\frac{n\pi x}{L}\right)," display="block"><mrow><mrow><mrow><msub><mi>u</mi><mn>2</mn></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo rspace="0.111em">=</mo><mrow><munderover><mo movablelimits="false" rspace="0em">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mrow><mrow><mo>[</mo><mrow><mrow><msub><mi>C</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>cosh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>y</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow><mo>+</mo><mrow><msub><mi>D</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>sinh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>y</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mrow><mo>]</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(5)</span></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">with</p>
+<table id="Ch0.Sx5.EGx27" class="ltx_equationgroup ltx_eqn_align ltx_eqn_table">
+
+<tbody id="Ch0.Ex562"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex562.m1" class="ltx_Math" alttext="\displaystyle C_{n}" display="inline"><msub><mi>C</mi><mi>n</mi></msub></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex562.m2" class="ltx_Math" alttext="\displaystyle=\frac{2}{L}\int_{0}^{L}f(x)\sin\left(\frac{n\pi x}{L}\right)\,dx," display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>L</mi></mfrac></mstyle><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup></mstyle><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>x</mi></mrow></mrow></mrow></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex563"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex563.m1" class="ltx_Math" alttext="\displaystyle D_{n}" display="inline"><msub><mi>D</mi><mi>n</mi></msub></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex563.m2" class="ltx_Math" alttext="\displaystyle=\frac{1}{\sinh\left(\frac{n\pi D}{L}\right)}\left[\frac{2}{L}%
+\int_{0}^{L}g(x)\sin\left(\frac{n\pi x}{L}\right)\,dx-C_{n}\cosh\left(\frac{n%
+\pi D}{L}\right)\right]." display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>sinh</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>D</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mfrac></mstyle><mo>⁢</mo><mrow><mo>[</mo><mrow><mrow><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>L</mi></mfrac></mstyle><mo>⁢</mo><mrow><mstyle displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup></mstyle><mrow><mi>g</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>x</mi></mrow></mrow></mrow></mrow><mo>−</mo><mrow><msub><mi>C</mi><mi>n</mi></msub><mo lspace="0.167em">⁢</mo><mrow><mi>cosh</mi><mo>⁡</mo><mrow><mo>(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>D</mi></mrow><mi>L</mi></mfrac></mstyle><mo>)</mo></mrow></mrow></mrow></mrow><mo>]</mo></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx2.SSx36.p8" class="ltx_para">
+<p class="ltx_p">The solution to the original boundary value problem (1) is given by</p>
+<table id="Ch0.Ex564" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex564.m1" class="ltx_Math" alttext="u(x,y)=u_{1}(x,y)+u_{2}(x,y)." display="block"><mrow><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>+</mo><mrow><msub><mi>u</mi><mn>2</mn></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+<td rowspan="1" class="ltx_eqn_cell ltx_eqn_eqno ltx_align_middle ltx_align_right"><span class="ltx_tag ltx_tag_equation ltx_align_right">(6)</span></td>
+</tr></tbody>
+</table>
+</div>
+<div class="ltx_pagination ltx_role_newpage"></div>
+<div class="ltx_logical-block">
+        
+<div id="Ch0.Sx2.SSx36.p9" class="ltx_para">
+</div></div></section></section></article>
+</div>
+<footer class="ltx_page_footer">
+<div class="ltx_page_logo">Generated  on Thu Nov 26 14:32:53 2026 by <a href="http://dlmf.nist.gov/LaTeXML/" class="ltx_LaTeXML_logo"><span style="letter-spacing:-0.2em; margin-right:0.1em;">L<span class="ltx_font_smallcaps" style="position:relative; bottom:2.2pt;">a</span>T<span class="ltx_font_smallcaps" style="font-size:120%;position:relative; bottom:-0.2ex;">e</span></span><span style="font-size:90%; position:relative; bottom:-0.2ex;">XML</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9wKExQZLWTEaOUAAAAddEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIFRoZSBHSU1Q72QlbgAAAdpJREFUKM9tkL+L2nAARz9fPZNCKFapUn8kyI0e4iRHSR1Kb8ng0lJw6FYHFwv2LwhOpcWxTjeUunYqOmqd6hEoRDhtDWdA8ApRYsSUCDHNt5ul13vz4w0vWCgUnnEc975arX6ORqN3VqtVZbfbTQC4uEHANM3jSqXymFI6yWazP2KxWAXAL9zCUa1Wy2tXVxheKA9YNoR8Pt+aTqe4FVVVvz05O6MBhqUIBGk8Hn8HAOVy+T+XLJfLS4ZhTiRJgqIoVBRFIoric47jPnmeB1mW/9rr9ZpSSn3Lsmir1fJZlqWlUonKsvwWwD8ymc/nXwVBeLjf7xEKhdBut9Hr9WgmkyGEkJwsy5eHG5vN5g0AKIoCAEgkEkin0wQAfN9/cXPdheu6P33fBwB4ngcAcByHJpPJl+fn54mD3Gg0NrquXxeLRQAAwzAYj8cwTZPwPH9/sVg8PXweDAauqqr2cDjEer1GJBLBZDJBs9mE4zjwfZ85lAGg2+06hmGgXq+j3+/DsixYlgVN03a9Xu8jgCNCyIegIAgx13Vfd7vdu+FweG8YRkjXdWy329+dTgeSJD3ieZ7RNO0VAXAPwDEAO5VKndi2fWrb9jWl9Esul6PZbDY9Go1OZ7PZ9z/lyuD3OozU2wAAAABJRU5ErkJggg==" alt="Mascot Sammy"></a>
+</div></footer>
+</div>
+</body>
+</html>

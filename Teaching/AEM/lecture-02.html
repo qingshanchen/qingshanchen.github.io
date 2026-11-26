@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>Lecture 2</title>
+<!--Generated on Thu Nov 26 14:32:53 2026 by LaTeXML (version 0.8.8) http://dlmf.nist.gov/LaTeXML/.-->
+<!--Document created on   %****␣aem‐lectures.tex␣Line␣25␣**** .-->
+
+<link rel="stylesheet" href="LaTeXML.css" type="text/css">
+<link rel="stylesheet" href="ltx-book.css" type="text/css">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="stylesheet" href="lectures.css" type="text/css">
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="ltx_page_main">
+<div class="ltx_page_content">
+<article class="ltx_document ltx_authors_1line"><div class="ltx_logical-block"><div id="p23" class="ltx_para"><p class="ltx_p ltx_align_center"><span class="ltx_text ltx_font_smallcaps" style="font-size:120%;">Lecture 2</span></p>
+<p class="ltx_p ltx_align_center"><span class="ltx_text ltx_font_bold" style="font-size:207%;">Roots of complex numbers</span></p>
+</div>
+  
+</div>
+<div id="p24" class="ltx_para">
+<p class="ltx_p">For a given complex number <math id="p24.m1" class="ltx_Math" alttext="z" display="inline"><mi>z</mi></math>, we wish to find all complex numbers <math id="p24.m2" class="ltx_Math" alttext="w" display="inline"><mi>w</mi></math> s.t.</p>
+<table id="Ch0.Ex32" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex32.m1" class="ltx_Math" alttext="w^{n}=z," display="block"><mrow><mrow><msup><mi>w</mi><mi>n</mi></msup><mo>=</mo><mi>z</mi></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">where <math id="p24.m3" class="ltx_Math" alttext="n" display="inline"><mi>n</mi></math> is a positive integer. We first write <math id="p24.m4" class="ltx_Math" alttext="z" display="inline"><mi>z</mi></math> in the polar form,</p>
+<table id="Ch0.Ex34" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex34.m1" class="ltx_Math" alttext="z=re^{i\theta}." display="block"><mrow><mrow><mi>z</mi><mo>=</mo><mrow><mi>r</mi><mo>⁢</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mi>θ</mi></mrow></msup></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">We seek <math id="p24.m5" class="ltx_Math" alttext="w" display="inline"><mi>w</mi></math> also in the polar form,</p>
+<table id="Ch0.Ex35" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex35.m1" class="ltx_Math" alttext="w=Re^{i\varphi}." display="block"><mrow><mrow><mi>w</mi><mo>=</mo><mrow><mi>R</mi><mo>⁢</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mi>φ</mi></mrow></msup></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">The job now is to determine the modulus <math id="p24.m6" class="ltx_Math" alttext="R" display="inline"><mi>R</mi></math> and the phase angle
+<math id="p24.m7" class="ltx_Math" alttext="\varphi" display="inline"><mi>φ</mi></math> for <math id="p24.m8" class="ltx_Math" alttext="w" display="inline"><mi>w</mi></math>.</p>
+</div>
+<div id="p25" class="ltx_para">
+<p class="ltx_p">Substitute the polar forms of <math id="p25.m1" class="ltx_Math" alttext="z" display="inline"><mi>z</mi></math> &amp; <math id="p25.m2" class="ltx_Math" alttext="w" display="inline"><mi>w</mi></math> into the equation (1),</p>
+<table id="Ch0.Ex36" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex36.m1" class="ltx_Math" alttext="\left[Re^{i\varphi}\right]^{n}=re^{i\theta}" display="block"><mrow><msup><mrow><mo>[</mo><mrow><mi>R</mi><mo>⁢</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mi>φ</mi></mrow></msup></mrow><mo>]</mo></mrow><mi>n</mi></msup><mo>=</mo><mrow><mi>r</mi><mo>⁢</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mi>θ</mi></mrow></msup></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<table id="Ch0.Ex37" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex37.m1" class="ltx_Math" alttext="R^{n}e^{in\varphi}=re^{i\theta}" display="block"><mrow><mrow><msup><mi>R</mi><mi>n</mi></msup><mo>⁢</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mi>n</mi><mo>⁢</mo><mi>φ</mi></mrow></msup></mrow><mo>=</mo><mrow><mi>r</mi><mo>⁢</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mi>θ</mi></mrow></msup></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">For the polar forms on two sides of the equation to be equal, the
+moduli (absolute values, or magnitudes) have to be equal, that is,</p>
+<table id="Ch0.Ex38" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex38.m1" class="ltx_Math" alttext="R^{n}=r\quad\Longrightarrow\quad R=r^{\frac{1}{n}}." display="block"><mrow><mrow><mrow><msup><mi>R</mi><mi>n</mi></msup><mo>=</mo><mrow><mi>r</mi><mspace width="1em"></mspace><mo stretchy="false">⟹</mo></mrow></mrow><mspace width="1em"></mspace><mrow><mi>R</mi><mo>=</mo><msup><mi>r</mi><mfrac><mn>1</mn><mi>n</mi></mfrac></msup></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">The same cannot be said of the phase angles, however, as the phase
+angles of the same complex number can differ by a multiple of
+<math id="p25.m3" class="ltx_Math" alttext="2\pi" display="inline"><mrow><mn>2</mn><mo>⁢</mo><mi>π</mi></mrow></math>. What we can infer from the equation above is, instead, that</p>
+<table id="Ch0.Ex39" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex39.m1" class="ltx_Math" alttext="n\varphi=\theta+2k\pi\quad\Longrightarrow\quad\varphi=\frac{\theta}{n}+\frac{2%
+k\pi}{n},\qquad k\textrm{ arbitrary integer}." display="block"><mrow><mrow><mrow><mrow><mi>n</mi><mo>⁢</mo><mi>φ</mi></mrow><mo>=</mo><mrow><mrow><mi>θ</mi><mo>+</mo><mrow><mn>2</mn><mo>⁢</mo><mi>k</mi><mo>⁢</mo><mi>π</mi></mrow></mrow><mspace width="1em"></mspace><mo stretchy="false">⟹</mo></mrow></mrow><mspace width="1em"></mspace><mrow><mi>φ</mi><mo>=</mo><mrow><mrow><mfrac><mi>θ</mi><mi>n</mi></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mo>⁢</mo><mi>k</mi><mo>⁢</mo><mi>π</mi></mrow><mi>n</mi></mfrac></mrow><mo rspace="2.167em">,</mo><mrow><mi>k</mi><mo>⁢</mo><mtext> arbitrary integer</mtext></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Thus</p>
+<table id="Ch0.Ex40" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex40.m1" class="ltx_Math" alttext="w_{k}=r^{\frac{1}{n}}\cdot e^{i\left(\frac{\theta}{n}+\frac{2k\pi}{n}\right)},%
+\qquad k\textrm{
+arbitrary integer}." display="block"><mrow><mrow><msub><mi>w</mi><mi>k</mi></msub><mo>=</mo><mrow><mrow><msup><mi>r</mi><mfrac><mn>1</mn><mi>n</mi></mfrac></msup><mo lspace="0.222em" rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><mfrac><mi>θ</mi><mi>n</mi></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mo>⁢</mo><mi>k</mi><mo>⁢</mo><mi>π</mi></mrow><mi>n</mi></mfrac></mrow><mo>)</mo></mrow></mrow></msup></mrow><mo rspace="2.167em">,</mo><mrow><mi>k</mi><mo>⁢</mo><mtext> arbitrary integer</mtext></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+<div id="p26" class="ltx_para">
+<p class="ltx_p">The expression (2) seems to suggest that there are infinitely many
+roots to the equation (1). Is it really so? This is very weird if
+true.
+We note that, for any index <math id="p26.m1" class="ltx_Math" alttext="k" display="inline"><mi>k</mi></math>, if we add an <math id="p26.m2" class="ltx_Math" alttext="n" display="inline"><mi>n</mi></math> to the index,</p>
+<table id="Ch0.Ex42" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex42.m1" class="ltx_Math" alttext="w_{k+n}=r^{\frac{1}{n}}\cdot e^{i\left(\frac{\theta}{n}+\frac{2k\pi}{n}+2\pi%
+\right)}=r^{\frac{1}{n}}\cdot e^{i\left(\frac{\theta}{n}+\frac{2k\pi}{n}\right%
+)}." display="block"><mrow><mrow><msub><mi>w</mi><mrow><mi>k</mi><mo>+</mo><mi>n</mi></mrow></msub><mo>=</mo><mrow><msup><mi>r</mi><mfrac><mn>1</mn><mi>n</mi></mfrac></msup><mo lspace="0.222em" rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><mfrac><mi>θ</mi><mi>n</mi></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mo>⁢</mo><mi>k</mi><mo>⁢</mo><mi>π</mi></mrow><mi>n</mi></mfrac><mo>+</mo><mrow><mn>2</mn><mo>⁢</mo><mi>π</mi></mrow></mrow><mo>)</mo></mrow></mrow></msup></mrow><mo>=</mo><mrow><msup><mi>r</mi><mfrac><mn>1</mn><mi>n</mi></mfrac></msup><mo lspace="0.222em" rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><mfrac><mi>θ</mi><mi>n</mi></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mo>⁢</mo><mi>k</mi><mo>⁢</mo><mi>π</mi></mrow><mi>n</mi></mfrac></mrow><mo>)</mo></mrow></mrow></msup></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Hence, while there are indeed infinitely many expressions in (2), the
+complex values they represent repeat after every <math id="p26.m3" class="ltx_Math" alttext="n" display="inline"><mi>n</mi></math> instances. Thus, it is sufficient to take <math id="p26.m4" class="ltx_Math" alttext="k=0,\cdots,n-1" display="inline"><mrow><mi>k</mi><mo>=</mo><mrow><mn>0</mn><mo>,</mo><mi mathvariant="normal">⋯</mi><mo>,</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mrow></mrow></math>,</p>
+<table id="Ch0.Ex43" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex43.m1" class="ltx_Math" alttext="w_{k}=r^{\frac{1}{n}}\cdot e^{i\left(\frac{\theta}{n}+\frac{2k\pi}{n}\right)},%
+\qquad 0\leq k\leq n-1." display="block"><mrow><mrow><mrow><msub><mi>w</mi><mi>k</mi></msub><mo>=</mo><mrow><msup><mi>r</mi><mfrac><mn>1</mn><mi>n</mi></mfrac></msup><mo lspace="0.222em" rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><mfrac><mi>θ</mi><mi>n</mi></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mo>⁢</mo><mi>k</mi><mo>⁢</mo><mi>π</mi></mrow><mi>n</mi></mfrac></mrow><mo>)</mo></mrow></mrow></msup></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mn>0</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">There are exactly <math id="p26.m5" class="ltx_Math" alttext="n" display="inline"><mi>n</mi></math> solns to the equation (1).</p>
+</div>
+<figure id="Ch0.F2" class="ltx_figure"><img src="figures/chapter01_fifth_roots.png" id="Ch0.F2.g1" class="ltx_graphics ltx_centering ltx_img_landscape" width="389" height="251" alt="Refer to caption">
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure">Figure 2: </span>The complex roots of the equation <math id="Ch0.F2.m2" class="ltx_Math" alttext="z^{5}=-32" display="inline"><mrow><msup><mi>z</mi><mn>5</mn></msup><mo>=</mo><mrow><mo>−</mo><mn>32</mn></mrow></mrow></math>.</figcaption>
+</figure>
+<div id="p27" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Example 1.</span> Find all the solns for</p>
+<table id="Ch0.Ex45" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex45.m1" class="ltx_Math" alttext="z^{5}=-32." display="block"><mrow><mrow><msup><mi>z</mi><mn>5</mn></msup><mo>=</mo><mrow><mo>−</mo><mn>32</mn></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+<div id="p28" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_italic">Solution:</span> We first write the right-hand side in the
+polar form,</p>
+<table id="Ch0.Ex46" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex46.m1" class="ltx_Math" alttext="-32=32\cdot(-1)=32\cdot e^{i\pi}" display="block"><mrow><mrow><mo>−</mo><mn>32</mn></mrow><mo>=</mo><mrow><mn>32</mn><mo lspace="0.222em" rspace="0.222em">⋅</mo><mrow><mo stretchy="false">(</mo><mrow><mo>−</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mn>32</mn><mo lspace="0.222em" rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mi>π</mi></mrow></msup></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Then, by formula (3), the roots to this equation can be written as</p>
+<table id="Ch0.Ex47" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex47.m1" class="ltx_Math" alttext="z_{k}=(32)^{\frac{1}{5}}\cdot e^{i\left(\frac{\pi}{5}+\frac{2k\pi}{5}\right)}=%
+2\cdot e^{i\left(\frac{\pi}{5}+\frac{2k\pi}{5}\right)},\qquad 0\leq k\leq 4." display="block"><mrow><mrow><mrow><msub><mi>z</mi><mi>k</mi></msub><mo>=</mo><mrow><msup><mrow><mo stretchy="false">(</mo><mn>32</mn><mo rspace="0.055em" stretchy="false">)</mo></mrow><mfrac><mn>1</mn><mn>5</mn></mfrac></msup><mo rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><mfrac><mi>π</mi><mn>5</mn></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mo>⁢</mo><mi>k</mi><mo>⁢</mo><mi>π</mi></mrow><mn>5</mn></mfrac></mrow><mo>)</mo></mrow></mrow></msup></mrow><mo>=</mo><mrow><mn>2</mn><mo lspace="0.222em" rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><mfrac><mi>π</mi><mn>5</mn></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mo>⁢</mo><mi>k</mi><mo>⁢</mo><mi>π</mi></mrow><mn>5</mn></mfrac></mrow><mo>)</mo></mrow></mrow></msup></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mn>0</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mn>4</mn></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">For this example, we can write down each root explicitly,</p>
+<table id="Ch0.Sx5.EGx2" class="ltx_equationgroup ltx_eqn_align ltx_eqn_table">
+
+<tbody id="Ch0.Ex48"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex48.m1" class="ltx_Math" alttext="\displaystyle z_{0}=2\cdot e^{i\frac{\pi}{5}}," display="inline"><mrow><mrow><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mrow><mn>2</mn><mo lspace="0.222em" rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mfrac><mi>π</mi><mn>5</mn></mfrac></mrow></msup></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex49"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex49.m1" class="ltx_Math" alttext="\displaystyle z_{1}=2\cdot e^{i\left(\frac{\pi}{5}+\frac{2\pi}{5}\right)}=2%
+\cdot e^{i\frac{3\pi}{5}}," display="inline"><mrow><mrow><msub><mi>z</mi><mn>1</mn></msub><mo>=</mo><mrow><mn>2</mn><mo lspace="0.222em" rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><mfrac><mi>π</mi><mn>5</mn></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mo>⁢</mo><mi>π</mi></mrow><mn>5</mn></mfrac></mrow><mo>)</mo></mrow></mrow></msup></mrow><mo>=</mo><mrow><mn>2</mn><mo lspace="0.222em" rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mfrac><mrow><mn>3</mn><mo>⁢</mo><mi>π</mi></mrow><mn>5</mn></mfrac></mrow></msup></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex50"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex50.m1" class="ltx_Math" alttext="\displaystyle z_{2}=2\cdot e^{i\left(\frac{\pi}{5}+\frac{4\pi}{5}\right)}=2%
+\cdot e^{i\pi}=-2," display="inline"><mrow><mrow><msub><mi>z</mi><mn>2</mn></msub><mo>=</mo><mrow><mn>2</mn><mo lspace="0.222em" rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><mfrac><mi>π</mi><mn>5</mn></mfrac><mo>+</mo><mfrac><mrow><mn>4</mn><mo>⁢</mo><mi>π</mi></mrow><mn>5</mn></mfrac></mrow><mo>)</mo></mrow></mrow></msup></mrow><mo>=</mo><mrow><mn>2</mn><mo lspace="0.222em" rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mi>π</mi></mrow></msup></mrow><mo>=</mo><mrow><mo>−</mo><mn>2</mn></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex51"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex51.m1" class="ltx_Math" alttext="\displaystyle z_{3}=2\cdot e^{i\left(\frac{\pi}{5}+\frac{6\pi}{5}\right)}=2%
+\cdot e^{i\frac{7\pi}{5}}," display="inline"><mrow><mrow><msub><mi>z</mi><mn>3</mn></msub><mo>=</mo><mrow><mn>2</mn><mo lspace="0.222em" rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><mfrac><mi>π</mi><mn>5</mn></mfrac><mo>+</mo><mfrac><mrow><mn>6</mn><mo>⁢</mo><mi>π</mi></mrow><mn>5</mn></mfrac></mrow><mo>)</mo></mrow></mrow></msup></mrow><mo>=</mo><mrow><mn>2</mn><mo lspace="0.222em" rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mfrac><mrow><mn>7</mn><mo>⁢</mo><mi>π</mi></mrow><mn>5</mn></mfrac></mrow></msup></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex52"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex52.m1" class="ltx_Math" alttext="\displaystyle z_{4}=2\cdot e^{i\left(\frac{\pi}{5}+\frac{8\pi}{5}\right)}=2%
+\cdot e^{i\frac{9\pi}{5}}." display="inline"><mrow><mrow><msub><mi>z</mi><mn>4</mn></msub><mo>=</mo><mrow><mn>2</mn><mo lspace="0.222em" rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><mfrac><mi>π</mi><mn>5</mn></mfrac><mo>+</mo><mfrac><mrow><mn>8</mn><mo>⁢</mo><mi>π</mi></mrow><mn>5</mn></mfrac></mrow><mo>)</mo></mrow></mrow></msup></mrow><mo>=</mo><mrow><mn>2</mn><mo lspace="0.222em" rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mfrac><mrow><mn>9</mn><mo>⁢</mo><mi>π</mi></mrow><mn>5</mn></mfrac></mrow></msup></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">We can mark each one of these roots on the complex plane (Figure
+<a href="#Ch0.F2" title="Figure 2 ‣ Numerical Methods for Engineers" class="ltx_ref"><span class="ltx_text ltx_ref_tag">2</span></a>), and it is clear that these roots form an
+equi-partition of the circle radius <math id="p28.m1" class="ltx_Math" alttext="2" display="inline"><mn>2</mn></math>.</p>
+</div>
+<figure id="Ch0.F3" class="ltx_figure"><img src="figures/chapter01_minus_one_plus_i_location.png" id="Ch0.F3.g1" class="ltx_graphics ltx_centering ltx_img_landscape" width="269" height="207" alt="Refer to caption">
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure">Figure 3: </span>Number <math id="Ch0.F3.m2" class="ltx_Math" alttext="-1+i" display="inline"><mrow><mrow><mo>−</mo><mn>1</mn></mrow><mo>+</mo><mi>i</mi></mrow></math> on complex plane.</figcaption>
+</figure>
+<div id="p29" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_bold">Example 2.</span>
+Find the cubic roots of <math id="p29.m1" class="ltx_Math" alttext="-1+i" display="inline"><mrow><mrow><mo>−</mo><mn>1</mn></mrow><mo>+</mo><mi>i</mi></mrow></math> and locate them graphically.</p>
+</div>
+<div id="p30" class="ltx_para ltx_noindent">
+<p class="ltx_p"><span class="ltx_text ltx_font_italic">Solution:</span> First, we write <math id="p30.m1" class="ltx_Math" alttext="-1+i" display="inline"><mrow><mrow><mo>−</mo><mn>1</mn></mrow><mo>+</mo><mi>i</mi></mrow></math> (Figure
+<a href="#Ch0.F3" title="Figure 3 ‣ Numerical Methods for Engineers" class="ltx_ref"><span class="ltx_text ltx_ref_tag">3</span></a>) in the polar form,</p>
+<table id="Ch0.Ex53" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex53.m1" class="ltx_Math" alttext="-1+i=\sqrt{2}\left(-\frac{\sqrt{2}}{2}+i\frac{\sqrt{2}}{2}\right)=\sqrt{2}%
+\left(\cos\frac{3}{4}\pi+i\sin\frac{3}{4}\pi\right)=\sqrt{2}e^{i\frac{3}{4}\pi}." display="block"><mrow><mrow><mrow><mrow><mo>−</mo><mn>1</mn></mrow><mo>+</mo><mi>i</mi></mrow><mo>=</mo><mrow><msqrt><mn>2</mn></msqrt><mo>⁢</mo><mrow><mo>(</mo><mrow><mrow><mo>−</mo><mfrac><msqrt><mn>2</mn></msqrt><mn>2</mn></mfrac></mrow><mo>+</mo><mrow><mi>i</mi><mo>⁢</mo><mfrac><msqrt><mn>2</mn></msqrt><mn>2</mn></mfrac></mrow></mrow><mo>)</mo></mrow></mrow><mo>=</mo><mrow><msqrt><mn>2</mn></msqrt><mo>⁢</mo><mrow><mo>(</mo><mrow><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><mrow><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>⁢</mo><mi>π</mi></mrow></mrow><mo>+</mo><mrow><mi>i</mi><mo lspace="0.167em">⁢</mo><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><mrow><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>⁢</mo><mi>π</mi></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow><mo>=</mo><mrow><msqrt><mn>2</mn></msqrt><mo>⁢</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>⁢</mo><mi>π</mi></mrow></msup></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">The cubic roots of this number solves the equation</p>
+<table id="Ch0.Ex54" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex54.m1" class="ltx_Math" alttext="z^{3}=-1+i=\sqrt{2}e^{i\frac{3}{4}\pi}." display="block"><mrow><mrow><msup><mi>z</mi><mn>3</mn></msup><mo>=</mo><mrow><mrow><mo>−</mo><mn>1</mn></mrow><mo>+</mo><mi>i</mi></mrow><mo>=</mo><mrow><msqrt><mn>2</mn></msqrt><mo>⁢</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>⁢</mo><mi>π</mi></mrow></msup></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">By the formula (3), the roots are given by</p>
+<table id="Ch0.Sx5.EGx3" class="ltx_equationgroup ltx_eqn_align ltx_eqn_table">
+
+<tbody id="Ch0.Ex55"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex55.m1" class="ltx_Math" alttext="\displaystyle z_{k}" display="inline"><msub><mi>z</mi><mi>k</mi></msub></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex55.m2" class="ltx_Math" alttext="\displaystyle=(\sqrt{2})^{\frac{1}{3}}\cdot e^{i\left(\frac{\pi}{4}+\frac{2k%
+\pi}{3}\right)}" display="inline"><mrow><mi></mi><mo>=</mo><mrow><msup><mrow><mo stretchy="false">(</mo><msqrt><mn>2</mn></msqrt><mo rspace="0.055em" stretchy="false">)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mo>⁢</mo><mi>k</mi><mo>⁢</mo><mi>π</mi></mrow><mn>3</mn></mfrac></mrow><mo>)</mo></mrow></mrow></msup></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex56"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex56.m1" class="ltx_Math" alttext="\displaystyle=2^{\frac{1}{6}}\cdot e^{i\left(\frac{\pi}{4}+\frac{2k\pi}{3}%
+\right)},\qquad k=0,1,2." display="inline"><mrow><mrow><mrow><mi></mi><mo>=</mo><mrow><msup><mn>2</mn><mfrac><mn>1</mn><mn>6</mn></mfrac></msup><mo lspace="0.222em" rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mo>⁢</mo><mi>k</mi><mo>⁢</mo><mi>π</mi></mrow><mn>3</mn></mfrac></mrow><mo>)</mo></mrow></mrow></msup></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mi>k</mi><mo>=</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+<figure id="Ch0.F4" class="ltx_figure"><img src="figures/chapter01_cube_roots_graph.png" id="Ch0.F4.g1" class="ltx_graphics ltx_centering ltx_img_square" width="389" height="336" alt="Refer to caption">
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure">Figure 4: </span>The cubic roots of <math id="Ch0.F4.m2" class="ltx_Math" alttext="-1+i" display="inline"><mrow><mrow><mo>−</mo><mn>1</mn></mrow><mo>+</mo><mi>i</mi></mrow></math>.</figcaption>
+</figure>
+<div id="p31" class="ltx_para">
+<p class="ltx_p">Specifically,</p>
+<table id="Ch0.Ex57" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex57.m1" class="ltx_Math" alttext="z_{0}=2^{\frac{1}{6}}\cdot e^{i\frac{\pi}{4}},\qquad z_{1}=2^{\frac{1}{6}}%
+\cdot e^{i\frac{11}{12}\pi},\qquad z_{2}=2^{\frac{1}{6}}\cdot e^{i\frac{19}{12%
+}\pi}." display="block"><mrow><mrow><mrow><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mrow><msup><mn>2</mn><mfrac><mn>1</mn><mn>6</mn></mfrac></msup><mo lspace="0.222em" rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mfrac><mi>π</mi><mn>4</mn></mfrac></mrow></msup></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mrow><msub><mi>z</mi><mn>1</mn></msub><mo>=</mo><mrow><msup><mn>2</mn><mfrac><mn>1</mn><mn>6</mn></mfrac></msup><mo lspace="0.222em" rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mfrac><mn>11</mn><mn>12</mn></mfrac><mo>⁢</mo><mi>π</mi></mrow></msup></mrow></mrow><mo rspace="2.167em">,</mo><mrow><msub><mi>z</mi><mn>2</mn></msub><mo>=</mo><mrow><msup><mn>2</mn><mfrac><mn>1</mn><mn>6</mn></mfrac></msup><mo lspace="0.222em" rspace="0.222em">⋅</mo><msup><mi>e</mi><mrow><mi>i</mi><mo>⁢</mo><mfrac><mn>19</mn><mn>12</mn></mfrac><mo>⁢</mo><mi>π</mi></mrow></msup></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">They form an equi-partition of the circle radius <math id="p31.m1" class="ltx_Math" alttext="{2}^{\frac{1}{6}}" display="inline"><msup><mn>2</mn><mfrac><mn>1</mn><mn>6</mn></mfrac></msup></math> (Figure
+<a href="#Ch0.F4" title="Figure 4 ‣ Numerical Methods for Engineers" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4</span></a>).</p>
+</div>
+<div class="ltx_pagination ltx_role_newpage"></div>
+<div class="ltx_logical-block">
+    
+<div id="p32" class="ltx_para">
+</div></div></article>
+</div>
+<footer class="ltx_page_footer">
+<div class="ltx_page_logo">Generated  on Thu Nov 26 14:32:53 2026 by <a href="http://dlmf.nist.gov/LaTeXML/" class="ltx_LaTeXML_logo"><span style="letter-spacing:-0.2em; margin-right:0.1em;">L<span class="ltx_font_smallcaps" style="position:relative; bottom:2.2pt;">a</span>T<span class="ltx_font_smallcaps" style="font-size:120%;position:relative; bottom:-0.2ex;">e</span></span><span style="font-size:90%; position:relative; bottom:-0.2ex;">XML</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9wKExQZLWTEaOUAAAAddEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIFRoZSBHSU1Q72QlbgAAAdpJREFUKM9tkL+L2nAARz9fPZNCKFapUn8kyI0e4iRHSR1Kb8ng0lJw6FYHFwv2LwhOpcWxTjeUunYqOmqd6hEoRDhtDWdA8ApRYsSUCDHNt5ul13vz4w0vWCgUnnEc975arX6ORqN3VqtVZbfbTQC4uEHANM3jSqXymFI6yWazP2KxWAXAL9zCUa1Wy2tXVxheKA9YNoR8Pt+aTqe4FVVVvz05O6MBhqUIBGk8Hn8HAOVy+T+XLJfLS4ZhTiRJgqIoVBRFIoric47jPnmeB1mW/9rr9ZpSSn3Lsmir1fJZlqWlUonKsvwWwD8ymc/nXwVBeLjf7xEKhdBut9Hr9WgmkyGEkJwsy5eHG5vN5g0AKIoCAEgkEkin0wQAfN9/cXPdheu6P33fBwB4ngcAcByHJpPJl+fn54mD3Gg0NrquXxeLRQAAwzAYj8cwTZPwPH9/sVg8PXweDAauqqr2cDjEer1GJBLBZDJBs9mE4zjwfZ85lAGg2+06hmGgXq+j3+/DsixYlgVN03a9Xu8jgCNCyIegIAgx13Vfd7vdu+FweG8YRkjXdWy329+dTgeSJD3ieZ7RNO0VAXAPwDEAO5VKndi2fWrb9jWl9Esul6PZbDY9Go1OZ7PZ9z/lyuD3OozU2wAAAABJRU5ErkJggg==" alt="Mascot Sammy"></a>
+</div></footer>
+</div>
+</body>
+</html>

@@ -2,8 +2,8 @@
 <head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <title>Lecture 18</title>
-<!--Generated on Fri Nov 13 19:26:19 2026 by LaTeXML (version 0.8.8) http://dlmf.nist.gov/LaTeXML/.-->
-<!--Document created on November 13, 2026.-->
+<!--Generated on Thu Nov 26 14:32:53 2026 by LaTeXML (version 0.8.8) http://dlmf.nist.gov/LaTeXML/.-->
+<!--Document created on   %****␣aem‐lectures.tex␣Line␣25␣**** .-->
 
 <link rel="stylesheet" href="LaTeXML.css" type="text/css">
 <link rel="stylesheet" href="ltx-book.css" type="text/css">
@@ -14,8 +14,7 @@
 <body>
 <div class="ltx_page_main">
 <div class="ltx_page_content">
-<article class="ltx_document ltx_authors_1line">
-<p class="ltx_p ltx_align_center"><span class="ltx_text ltx_font_smallcaps" style="font-size:120%;">Lecture 18</span></p>
+<article class="ltx_document ltx_authors_1line"><section id="Ch0.Sx2" class="ltx_section"><section id="Ch0.Sx2.SSx44" class="ltx_subsection"><div class="ltx_logical-block"><div id="Ch0.Sx2.SSx44.p5" class="ltx_para"><p class="ltx_p ltx_align_center"><span class="ltx_text ltx_font_smallcaps" style="font-size:120%;">Lecture 18</span></p>
 <p class="ltx_p ltx_align_center"><span class="ltx_text ltx_font_bold" style="font-size:207%;">Exercises on elliptic boundary value problems</span></p>
 </div>
       
@@ -404,10 +403,138 @@ aligned}}" display="block"><menclose notation="box"><mtable columnspacing="0pt" 
 </div>
 </section>
 </section>
-</article>
+<section id="Ch0.Sx5" class="ltx_section">
+<h2 class="ltx_title ltx_title_section">Exercise 3. One-dimensional Poisson equation</h2>
+
+<div id="Ch0.Sx5.p1" class="ltx_para">
+<p class="ltx_p">Solve the 1D Poisson equation with homogeneous Neumann boundary conditions:</p>
+<table id="Ch0.Ex661" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex661.m1" class="ltx_Math" alttext="\begin{cases}u^{\prime\prime}(x)=f(x),&amp;0&lt;x&lt;L,\\
+u_{x}(0)=u_{x}(L)=0.\end{cases}" display="block"><mrow><mo>{</mo><mtable columnspacing="5pt" displaystyle="true" rowspacing="0pt"><mtr><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><msup><mi>u</mi><mo>′′</mo></msup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><mo>,</mo></mrow></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mi>L</mi></mrow><mo>,</mo></mrow></mtd></mtr><mtr><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><msub><mi>u</mi><mi>x</mi></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><msub><mi>u</mi><mi>x</mi></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow><mo lspace="0em">.</mo></mrow></mtd><mtd></mtd></mtr></mtable></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+<section id="Ch0.Sx5.SSx1" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">Solution: two compatibility scenarios</h3>
+
+<div id="Ch0.Sx5.SSx1.p1" class="ltx_para">
+<p class="ltx_p">The eigenfunctions and eigenvalues of the associated S-L problem are,
+in accordance with the homogeneous Neumann boundary conditions,
+</p>
+<table id="Ch0.Ex662" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex662.m1" class="ltx_Math" alttext="\phi_{0}=1,\quad\lambda_{0}=0;\qquad\phi_{n}(x)=\cos\!\left(\frac{n\pi x}{L}%
+\right),\quad\lambda_{n}=\left(\frac{n\pi}{L}\right)^{2}\quad(n\geq 1)." display="block"><mrow><mrow><mrow><msub><mi>ϕ</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow><mo rspace="1.167em">,</mo><mrow><mrow><msub><mi>λ</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><mo rspace="2.167em">;</mo><mrow><mrow><mrow><msub><mi>ϕ</mi><mi>n</mi></msub><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mpadded width="1.216em"><mi>cos</mi></mpadded><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow></mrow><mo rspace="1.167em">,</mo><mrow><msub><mi>λ</mi><mi>n</mi></msub><mo>=</mo><mrow><msup><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mspace width="1em"></mspace><mrow><mo stretchy="false">(</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow></mrow></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx5.SSx1.p2" class="ltx_para">
+<p class="ltx_p">Write the solution <math id="Ch0.Sx5.SSx1.p2.m1" class="ltx_Math" alttext="u" display="inline"><mi>u</mi></math> as an expansion in terms the eigenfunctions,</p>
+<table id="Ch0.Ex663" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex663.m1" class="ltx_Math" alttext="u=\sum_{n\geq 0}u_{n}\phi_{n}." display="block"><mrow><mrow><mi>u</mi><mo rspace="0.111em">=</mo><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></munder><mrow><msub><mi>u</mi><mi>n</mi></msub><mo>⁢</mo><msub><mi>ϕ</mi><mi>n</mi></msub></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Substitute this form of solution to the Poisson equation gives</p>
+<table id="Ch0.Ex664" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex664.m1" class="ltx_Math" alttext="\sum_{n\geq 1}-\lambda_{n}u_{n}\phi_{n}=f(x)." display="block"><mrow><mrow><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></munder><mo lspace="0em">−</mo><mrow><msub><mi>λ</mi><mi>n</mi></msub><mo>⁢</mo><msub><mi>u</mi><mi>n</mi></msub><mo>⁢</mo><msub><mi>ϕ</mi><mi>n</mi></msub></mrow></mrow><mo>=</mo><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Note that <math id="Ch0.Sx5.SSx1.p2.m2" class="ltx_Math" alttext="u_{0}" display="inline"><msub><mi>u</mi><mn>0</mn></msub></math> has disappeared because <math id="Ch0.Sx5.SSx1.p2.m3" class="ltx_Math" alttext="\lambda_{0}=0" display="inline"><mrow><msub><mi>λ</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow></math>.</p>
+</div>
+<div id="Ch0.Sx5.SSx1.p3" class="ltx_para">
+<p class="ltx_p">Expand <math id="Ch0.Sx5.SSx1.p3.m1" class="ltx_Math" alttext="f=f_{0}+\sum_{n\geq 1}f_{n}\phi_{n}" display="inline"><mrow><mi>f</mi><mo>=</mo><mrow><msub><mi>f</mi><mn>0</mn></msub><mo rspace="0.055em">+</mo><mrow><msub><mo>∑</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></msub><mrow><msub><mi>f</mi><mi>n</mi></msub><mo>⁢</mo><msub><mi>ϕ</mi><mi>n</mi></msub></mrow></mrow></mrow></mrow></math>, where</p>
+<table id="Ch0.Ex665" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex665.m1" class="ltx_Math" alttext="f_{0}=\frac{1}{L}\int_{0}^{L}f(x)\,dx,\qquad f_{n}=\frac{2}{L}\int_{0}^{L}f(x)%
+\cos\!\left(\frac{n\pi x}{L}\right)\,dx." display="block"><mrow><mrow><mrow><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><mrow><mfrac><mn>1</mn><mi>L</mi></mfrac><mo>⁢</mo><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>x</mi></mrow></mrow></mrow></mrow></mrow><mo rspace="2.167em">,</mo><mrow><msub><mi>f</mi><mi>n</mi></msub><mo>=</mo><mrow><mfrac><mn>2</mn><mi>L</mi></mfrac><mo>⁢</mo><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mpadded width="1.216em"><mi>cos</mi></mpadded><mo>⁡</mo><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>x</mi></mrow></mrow></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">For, coefficient matching gives</p>
+<table id="Ch0.Ex666" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex666.m1" class="ltx_Math" alttext="0=f_{0},\qquad-\lambda_{n}u_{n}=f_{n}\quad(n\geq 1)." display="block"><mrow><mrow><mrow><mn>0</mn><mo>=</mo><msub><mi>f</mi><mn>0</mn></msub></mrow><mo rspace="2.167em">,</mo><mrow><mrow><mo>−</mo><mrow><msub><mi>λ</mi><mi>n</mi></msub><mo>⁢</mo><msub><mi>u</mi><mi>n</mi></msub></mrow></mrow><mo>=</mo><mrow><msub><mi>f</mi><mi>n</mi></msub><mspace width="1em"></mspace><mrow><mo stretchy="false">(</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+</section>
+<section id="Ch0.Sx5.SSx2" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">Case 1: compatibility holds, <math id="Ch0.Sx5.SSx2.m1" class="ltx_Math" alttext="\int_{0}^{L}f(x)\,dx=0" display="inline"><mrow><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>x</mi></mrow></mrow></mrow><mo>=</mo><mn>0</mn></mrow></math>
+</h3>
+
+<div id="Ch0.Sx5.SSx2.p1" class="ltx_para">
+<p class="ltx_p">The zero-mode equation is satisfied, and all solutions are</p>
+<table id="Ch0.Ex667" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex667.m1" class="ltx_math_unparsed" alttext="\boxed{u(x)=C-\sum_{n=1}^{\infty}\frac{L^{2}f_{n}}{n^{2}\pi^{2}}\cos\!\left(%
+\frac{n\pi x}{L}\right),\qquad C\in\mathbb{R}.}" display="block"><menclose notation="box"><mrow><mi>u</mi><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mi>C</mi><mo rspace="0.055em">−</mo><munderover><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mfrac><mrow><msup><mi>L</mi><mn>2</mn></msup><mo>⁢</mo><msub><mi>f</mi><mi>n</mi></msub></mrow><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>⁢</mo><msup><mi>π</mi><mn>2</mn></msup></mrow></mfrac><mpadded width="1.216em"><mi>cos</mi></mpadded><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>⁢</mo><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mi>L</mi></mfrac><mo>)</mo></mrow><mo rspace="2.167em">,</mo><mi>C</mi><mo>∈</mo><mi>ℝ</mi><mo lspace="0em">.</mo></mrow></menclose></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">The constant <math id="Ch0.Sx5.SSx2.p1.m1" class="ltx_Math" alttext="C" display="inline"><mi>C</mi></math> is the mean value of <math id="Ch0.Sx5.SSx2.p1.m2" class="ltx_Math" alttext="u" display="inline"><mi>u</mi></math>. Thus the solution is unique up to a constant; prescribing <math id="Ch0.Sx5.SSx2.p1.m3" class="ltx_Math" alttext="\int_{0}^{L}u\,dx=0" display="inline"><mrow><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup><mrow><mi>u</mi><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>x</mi></mrow></mrow></mrow><mo>=</mo><mn>0</mn></mrow></math> gives <math id="Ch0.Sx5.SSx2.p1.m4" class="ltx_Math" alttext="C=0" display="inline"><mrow><mi>C</mi><mo>=</mo><mn>0</mn></mrow></math>.
+An equivalent direct representation is</p>
+<table id="Ch0.Ex668" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex668.m1" class="ltx_Math" alttext="u(x)=C_{*}+\int_{0}^{x}(x-s)f(s)\,ds,\qquad u^{\prime}(x)=\int_{0}^{x}f(s)\,ds." display="block"><mrow><mrow><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><msub><mi>C</mi><mo>∗</mo></msub><mo rspace="0.055em">+</mo><mrow><msubsup><mo rspace="0em">∫</mo><mn>0</mn><mi>x</mi></msubsup><mrow><mrow><mo stretchy="false">(</mo><mrow><mi>x</mi><mo>−</mo><mi>s</mi></mrow><mo stretchy="false">)</mo></mrow><mo>⁢</mo><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>s</mi></mrow></mrow></mrow></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mrow><msup><mi>u</mi><mo>′</mo></msup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow><mo rspace="0.111em">=</mo><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>x</mi></msubsup><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>s</mi></mrow></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">This proves sufficiency: both endpoint derivatives vanish when the integral of <math id="Ch0.Sx5.SSx2.p1.m5" class="ltx_Math" alttext="f" display="inline"><mi>f</mi></math> is zero. Here <math id="Ch0.Sx5.SSx2.p1.m6" class="ltx_Math" alttext="C_{*}=u(0)" display="inline"><mrow><msub><mi>C</mi><mo>∗</mo></msub><mo>=</mo><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mrow></mrow></math>. For example, if <math id="Ch0.Sx5.SSx2.p1.m7" class="ltx_Math" alttext="f(x)=\cos(\pi x/L)" display="inline"><mrow><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mrow><mrow><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mo>/</mo><mi>L</mi></mrow><mo stretchy="false">)</mo></mrow></mrow></mrow></math>, then <math id="Ch0.Sx5.SSx2.p1.m8" class="ltx_Math" alttext="u(x)=C-(L^{2}/\pi^{2})\cos(\pi x/L)" display="inline"><mrow><mrow><mi>u</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>C</mi><mo>−</mo><mrow><mrow><mo stretchy="false">(</mo><mrow><msup><mi>L</mi><mn>2</mn></msup><mo>/</mo><msup><mi>π</mi><mn>2</mn></msup></mrow><mo stretchy="false">)</mo></mrow><mo lspace="0.167em">⁢</mo><mrow><mi>cos</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mrow><mrow><mi>π</mi><mo>⁢</mo><mi>x</mi></mrow><mo>/</mo><mi>L</mi></mrow><mo stretchy="false">)</mo></mrow></mrow></mrow></mrow></mrow></math>.</p>
+</div>
+</section>
+<section id="Ch0.Sx5.SSx3" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection">Case 2: compatibility fails, <math id="Ch0.Sx5.SSx3.m1" class="ltx_Math" alttext="\int_{0}^{L}f(x)\,dx\neq 0" display="inline"><mrow><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>x</mi></mrow></mrow></mrow><mo>≠</mo><mn>0</mn></mrow></math>
+</h3>
+
+<div id="Ch0.Sx5.SSx3.p1" class="ltx_para">
+<p class="ltx_p">Now <math id="Ch0.Sx5.SSx3.p1.m1" class="ltx_Math" alttext="f_{0}\neq 0" display="inline"><mrow><msub><mi>f</mi><mn>0</mn></msub><mo>≠</mo><mn>0</mn></mrow></math>, and the zero-mode equation <math id="Ch0.Sx5.SSx3.p1.m2" class="ltx_Math" alttext="0=f_{0}" display="inline"><mrow><mn>0</mn><mo>=</mo><msub><mi>f</mi><mn>0</mn></msub></mrow></math> is impossible. Equivalently, <math id="Ch0.Sx5.SSx3.p1.m3" class="ltx_Math" alttext="u^{\prime}(0)=0" display="inline"><mrow><mrow><msup><mi>u</mi><mo>′</mo></msup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow></math> would force</p>
+<table id="Ch0.Ex669" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex669.m1" class="ltx_Math" alttext="u^{\prime}(L)=\int_{0}^{L}f(s)\,ds\neq 0,\qquad\boxed{\text{There is no %
+solution to the stated Neumann problem.}}" display="block"><mrow><mrow><mrow><msup><mi>u</mi><mo>′</mo></msup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow></mrow><mo rspace="0.111em">=</mo><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><mo lspace="0.170em">⁢</mo><mrow><mo rspace="0em">𝑑</mo><mi>s</mi></mrow></mrow></mrow><mo>≠</mo><mn>0</mn></mrow><mo rspace="2.167em">,</mo><menclose notation="box"><mtext>There is no solution to the stated Neumann problem.</mtext></menclose></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">For example, <math id="Ch0.Sx5.SSx3.p1.m4" class="ltx_Math" alttext="f\equiv 1" display="inline"><mrow><mi>f</mi><mo>≡</mo><mn>1</mn></mrow></math> gives <math id="Ch0.Sx5.SSx3.p1.m5" class="ltx_Math" alttext="u^{\prime}(x)=x" display="inline"><mrow><mrow><msup><mi>u</mi><mo>′</mo></msup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mi>x</mi></mrow></math> after imposing <math id="Ch0.Sx5.SSx3.p1.m6" class="ltx_Math" alttext="u^{\prime}(0)=0" display="inline"><mrow><mrow><msup><mi>u</mi><mo>′</mo></msup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow></math>, so <math id="Ch0.Sx5.SSx3.p1.m7" class="ltx_Math" alttext="u^{\prime}(L)=L\neq 0" display="inline"><mrow><mrow><msup><mi>u</mi><mo>′</mo></msup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mi>L</mi><mo>≠</mo><mn>0</mn></mrow></math>.
+Simply dropping the constant forcing mode would solve the <em class="ltx_emph ltx_font_italic">modified</em> equation <math id="Ch0.Sx5.SSx3.p1.m8" class="ltx_Math" alttext="u^{\prime\prime}=f-f_{0}" display="inline"><mrow><msup><mi>u</mi><mo>′′</mo></msup><mo>=</mo><mrow><mi>f</mi><mo>−</mo><msub><mi>f</mi><mn>0</mn></msub></mrow></mrow></math>, not the original equation. Adding a constant to <math id="Ch0.Sx5.SSx3.p1.m9" class="ltx_Math" alttext="u" display="inline"><mi>u</mi></math> cannot fix this incompatibility.</p>
+</div>
+<div id="Ch0.Sx5.SSx3.p2" class="ltx_para">
+<p class="ltx_p">For <math id="Ch0.Sx5.SSx3.p2.m1" class="ltx_Math" alttext="f\in L^{2}" display="inline"><mrow><mi>f</mi><mo>∈</mo><msup><mi>L</mi><mn>2</mn></msup></mrow></math>, the equation is understood almost everywhere; for continuous <math id="Ch0.Sx5.SSx3.p2.m2" class="ltx_Math" alttext="f" display="inline"><mi>f</mi></math>, the compatible solution is classical. The incompatibility argument also excludes a weak solution with the prescribed homogeneous Neumann data.</p>
+</div>
+<div class="ltx_pagination ltx_role_newpage"></div>
+<div class="ltx_logical-block">
+        
+<div id="Ch0.Sx5.SSx3.p3" class="ltx_para">
+</div></div></section></section></article>
 </div>
 <footer class="ltx_page_footer">
-<div class="ltx_page_logo">Generated  on Fri Nov 13 19:26:19 2026 by <a href="http://dlmf.nist.gov/LaTeXML/" class="ltx_LaTeXML_logo"><span style="letter-spacing:-0.2em; margin-right:0.1em;">L<span class="ltx_font_smallcaps" style="position:relative; bottom:2.2pt;">a</span>T<span class="ltx_font_smallcaps" style="font-size:120%;position:relative; bottom:-0.2ex;">e</span></span><span style="font-size:90%; position:relative; bottom:-0.2ex;">XML</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9wKExQZLWTEaOUAAAAddEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIFRoZSBHSU1Q72QlbgAAAdpJREFUKM9tkL+L2nAARz9fPZNCKFapUn8kyI0e4iRHSR1Kb8ng0lJw6FYHFwv2LwhOpcWxTjeUunYqOmqd6hEoRDhtDWdA8ApRYsSUCDHNt5ul13vz4w0vWCgUnnEc975arX6ORqN3VqtVZbfbTQC4uEHANM3jSqXymFI6yWazP2KxWAXAL9zCUa1Wy2tXVxheKA9YNoR8Pt+aTqe4FVVVvz05O6MBhqUIBGk8Hn8HAOVy+T+XLJfLS4ZhTiRJgqIoVBRFIoric47jPnmeB1mW/9rr9ZpSSn3Lsmir1fJZlqWlUonKsvwWwD8ymc/nXwVBeLjf7xEKhdBut9Hr9WgmkyGEkJwsy5eHG5vN5g0AKIoCAEgkEkin0wQAfN9/cXPdheu6P33fBwB4ngcAcByHJpPJl+fn54mD3Gg0NrquXxeLRQAAwzAYj8cwTZPwPH9/sVg8PXweDAauqqr2cDjEer1GJBLBZDJBs9mE4zjwfZ85lAGg2+06hmGgXq+j3+/DsixYlgVN03a9Xu8jgCNCyIegIAgx13Vfd7vdu+FweG8YRkjXdWy329+dTgeSJD3ieZ7RNO0VAXAPwDEAO5VKndi2fWrb9jWl9Esul6PZbDY9Go1OZ7PZ9z/lyuD3OozU2wAAAABJRU5ErkJggg==" alt="Mascot Sammy"></a>
+<div class="ltx_page_logo">Generated  on Thu Nov 26 14:32:53 2026 by <a href="http://dlmf.nist.gov/LaTeXML/" class="ltx_LaTeXML_logo"><span style="letter-spacing:-0.2em; margin-right:0.1em;">L<span class="ltx_font_smallcaps" style="position:relative; bottom:2.2pt;">a</span>T<span class="ltx_font_smallcaps" style="font-size:120%;position:relative; bottom:-0.2ex;">e</span></span><span style="font-size:90%; position:relative; bottom:-0.2ex;">XML</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9wKExQZLWTEaOUAAAAddEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIFRoZSBHSU1Q72QlbgAAAdpJREFUKM9tkL+L2nAARz9fPZNCKFapUn8kyI0e4iRHSR1Kb8ng0lJw6FYHFwv2LwhOpcWxTjeUunYqOmqd6hEoRDhtDWdA8ApRYsSUCDHNt5ul13vz4w0vWCgUnnEc975arX6ORqN3VqtVZbfbTQC4uEHANM3jSqXymFI6yWazP2KxWAXAL9zCUa1Wy2tXVxheKA9YNoR8Pt+aTqe4FVVVvz05O6MBhqUIBGk8Hn8HAOVy+T+XLJfLS4ZhTiRJgqIoVBRFIoric47jPnmeB1mW/9rr9ZpSSn3Lsmir1fJZlqWlUonKsvwWwD8ymc/nXwVBeLjf7xEKhdBut9Hr9WgmkyGEkJwsy5eHG5vN5g0AKIoCAEgkEkin0wQAfN9/cXPdheu6P33fBwB4ngcAcByHJpPJl+fn54mD3Gg0NrquXxeLRQAAwzAYj8cwTZPwPH9/sVg8PXweDAauqqr2cDjEer1GJBLBZDJBs9mE4zjwfZ85lAGg2+06hmGgXq+j3+/DsixYlgVN03a9Xu8jgCNCyIegIAgx13Vfd7vdu+FweG8YRkjXdWy329+dTgeSJD3ieZ7RNO0VAXAPwDEAO5VKndi2fWrb9jWl9Esul6PZbDY9Go1OZ7PZ9z/lyuD3OozU2wAAAABJRU5ErkJggg==" alt="Mascot Sammy"></a>
 </div></footer>
 </div>
 </body>
