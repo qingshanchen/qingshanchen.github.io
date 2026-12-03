@@ -1,0 +1,704 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>Lecture 21</title>
+<!--Generated on Thu Dec  3 15:05:31 2026 by LaTeXML (version 0.8.8) http://dlmf.nist.gov/LaTeXML/.-->
+<!--Document created on December 3, 2026.-->
+
+<link rel="stylesheet" href="LaTeXML.css" type="text/css">
+<link rel="stylesheet" href="ltx-book.css" type="text/css">
+<link rel="stylesheet" href="ltx-listings.css" type="text/css">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link rel="stylesheet" href="lectures.css" type="text/css">
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="ltx_page_main">
+<div class="ltx_page_content">
+<article class="ltx_document ltx_authors_1line"><section id="Ch0.Sx12" class="ltx_section"><section id="Ch0.Sx12.SSx7" class="ltx_subsection"><div id="Ch0.Sx12.SSx7.p1" class="ltx_para ltx_noindent"><p class="ltx_p ltx_align_center"><span class="ltx_text ltx_font_smallcaps" style="font-size:120%;">Lecture 21</span></p>
+<p class="ltx_p ltx_align_center"><span class="ltx_text ltx_font_bold" style="font-size:207%;">The Runge–Kutta Methods</span></p>
+<p class="ltx_p">The Crank-Nicholson scheme is more accurate than the Forward Euler and Backward Euler scheme, but it is an implicit scheme, and at each iteration, a nonlinear equation has to be solved. Is it possible to derive high order numerical schemes that are explicit? Indeed it is possible, and the famous Runge-Kutta schemes are just this kind of schemes.</p>
+</div>
+</section>
+</section>
+<section id="Ch0.Sx13" class="ltx_section">
+<h3 class="ltx_title ltx_title_section">Second-order Runge–Kutta (RK2)</h3>
+
+<div id="Ch0.Sx13.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">We recall methods learned so far,</p>
+<table id="Ch0.Ex315" class="ltx_equationgroup ltx_eqn_table">
+
+<tbody id="Ch0.Ex315X"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex315X.m2" class="ltx_math_unparsed" alttext="\displaystyle\mathrm{FE}:\quad y_{i+1}" display="inline"><mrow><mi>FE</mi><mo lspace="0.278em">:</mo><mspace width="1.278em"></mspace><msub><mi>y</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex315X.m3" class="ltx_Math" alttext="\displaystyle=y_{i}+\Delta t\,f(t_{i},y_{i})," display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo lspace="0.170em">⁢</mo><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>,</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow></mrow></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex315Xa"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex315Xa.m2" class="ltx_math_unparsed" alttext="\displaystyle\mathrm{BE}:\quad y_{i+1}" display="inline"><mrow><mi>BE</mi><mo lspace="0.278em">:</mo><mspace width="1.278em"></mspace><msub><mi>y</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex315Xa.m3" class="ltx_Math" alttext="\displaystyle=y_{i}+\Delta t\,f(t_{i+1},y_{i+1})," display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo lspace="0.170em">⁢</mo><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow></mrow></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex315Xb"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex315Xb.m2" class="ltx_math_unparsed" alttext="\displaystyle\mathrm{CN}:\quad y_{i+1}" display="inline"><mrow><mi>CN</mi><mo lspace="0.278em">:</mo><mspace width="1.278em"></mspace><msub><mi>y</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex315Xb.m3" class="ltx_Math" alttext="\displaystyle=y_{i}+\Delta t\,f\left(\tfrac{1}{2}(t_{i}+t_{i+1}),\tfrac{1}{2}(%
+y_{i}+y_{i+1})\right)." display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo lspace="0.170em">⁢</mo><mi>f</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mrow><msub><mi>t</mi><mi>i</mi></msub><mo>+</mo><msub><mi>t</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mo stretchy="false">)</mo></mrow></mrow><mo>,</mo><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>+</mo><msub><mi>y</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mo stretchy="false">)</mo></mrow></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+<div id="Ch0.Sx13.p2" class="ltx_para ltx_noindent">
+<p class="ltx_p">The RK2 scheme can be expressed in a similar fashion.</p>
+</div>
+<section id="Ch0.Sx13.SSx1" class="ltx_subsection">
+<h4 class="ltx_title ltx_title_subsection">Algorithm (RK2)</h4>
+
+<div id="Ch0.Sx13.SSx1.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Given function <math id="Ch0.Sx13.SSx1.p1.m1" class="ltx_Math" alttext="f(t,y)" display="inline"><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></math>, a discretization in time <math id="Ch0.Sx13.SSx1.p1.m2" class="ltx_Math" alttext="t_{0}" display="inline"><msub><mi>t</mi><mn>0</mn></msub></math>, <math id="Ch0.Sx13.SSx1.p1.m3" class="ltx_Math" alttext="t_{1}" display="inline"><msub><mi>t</mi><mn>1</mn></msub></math>,
+<math id="Ch0.Sx13.SSx1.p1.m4" class="ltx_Math" alttext="\cdots\cdots" display="inline"><mrow><mi mathvariant="normal">⋯</mi><mo>⁢</mo><mi mathvariant="normal">⋯</mi></mrow></math>, <math id="Ch0.Sx13.SSx1.p1.m5" class="ltx_Math" alttext="t_{N}=T" display="inline"><mrow><msub><mi>t</mi><mi>N</mi></msub><mo>=</mo><mi>T</mi></mrow></math>, and initial condition <math id="Ch0.Sx13.SSx1.p1.m6" class="ltx_Math" alttext="y_{0}" display="inline"><msub><mi>y</mi><mn>0</mn></msub></math>,</p>
+<table id="Ch0.Ex316" class="ltx_equationgroup ltx_eqn_table">
+
+<tbody id="Ch0.Ex316X"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex316X.m2" class="ltx_Math" alttext="\displaystyle\textrm{For }n=1:N" display="inline"><mrow><mrow><mrow><mtext>For </mtext><mo>⁢</mo><mi>n</mi></mrow><mo>=</mo><mn>1</mn></mrow><mo lspace="0.278em" rspace="0.278em">:</mo><mi>N</mi></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex316Xa"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex316Xa.m2" class="ltx_Math" alttext="\displaystyle\qquad\Delta t_{n}=t_{n}-t_{n-1}" display="inline"><mrow><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msub><mi>t</mi><mi>n</mi></msub></mrow><mo>=</mo><mrow><msub><mi>t</mi><mi>n</mi></msub><mo>−</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex316Xb"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex316Xb.m2" class="ltx_Math" alttext="\displaystyle\qquad k_{1}=f(t_{n-1},y_{n-1})" display="inline"><mrow><msub><mi>k</mi><mn>1</mn></msub><mo>=</mo><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>y</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex316Xc"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex316Xc.m2" class="ltx_Math" alttext="\displaystyle\qquad y_{n}^{(1)}=y_{n-1}+\Delta t_{n}k_{1}" display="inline"><mrow><msubsup><mi>y</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><mrow><msub><mi>y</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msub><mi>t</mi><mi>n</mi></msub><mo>⁢</mo><msub><mi>k</mi><mn>1</mn></msub></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex316Xd"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex316Xd.m2" class="ltx_Math" alttext="\displaystyle\qquad k_{2}=f(t_{n},\,y_{n}^{(1)})" display="inline"><mrow><msub><mi>k</mi><mn>2</mn></msub><mo>=</mo><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mi>n</mi></msub><mo rspace="0.337em">,</mo><msubsup><mi>y</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msubsup><mo stretchy="false">)</mo></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex316Xe"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex316Xe.m2" class="ltx_Math" alttext="\displaystyle\qquad k=\frac{1}{2}\left(k_{1}+k_{2}\right)" display="inline"><mrow><mi>k</mi><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⁢</mo><mrow><mo>(</mo><mrow><msub><mi>k</mi><mn>1</mn></msub><mo>+</mo><msub><mi>k</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex316Xf"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex316Xf.m2" class="ltx_Math" alttext="\displaystyle\qquad y_{n}=y_{n-1}+{\Delta t_{n}}k" display="inline"><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>=</mo><mrow><msub><mi>y</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msub><mi>t</mi><mi>n</mi></msub><mo>⁢</mo><mi>k</mi></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex316Xg"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><span class="ltx_text ltx_markedasmath ltx_font_italic">end</span></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+</section>
+<section id="Ch0.Sx13.SSx2" class="ltx_subsection">
+<h4 class="ltx_title ltx_title_subsection">Coding exercise</h4>
+
+<div id="Ch0.Sx13.SSx2.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Using FE as a starting point, implement the RK2 scheme, and
+numerically verify its stability and accuracy.</p>
+</div>
+<div id="Ch0.Sx13.SSx2.p2" class="ltx_para ltx_noindent">
+<p class="ltx_p">Numerically verify the stability and accuracy of the scheme using the following test case</p>
+<table id="Ch0.Ex317" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex317.m1" class="ltx_Math" alttext="\begin{cases}y^{\prime}(t)=-1000\bigl{(}y(t)-\cos t\bigr{)}-\sin t,&amp;0\leq t%
+\leq 1,\\
+y(0)=1.\end{cases}" display="block"><mrow><mo>{</mo><mtable columnspacing="5pt" displaystyle="true" rowspacing="0pt"><mtr><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><msup><mi>y</mi><mo>′</mo></msup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><mo>−</mo><mrow><mn>1000</mn><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><mrow><mi>y</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo>−</mo><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><mi>t</mi></mrow></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow></mrow><mo>−</mo><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><mi>t</mi></mrow></mrow></mrow><mo>,</mo></mrow></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>1</mn></mrow><mo>,</mo></mrow></mtd></mtr><mtr><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><mi>y</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>1</mn></mrow><mo lspace="0em">.</mo></mrow></mtd><mtd></mtd></mtr></mtable></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">It is easy to verify that this test case has an exact solution</p>
+<table id="Ch0.Ex318" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex318.m1" class="ltx_Math" alttext="y(t)=\cos t." display="block"><mrow><mrow><mrow><mi>y</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><mi>t</mi></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<ol id="Ch0.Sx13.I40" class="ltx_enumerate">
+<li id="Ch0.Sx13.I40.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">1.</span> 
+<div id="Ch0.Sx13.I40.i1.p1" class="ltx_para">
+<p class="ltx_p">Run the FE, CN, and RK2 schemes on this test case with <math id="Ch0.Sx13.I40.i1.p1.m1" class="ltx_Math" alttext="dt=0.2,\,0.1,\,\,0.01,\,0.001,\,0.0001" display="inline"><mrow><mrow><mi>d</mi><mo>⁢</mo><mi>t</mi></mrow><mo>=</mo><mrow><mn>0.2</mn><mo>,</mo><mn> 0.1</mn><mo>,</mo><mn>  0.01</mn><mo>,</mo><mn> 0.001</mn><mo>,</mo><mn> 0.0001</mn></mrow></mrow></math>, and observe the stability of each scheme.</p>
+</div>
+</li>
+<li id="Ch0.Sx13.I40.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">2.</span> 
+<div id="Ch0.Sx13.I40.i2.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Use the given exact solution to compute the error of the approximate solution by CN and RK2, and for each <math id="Ch0.Sx13.I40.i2.p1.m1" class="ltx_Math" alttext="dt" display="inline"><mrow><mi>d</mi><mo>⁢</mo><mi>t</mi></mrow></math>, at <math id="Ch0.Sx13.I40.i2.p1.m2" class="ltx_Math" alttext="t=1" display="inline"><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow></math>. Determine the order of accuracy for each of the these schemes.</p>
+</div>
+</li>
+</ol>
+</div>
+<div id="Ch0.Sx13.SSx2.p3" class="ltx_para">
+<table class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle">
+<thead class="ltx_thead">
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_th_row ltx_border_t"><math id="Ch0.Sx13.SSx2.m1" class="ltx_Math" alttext="\Delta t" display="inline"><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow></math></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_t">Error (RK2)</th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_t">Error (CN)</th>
+</tr>
+</thead>
+<tbody class="ltx_tbody">
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_right ltx_th ltx_th_row ltx_border_t"><math id="Ch0.Sx13.SSx2.m2" class="ltx_Math" alttext="0.001" display="inline"><mn>0.001</mn></math></th>
+<td class="ltx_td ltx_border_t"></td>
+<td class="ltx_td ltx_border_t"></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_right ltx_th ltx_th_row ltx_border_t"><math id="Ch0.Sx13.SSx2.m3" class="ltx_Math" alttext="0.0005" display="inline"><mn>0.0005</mn></math></th>
+<td class="ltx_td ltx_border_t"></td>
+<td class="ltx_td ltx_border_t"></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_right ltx_th ltx_th_row ltx_border_t"><math id="Ch0.Sx13.SSx2.m4" class="ltx_Math" alttext="0.00025" display="inline"><mn>0.00025</mn></math></th>
+<td class="ltx_td ltx_border_t"></td>
+<td class="ltx_td ltx_border_t"></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_right ltx_th ltx_th_row ltx_border_b ltx_border_t"><math id="Ch0.Sx13.SSx2.m5" class="ltx_Math" alttext="0.000125" display="inline"><mn>0.000125</mn></math></th>
+<td class="ltx_td ltx_border_b ltx_border_t"></td>
+<td class="ltx_td ltx_border_b ltx_border_t"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="Ch0.Sx13.SSx3" class="ltx_subsection">
+<h4 class="ltx_title ltx_title_subsection">Stability analysis for RK2</h4>
+
+<div id="Ch0.Sx13.SSx3.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">The stability attribute of RK2 is analyzed using the model ODE</p>
+<table id="Ch0.Ex319" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex319.m1" class="ltx_Math" alttext="y^{\prime}=\lambda y." display="block"><mrow><mrow><msup><mi>y</mi><mo>′</mo></msup><mo>=</mo><mrow><mi>λ</mi><mo>⁢</mo><mi>y</mi></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Assume <math id="Ch0.Sx13.SSx3.p1.m1" class="ltx_Math" alttext="y_{n}" display="inline"><msub><mi>y</mi><mi>n</mi></msub></math> is known. To compute <math id="Ch0.Sx13.SSx3.p1.m2" class="ltx_Math" alttext="y_{n+1}" display="inline"><msub><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></math> using the RK2 method,</p>
+<table id="Ch0.Ex320" class="ltx_equationgroup ltx_eqn_table">
+
+<tbody id="Ch0.Ex320X"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex320X.m2" class="ltx_Math" alttext="\displaystyle k_{1}" display="inline"><msub><mi>k</mi><mn>1</mn></msub></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex320X.m3" class="ltx_Math" alttext="\displaystyle=\lambda y_{n}," display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mi>λ</mi><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex320Xa"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex320Xa.m2" class="ltx_Math" alttext="\displaystyle y_{n+1}^{(1)}" display="inline"><msubsup><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msubsup></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex320Xa.m3" class="ltx_Math" alttext="\displaystyle=y_{n}+\Delta t\,k_{1}=y_{n}+\Delta t(\lambda y_{n})," display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo lspace="0.170em">⁢</mo><msub><mi>k</mi><mn>1</mn></msub></mrow></mrow><mo>=</mo><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mrow><mi>λ</mi><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow><mo stretchy="false">)</mo></mrow></mrow></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex320Xb"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex320Xb.m2" class="ltx_Math" alttext="\displaystyle k_{2}" display="inline"><msub><mi>k</mi><mn>2</mn></msub></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex320Xb.m3" class="ltx_Math" alttext="\displaystyle=\lambda y_{n+1}^{(1)}=\lambda\bigl{(}y_{n}+\Delta t(\lambda y_{n%
+})\bigr{)}" display="inline"><mrow><mi></mi><mo>=</mo><mrow><mi>λ</mi><mo>⁢</mo><msubsup><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msubsup></mrow><mo>=</mo><mrow><mi>λ</mi><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mrow><mi>λ</mi><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow><mo stretchy="false">)</mo></mrow></mrow></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex320Xc"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex320Xc.m2" class="ltx_Math" alttext="\displaystyle=\lambda y_{n}+\Delta t\,\lambda^{2}y_{n}" display="inline"><mrow><mi></mi><mo>=</mo><mrow><mrow><mi>λ</mi><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo lspace="0.170em">⁢</mo><msup><mi>λ</mi><mn>2</mn></msup><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex320Xd"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex320Xd.m2" class="ltx_Math" alttext="\displaystyle=(\lambda+\Delta t\,\lambda^{2})y_{n}," display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mrow><mo stretchy="false">(</mo><mrow><mi>λ</mi><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo lspace="0.170em">⁢</mo><msup><mi>λ</mi><mn>2</mn></msup></mrow></mrow><mo stretchy="false">)</mo></mrow><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex320Xe"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex320Xe.m2" class="ltx_Math" alttext="\displaystyle k" display="inline"><mi>k</mi></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex320Xe.m3" class="ltx_Math" alttext="\displaystyle=\frac{1}{2}(k_{1}+k_{2})" display="inline"><mrow><mi></mi><mo>=</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mrow><msub><mi>k</mi><mn>1</mn></msub><mo>+</mo><msub><mi>k</mi><mn>2</mn></msub></mrow><mo stretchy="false">)</mo></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex320Xf"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex320Xf.m2" class="ltx_Math" alttext="\displaystyle=\left(\frac{1}{2}\lambda+\frac{1}{2}\lambda+\frac{1}{2}\Delta t%
+\,\lambda^{2}\right)y_{n}" display="inline"><mrow><mi></mi><mo>=</mo><mrow><mrow><mo>(</mo><mrow><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⁢</mo><mi>λ</mi></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⁢</mo><mi>λ</mi></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⁢</mo><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo lspace="0.170em">⁢</mo><msup><mi>λ</mi><mn>2</mn></msup></mrow></mrow><mo>)</mo></mrow><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex320Xg"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex320Xg.m2" class="ltx_Math" alttext="\displaystyle=\left(\lambda+\frac{1}{2}\Delta t\,\lambda^{2}\right)y_{n}," display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mrow><mo>(</mo><mrow><mi>λ</mi><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⁢</mo><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo lspace="0.170em">⁢</mo><msup><mi>λ</mi><mn>2</mn></msup></mrow></mrow><mo>)</mo></mrow><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Then, <math id="Ch0.Sx13.SSx3.p1.m3" class="ltx_Math" alttext="y_{n+1}" display="inline"><msub><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></math> is given by</p>
+<table id="Ch0.Ex321" class="ltx_equationgroup ltx_eqn_table">
+
+<tbody id="Ch0.Ex321X"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex321X.m2" class="ltx_Math" alttext="\displaystyle y_{n+1}" display="inline"><msub><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex321X.m3" class="ltx_Math" alttext="\displaystyle=y_{n}+\Delta t\,k" display="inline"><mrow><mi></mi><mo>=</mo><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo lspace="0.170em">⁢</mo><mi>k</mi></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex321Xa"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex321Xa.m2" class="ltx_Math" alttext="\displaystyle=y_{n}+\left(\Delta t\,\lambda+\frac{1}{2}\Delta t^{2}\lambda^{2}%
+\right)y_{n}" display="inline"><mrow><mi></mi><mo>=</mo><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>+</mo><mrow><mrow><mo>(</mo><mrow><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo lspace="0.170em">⁢</mo><mi>λ</mi></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⁢</mo><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msup><mi>t</mi><mn>2</mn></msup><mo>⁢</mo><msup><mi>λ</mi><mn>2</mn></msup></mrow></mrow><mo>)</mo></mrow><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex321Xb"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex321Xb.m2" class="ltx_Math" alttext="\displaystyle=\left(1+\Delta t\,\lambda+\frac{1}{2}\Delta t^{2}\lambda^{2}%
+\right)y_{n}." display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo lspace="0.170em">⁢</mo><mi>λ</mi></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⁢</mo><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msup><mi>t</mi><mn>2</mn></msup><mo>⁢</mo><msup><mi>λ</mi><mn>2</mn></msup></mrow></mrow><mo>)</mo></mrow><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Set</p>
+<table id="Ch0.Ex322" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex322.m1" class="ltx_Math" alttext="\xi=\Delta t\,\lambda." display="block"><mrow><mrow><mi>ξ</mi><mo>=</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo lspace="0.170em">⁢</mo><mi>λ</mi></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Then</p>
+<table id="Ch0.Ex323" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex323.m1" class="ltx_Math" alttext="y_{n+1}=\left(1+\xi+\frac{1}{2}\xi^{2}\right)y_{n}." display="block"><mrow><mrow><msub><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mi>ξ</mi><mo>+</mo><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⁢</mo><msup><mi>ξ</mi><mn>2</mn></msup></mrow></mrow><mo>)</mo></mrow><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">The scheme is stable when</p>
+<table id="Ch0.Ex324" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex324.m1" class="ltx_Math" alttext="\left|1+\xi+\frac{1}{2}\xi^{2}\right|\leq 1." display="block"><mrow><mrow><mrow><mo>|</mo><mrow><mn>1</mn><mo>+</mo><mi>ξ</mi><mo>+</mo><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⁢</mo><msup><mi>ξ</mi><mn>2</mn></msup></mrow></mrow><mo>|</mo></mrow><mo>≤</mo><mn>1</mn></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Note that this quadratic expression is positive definite:</p>
+<table id="Ch0.Ex325" class="ltx_equationgroup ltx_eqn_table">
+
+<tbody id="Ch0.Ex325X"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex325X.m2" class="ltx_Math" alttext="\displaystyle 1+\xi+\frac{1}{2}\xi^{2}" display="inline"><mrow><mn>1</mn><mo>+</mo><mi>ξ</mi><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>ξ</mi><mn>2</mn></msup></mrow></mrow></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex325X.m3" class="ltx_Math" alttext="\displaystyle\leq 1," display="inline"><mrow><mrow><mi></mi><mo>≤</mo><mn>1</mn></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex325Xa"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex325Xa.m2" class="ltx_Math" alttext="\displaystyle\xi+\frac{1}{2}\xi^{2}" display="inline"><mrow><mi>ξ</mi><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>ξ</mi><mn>2</mn></msup></mrow></mrow></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex325Xa.m3" class="ltx_Math" alttext="\displaystyle\leq 0," display="inline"><mrow><mrow><mi></mi><mo>≤</mo><mn>0</mn></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex325Xb"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex325Xb.m2" class="ltx_Math" alttext="\displaystyle\xi\left(\frac{1}{2}\xi+1\right)" display="inline"><mrow><mi>ξ</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⁢</mo><mi>ξ</mi></mrow><mo>+</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex325Xb.m3" class="ltx_Math" alttext="\displaystyle\leq 0." display="inline"><mrow><mrow><mi></mi><mo>≤</mo><mn>0</mn></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<svg id="Ch0.Sx13.SSx3.p1.pic1" class="ltx_picture ltx_centering" height="64.78" overflow="visible" version="1.1" width="246.74"><g fill="#000000" stroke="#000000" stroke-width="0.4pt" transform="translate(0,64.78) matrix(1 0 0 -1 0 0) translate(177.64,0) translate(0,30.08)"><path d="M -177.36 0 L 52.99 0" style="fill:none"></path><g stroke-dasharray="none" stroke-dashoffset="0.0pt" stroke-linecap="round" stroke-linejoin="round" transform="matrix(1.0 0.0 0.0 1.0 53.27 0)"><path d="M -2.88 3.32 C -2.35 1.33 -1.18 0.39 0 0 C -1.18 -0.39 -2.35 -1.33 -2.88 -3.32" style="fill:none"></path></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 58.43 -3.46)"><foreignObject height="12.3" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="6.05"><math id="Ch0.Sx13.SSx3.p1.pic1.m1" class="ltx_Math" alttext="\xi" display="inline"><mi>ξ</mi></math></foreignobject></g><g stroke-width="0.8pt"><path d="M -163.98 32.55 L -162 30.05 L -160.03 27.61 L -158.06 25.21 L -156.08 22.87 L -154.11 20.57 L -152.14 18.33 L -150.16 16.14 L -148.19 14 L -146.22 11.91 L -144.25 9.88 L -142.27 7.89 L -140.3 5.96 L -138.33 4.07 L -136.35 2.24 L -134.38 0.46 L -132.41 -1.27 L -130.43 -2.94 L -128.46 -4.57 L -126.49 -6.15 L -124.51 -7.67 L -122.54 -9.14 L -120.57 -10.56 L -118.6 -11.93 L -116.62 -13.25 L -114.65 -14.52 L -112.68 -15.73 L -110.7 -16.9 L -108.73 -18.01 L -106.76 -19.07 L -104.78 -20.08 L -102.81 -21.04 L -100.84 -21.95 L -98.86 -22.8 L -96.89 -23.61 L -94.92 -24.36 L -92.95 -25.07 L -90.97 -25.72 L -89 -26.32 L -87.03 -26.87 L -85.05 -27.36 L -83.08 -27.81 L -81.11 -28.2 L -79.13 -28.55 L -77.16 -28.84 L -75.19 -29.08 L -73.21 -29.27 L -71.24 -29.4 L -69.27 -29.49 L -67.3 -29.53 L -65.32 -29.51 L -63.35 -29.44 L -61.38 -29.32 L -59.4 -29.15 L -57.43 -28.93 L -55.46 -28.66 L -53.48 -28.34 L -51.51 -27.96 L -49.54 -27.53 L -47.57 -27.06 L -45.59 -26.53 L -43.62 -25.95 L -41.65 -25.31 L -39.67 -24.63 L -37.7 -23.9 L -35.73 -23.11 L -33.75 -22.27 L -31.78 -21.38 L -29.81 -20.44 L -27.83 -19.45 L -25.86 -18.41 L -23.89 -17.32 L -21.92 -16.17 L -19.94 -14.97 L -17.97 -13.73 L -16 -12.43 L -14.02 -11.08 L -12.05 -9.68 L -10.08 -8.22 L -8.1 -6.72 L -6.13 -5.16 L -4.16 -3.55 L -2.18 -1.9 L -0.21 -0.19 L 1.76 1.58 L 3.73 3.39 L 5.71 5.25 L 7.68 7.17 L 9.65 9.13 L 11.63 11.15 L 13.6 13.22 L 15.57 15.34 L 17.55 17.51 L 19.52 19.73 L 21.49 22.01 L 23.47 24.33 L 25.44 26.71 L 27.41 29.14 L 29.38 31.62 L 31.36 34.15" style="fill:none"></path></g><path d="M -133.86 0 M -131.92 0 C -131.92 1.07 -132.79 1.94 -133.86 1.94 C -134.93 1.94 -135.8 1.07 -135.8 0 C -135.8 -1.07 -134.93 -1.94 -133.86 -1.94 C -132.79 -1.94 -131.92 -1.07 -131.92 0 Z M -133.86 0" style="stroke:none"></path><path d="M 0 0 M 1.94 0 C 1.94 1.07 1.07 1.94 0 1.94 C -1.07 1.94 -1.94 1.07 -1.94 0 C -1.94 -1.07 -1.07 -1.94 0 -1.94 C 1.07 -1.94 1.94 -1.07 1.94 0 Z M 0 0" style="stroke:none"></path><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 -141.16 -13.81)"><foreignObject height="8.92" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="14.61"><math id="Ch0.Sx13.SSx3.p1.pic1.m2" class="ltx_Math" alttext="-2" display="inline"><mrow><mo>−</mo><mn>2</mn></mrow></math></foreignobject></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 -3.46 -13.81)"><foreignObject height="8.92" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="6.92"><math id="Ch0.Sx13.SSx3.p1.pic1.m3" class="ltx_Math" alttext="0" display="inline"><mn>0</mn></math></foreignobject></g></g></svg>
+<p class="ltx_p">From this diagram it is clear that the scheme is stable when</p>
+<table id="Ch0.Ex326" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex326.m1" class="ltx_Math" alttext="-2\leq\xi," display="block"><mrow><mrow><mrow><mo>−</mo><mn>2</mn></mrow><mo>≤</mo><mi>ξ</mi></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Replacing <math id="Ch0.Sx13.SSx3.p1.m4" class="ltx_Math" alttext="\xi" display="inline"><mi>ξ</mi></math> by <math id="Ch0.Sx13.SSx3.p1.m5" class="ltx_Math" alttext="\Delta t\lambda" display="inline"><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><mi>λ</mi></mrow></math>,</p>
+<table id="Ch0.Ex327" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex327.m1" class="ltx_Math" alttext="\Delta t\,\lambda\geq-2,\qquad\Delta t\leq\frac{-2}{\lambda}." display="block"><mrow><mrow><mrow><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo lspace="0.170em">⁢</mo><mi>λ</mi></mrow><mo>≥</mo><mrow><mo>−</mo><mn>2</mn></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mo>≤</mo><mfrac><mrow><mo>−</mo><mn>2</mn></mrow><mi>λ</mi></mfrac></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">The stability condition for the RK2 scheme ends up being the same as
+the stability condition for the FE scheme.</p>
+</div>
+</section>
+</section>
+<section id="Ch0.Sx14" class="ltx_section">
+<h3 class="ltx_title ltx_title_section">The Runge–Kutta-4 Method</h3>
+
+<section id="Ch0.Sx14.SSx1" class="ltx_subsection">
+<h4 class="ltx_title ltx_title_subsection">Algorithm (RK4)</h4>
+
+<div id="Ch0.Sx14.SSx1.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Given function <math id="Ch0.Sx14.SSx1.p1.m1" class="ltx_Math" alttext="f(t,y)" display="inline"><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></math>, a discretization in time
+<math id="Ch0.Sx14.SSx1.p1.m2" class="ltx_Math" alttext="t_{0},t_{1},t_{2},\ldots,t_{N}=T" display="inline"><mrow><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>,</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><msub><mi>t</mi><mn>2</mn></msub><mo>,</mo><mi mathvariant="normal">…</mi><mo>,</mo><msub><mi>t</mi><mi>N</mi></msub></mrow><mo>=</mo><mi>T</mi></mrow></math> and initial condition <math id="Ch0.Sx14.SSx1.p1.m3" class="ltx_Math" alttext="y_{0}" display="inline"><msub><mi>y</mi><mn>0</mn></msub></math>,</p>
+<table id="Ch0.Ex328" class="ltx_equationgroup ltx_eqn_table">
+
+<tbody id="Ch0.Ex328X"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex328X.m2" class="ltx_Math" alttext="\displaystyle\textrm{For }n=0:N-1" display="inline"><mrow><mrow><mrow><mtext>For </mtext><mo>⁢</mo><mi>n</mi></mrow><mo>=</mo><mn>0</mn></mrow><mo lspace="0.278em" rspace="0.278em">:</mo><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex328Xa"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex328Xa.m2" class="ltx_Math" alttext="\displaystyle\qquad\Delta t_{n}=t_{n+1}-t_{n}" display="inline"><mrow><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msub><mi>t</mi><mi>n</mi></msub></mrow><mo>=</mo><mrow><msub><mi>t</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>t</mi><mi>n</mi></msub></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex328Xb"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex328Xb.m2" class="ltx_Math" alttext="\displaystyle\qquad k_{1}=f(t_{n},\,y_{n})," display="inline"><mrow><mrow><msub><mi>k</mi><mn>1</mn></msub><mo>=</mo><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mi>n</mi></msub><mo rspace="0.337em">,</mo><msub><mi>y</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex328Xc"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex328Xc.m2" class="ltx_Math" alttext="\displaystyle\qquad y^{(1)}_{n+\frac{1}{2}}=y_{n}+\frac{1}{2}\Delta t_{n}k_{1}" display="inline"><mrow><msubsup><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⁢</mo><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msub><mi>t</mi><mi>n</mi></msub><mo>⁢</mo><msub><mi>k</mi><mn>1</mn></msub></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex328Xd"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex328Xd.m2" class="ltx_Math" alttext="\displaystyle\qquad k_{2}=f\left(t_{n+\frac{1}{2}},y^{(1)}_{n+\frac{1}{2}}\right)" display="inline"><mrow><msub><mi>k</mi><mn>2</mn></msub><mo>=</mo><mrow><mi>f</mi><mo>⁢</mo><mrow><mo>(</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mo>,</mo><msubsup><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msubsup><mo>)</mo></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex328Xe"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex328Xe.m2" class="ltx_Math" alttext="\displaystyle\qquad y^{(2)}_{n+\frac{1}{2}}=y_{n}+\frac{1}{2}\Delta t_{n}k_{2}" display="inline"><mrow><msubsup><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><mrow><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⁢</mo><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msub><mi>t</mi><mi>n</mi></msub><mo>⁢</mo><msub><mi>k</mi><mn>2</mn></msub></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex328Xf"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex328Xf.m2" class="ltx_Math" alttext="\displaystyle\qquad k_{3}=f\left(t_{n+\frac{1}{2}},y^{(2)}_{n+\frac{1}{2}}\right)" display="inline"><mrow><msub><mi>k</mi><mn>3</mn></msub><mo>=</mo><mrow><mi>f</mi><mo>⁢</mo><mrow><mo>(</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mo>,</mo><msubsup><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><mrow><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></msubsup><mo>)</mo></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex328Xg"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex328Xg.m2" class="ltx_Math" alttext="\displaystyle\qquad y^{(1)}_{n+1}=y_{n}+\Delta t_{n}k_{3}" display="inline"><mrow><msubsup><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msub><mi>t</mi><mi>n</mi></msub><mo>⁢</mo><msub><mi>k</mi><mn>3</mn></msub></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex328Xh"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex328Xh.m2" class="ltx_Math" alttext="\displaystyle\qquad k_{4}=f(t_{n+1},\,y^{(1)}_{n+1})," display="inline"><mrow><mrow><msub><mi>k</mi><mn>4</mn></msub><mo>=</mo><mrow><mi>f</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo rspace="0.337em">,</mo><msubsup><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msubsup><mo stretchy="false">)</mo></mrow></mrow></mrow><mo>,</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex328Xi"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex328Xi.m2" class="ltx_Math" alttext="\displaystyle\qquad k=\frac{1}{6}k_{1}+\frac{1}{3}k_{2}+\frac{1}{3}k_{3}+\frac%
+{1}{6}k_{4}" display="inline"><mrow><mi>k</mi><mo>=</mo><mrow><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>6</mn></mfrac></mstyle><mo>⁢</mo><msub><mi>k</mi><mn>1</mn></msub></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo>⁢</mo><msub><mi>k</mi><mn>2</mn></msub></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo>⁢</mo><msub><mi>k</mi><mn>3</mn></msub></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>6</mn></mfrac></mstyle><mo>⁢</mo><msub><mi>k</mi><mn>4</mn></msub></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex328Xj"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex328Xj.m2" class="ltx_Math" alttext="\displaystyle\qquad y_{n+1}=y_{n}+\Delta t_{n}k" display="inline"><mrow><msub><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msub><mi>t</mi><mi>n</mi></msub><mo>⁢</mo><mi>k</mi></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex328Xk"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><span class="ltx_text ltx_markedasmath ltx_font_italic">end</span></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+</div>
+</section>
+<section id="Ch0.Sx14.SSx2" class="ltx_subsection">
+<h4 class="ltx_title ltx_title_subsection">Coding exercise</h4>
+
+<div id="Ch0.Sx14.SSx2.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Using the RK2 program as a starting point, implement the RK4 scheme, and
+numerically verify its stability and accuracy.</p>
+</div>
+<div id="Ch0.Sx14.SSx2.p2" class="ltx_para ltx_noindent">
+<p class="ltx_p">Numerically verify the stability and accuracy of the scheme using the following test case</p>
+<table id="Ch0.Ex329" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex329.m1" class="ltx_Math" alttext="\begin{cases}y^{\prime}(t)=-1000\bigl{(}y(t)-\cos t\bigr{)}-\sin t,&amp;0\leq t%
+\leq 1,\\
+y(0)=1.\end{cases}" display="block"><mrow><mo>{</mo><mtable columnspacing="5pt" displaystyle="true" rowspacing="0pt"><mtr><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><msup><mi>y</mi><mo>′</mo></msup><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><mo>−</mo><mrow><mn>1000</mn><mo>⁢</mo><mrow><mo maxsize="120%" minsize="120%">(</mo><mrow><mrow><mi>y</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo>−</mo><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><mi>t</mi></mrow></mrow><mo maxsize="120%" minsize="120%">)</mo></mrow></mrow></mrow><mo>−</mo><mrow><mi>sin</mi><mo lspace="0.167em">⁡</mo><mi>t</mi></mrow></mrow></mrow><mo>,</mo></mrow></mtd><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>1</mn></mrow><mo>,</mo></mrow></mtd></mtr><mtr><mtd class="ltx_align_left" columnalign="left"><mrow><mrow><mrow><mi>y</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>1</mn></mrow><mo lspace="0em">.</mo></mrow></mtd><mtd></mtd></mtr></mtable></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">It is easy to verify that this test case has an exact solution</p>
+<table id="Ch0.Ex330" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex330.m1" class="ltx_Math" alttext="y(t)=\cos t." display="block"><mrow><mrow><mrow><mi>y</mi><mo>⁢</mo><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mrow><mi>cos</mi><mo lspace="0.167em">⁡</mo><mi>t</mi></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<ol id="Ch0.Sx14.I41" class="ltx_enumerate">
+<li id="Ch0.Sx14.I41.i1" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">1.</span> 
+<div id="Ch0.Sx14.I41.i1.p1" class="ltx_para">
+<p class="ltx_p">Run the CN, RK2, and RK4 schemes on this test case with <math id="Ch0.Sx14.I41.i1.p1.m1" class="ltx_Math" alttext="dt=0.2,\,0.1,\,\,0.01,\,0.001,\,0.0001" display="inline"><mrow><mrow><mi>d</mi><mo>⁢</mo><mi>t</mi></mrow><mo>=</mo><mrow><mn>0.2</mn><mo>,</mo><mn> 0.1</mn><mo>,</mo><mn>  0.01</mn><mo>,</mo><mn> 0.001</mn><mo>,</mo><mn> 0.0001</mn></mrow></mrow></math>, and observe the stability of
+each scheme.</p>
+</div>
+</li>
+<li id="Ch0.Sx14.I41.i2" class="ltx_item" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">2.</span> 
+<div id="Ch0.Sx14.I41.i2.p1" class="ltx_para ltx_noindent">
+<p class="ltx_p">Use the given exact solution to compute the error of the
+approximate solution by RK2 and RK4, and for each <math id="Ch0.Sx14.I41.i2.p1.m1" class="ltx_Math" alttext="dt" display="inline"><mrow><mi>d</mi><mo>⁢</mo><mi>t</mi></mrow></math>, at <math id="Ch0.Sx14.I41.i2.p1.m2" class="ltx_Math" alttext="t=1" display="inline"><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow></math>. Determine the order of accuracy for each of the these schemes.</p>
+</div>
+</li>
+</ol>
+</div>
+<div id="Ch0.Sx14.SSx2.p3" class="ltx_para">
+<table class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle">
+<thead class="ltx_thead">
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_th_row ltx_border_t"><math id="Ch0.Sx14.SSx2.m1" class="ltx_Math" alttext="\Delta t" display="inline"><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow></math></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_t">Error (RK2)</th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_t">Error (RK4)</th>
+</tr>
+</thead>
+<tbody class="ltx_tbody">
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_right ltx_th ltx_th_row ltx_border_t"><math id="Ch0.Sx14.SSx2.m2" class="ltx_Math" alttext="0.001" display="inline"><mn>0.001</mn></math></th>
+<td class="ltx_td ltx_border_t"></td>
+<td class="ltx_td ltx_border_t"></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_right ltx_th ltx_th_row ltx_border_t"><math id="Ch0.Sx14.SSx2.m3" class="ltx_Math" alttext="0.0005" display="inline"><mn>0.0005</mn></math></th>
+<td class="ltx_td ltx_border_t"></td>
+<td class="ltx_td ltx_border_t"></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_right ltx_th ltx_th_row ltx_border_t"><math id="Ch0.Sx14.SSx2.m4" class="ltx_Math" alttext="0.00025" display="inline"><mn>0.00025</mn></math></th>
+<td class="ltx_td ltx_border_t"></td>
+<td class="ltx_td ltx_border_t"></td>
+</tr>
+<tr class="ltx_tr">
+<th class="ltx_td ltx_align_right ltx_th ltx_th_row ltx_border_b ltx_border_t"><math id="Ch0.Sx14.SSx2.m5" class="ltx_Math" alttext="0.000125" display="inline"><mn>0.000125</mn></math></th>
+<td class="ltx_td ltx_border_b ltx_border_t"></td>
+<td class="ltx_td ltx_border_b ltx_border_t"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="Ch0.Sx15" class="ltx_section">
+<h3 class="ltx_title ltx_title_section">Stability analysis for RK4</h3>
+
+<div id="Ch0.Sx15.p1" class="ltx_para ltx_noindent">
+<table id="Ch0.Ex331" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex331.m1" class="ltx_Math" alttext="y^{\prime}=\lambda y,\qquad\lambda\leq 0." display="block"><mrow><mrow><mrow><msup><mi>y</mi><mo>′</mo></msup><mo>=</mo><mrow><mi>λ</mi><mo>⁢</mo><mi>y</mi></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mi>λ</mi><mo>≤</mo><mn>0</mn></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<table id="Ch0.Ex332" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex332.m1" class="ltx_Math" alttext="K_{1}=\lambda y_{n}." display="block"><mrow><mrow><msub><mi>K</mi><mn>1</mn></msub><mo>=</mo><mrow><mi>λ</mi><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<table id="Ch0.Ex333" class="ltx_equationgroup ltx_eqn_table">
+
+<tbody id="Ch0.Ex333X"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex333X.m2" class="ltx_Math" alttext="\displaystyle K_{2}" display="inline"><msub><mi>K</mi><mn>2</mn></msub></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex333X.m3" class="ltx_Math" alttext="\displaystyle=\lambda\left(y_{n}+\frac{\Delta t}{2}K_{1}\right)=\lambda\left(y%
+_{n}+\frac{\Delta t}{2}\lambda y_{n}\right)" display="inline"><mrow><mi></mi><mo>=</mo><mrow><mi>λ</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mn>2</mn></mfrac></mstyle><mo>⁢</mo><msub><mi>K</mi><mn>1</mn></msub></mrow></mrow><mo>)</mo></mrow></mrow><mo>=</mo><mrow><mi>λ</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mn>2</mn></mfrac></mstyle><mo>⁢</mo><mi>λ</mi><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow><mo>)</mo></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex333Xa"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex333Xa.m2" class="ltx_Math" alttext="\displaystyle=\lambda y_{n}+\frac{\Delta t}{2}\lambda^{2}y_{n}=\left(\lambda+%
+\frac{\Delta t}{2}\lambda^{2}\right)y_{n}." display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mrow><mi>λ</mi><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mn>2</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>λ</mi><mn>2</mn></msup><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow><mo>=</mo><mrow><mrow><mo>(</mo><mrow><mi>λ</mi><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mn>2</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>λ</mi><mn>2</mn></msup></mrow></mrow><mo>)</mo></mrow><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<table id="Ch0.Ex334" class="ltx_equationgroup ltx_eqn_table">
+
+<tbody id="Ch0.Ex334X"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex334X.m2" class="ltx_Math" alttext="\displaystyle K_{3}" display="inline"><msub><mi>K</mi><mn>3</mn></msub></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex334X.m3" class="ltx_Math" alttext="\displaystyle=\lambda\left(y_{n}+\frac{\Delta t}{2}\left(\lambda y_{n}+\frac{%
+\Delta t}{2}\lambda^{2}y_{n}\right)\right)" display="inline"><mrow><mi></mi><mo>=</mo><mrow><mi>λ</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mn>2</mn></mfrac></mstyle><mo>⁢</mo><mrow><mo>(</mo><mrow><mrow><mi>λ</mi><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mn>2</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>λ</mi><mn>2</mn></msup><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex334Xa"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex334Xa.m2" class="ltx_Math" alttext="\displaystyle=\lambda\left(y_{n}+\frac{\Delta t}{2}\lambda y_{n}+\frac{\Delta t%
+^{2}}{4}\lambda^{2}y_{n}\right)" display="inline"><mrow><mi></mi><mo>=</mo><mrow><mi>λ</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mn>2</mn></mfrac></mstyle><mo>⁢</mo><mi>λ</mi><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><mn>4</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>λ</mi><mn>2</mn></msup><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow><mo>)</mo></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex334Xb"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex334Xb.m2" class="ltx_Math" alttext="\displaystyle=\lambda y_{n}+\frac{\Delta t}{2}\lambda^{2}y_{n}+\frac{\Delta t^%
+{2}}{4}\lambda^{3}y_{n}" display="inline"><mrow><mi></mi><mo>=</mo><mrow><mrow><mi>λ</mi><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mn>2</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>λ</mi><mn>2</mn></msup><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><mn>4</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>λ</mi><mn>3</mn></msup><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex334Xc"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex334Xc.m2" class="ltx_Math" alttext="\displaystyle=\left(\lambda+\frac{\Delta t}{2}\lambda^{2}+\frac{\Delta t^{2}}{%
+4}\lambda^{3}\right)y_{n}." display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mrow><mo>(</mo><mrow><mi>λ</mi><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mn>2</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>λ</mi><mn>2</mn></msup></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><mn>4</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>λ</mi><mn>3</mn></msup></mrow></mrow><mo>)</mo></mrow><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<table id="Ch0.Ex335" class="ltx_equationgroup ltx_eqn_table">
+
+<tbody id="Ch0.Ex335X"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex335X.m2" class="ltx_Math" alttext="\displaystyle K_{4}" display="inline"><msub><mi>K</mi><mn>4</mn></msub></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex335X.m3" class="ltx_Math" alttext="\displaystyle=\lambda\left(y_{n}+\Delta t\left(\lambda+\frac{\Delta t}{2}%
+\lambda^{2}+\frac{\Delta t^{2}}{4}\lambda^{3}\right)y_{n}\right)" display="inline"><mrow><mi></mi><mo>=</mo><mrow><mi>λ</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><mrow><mo>(</mo><mrow><mi>λ</mi><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mn>2</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>λ</mi><mn>2</mn></msup></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><mn>4</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>λ</mi><mn>3</mn></msup></mrow></mrow><mo>)</mo></mrow><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow><mo>)</mo></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex335Xa"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex335Xa.m2" class="ltx_Math" alttext="\displaystyle=\left(\lambda+\Delta t\lambda^{2}+\frac{\Delta t^{2}}{2}\lambda^%
+{3}+\frac{\Delta t^{3}}{4}\lambda^{4}\right)y_{n}." display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mrow><mo>(</mo><mrow><mi>λ</mi><mo>+</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><msup><mi>λ</mi><mn>2</mn></msup></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>λ</mi><mn>3</mn></msup></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msup><mi>t</mi><mn>3</mn></msup></mrow><mn>4</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>λ</mi><mn>4</mn></msup></mrow></mrow><mo>)</mo></mrow><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<table id="Ch0.Ex336" class="ltx_equationgroup ltx_eqn_table">
+
+<tbody id="Ch0.Ex336X"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex336X.m2" class="ltx_math_unparsed" alttext="\displaystyle y_{n+1}=y_{n}+\Delta t\Bigg{[}" display="inline"><mrow><msub><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>y</mi><mi>n</mi></msub><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><mo maxsize="260%" minsize="260%">[</mo></mrow></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex336X.m3" class="ltx_Math" alttext="\displaystyle\frac{1}{6}\lambda y_{n}+\frac{1}{3}\left(\lambda+\frac{\Delta t}%
+{2}\lambda^{2}\right)y_{n}" display="inline"><mrow><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>6</mn></mfrac></mstyle><mo>⁢</mo><mi>λ</mi><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo>⁢</mo><mrow><mo>(</mo><mrow><mi>λ</mi><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mn>2</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>λ</mi><mn>2</mn></msup></mrow></mrow><mo>)</mo></mrow><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex336Xa"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex336Xa.m2" class="ltx_Math" alttext="\displaystyle+\frac{1}{3}\left(\lambda+\frac{\Delta t}{2}\lambda^{2}+\frac{%
+\Delta t^{2}}{4}\lambda^{3}\right)y_{n}" display="inline"><mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo>⁢</mo><mrow><mo>(</mo><mrow><mi>λ</mi><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mn>2</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>λ</mi><mn>2</mn></msup></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><mn>4</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>λ</mi><mn>3</mn></msup></mrow></mrow><mo>)</mo></mrow><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex336Xb"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex336Xb.m2" class="ltx_math_unparsed" alttext="\displaystyle+\frac{1}{6}\left(\lambda+\Delta t\lambda^{2}+\frac{\Delta t^{2}}%
+{2}\lambda^{3}+\frac{\Delta t^{3}}{4}\lambda^{4}\right)y_{n}\Bigg{]}." display="inline"><mrow><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>6</mn></mfrac></mstyle><mrow><mo>(</mo><mi>λ</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><msup><mi>λ</mi><mn>2</mn></msup><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac></mstyle><msup><mi>λ</mi><mn>3</mn></msup><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><msup><mi>t</mi><mn>3</mn></msup></mrow><mn>4</mn></mfrac></mstyle><msup><mi>λ</mi><mn>4</mn></msup><mo>)</mo></mrow><msub><mi>y</mi><mi>n</mi></msub><mo maxsize="260%" minsize="260%">]</mo><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Let <math id="Ch0.Sx15.p1.m1" class="ltx_Math" alttext="\xi=\Delta t\lambda" display="inline"><mrow><mi>ξ</mi><mo>=</mo><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><mi>λ</mi></mrow></mrow></math>. Then</p>
+<table id="Ch0.Ex337" class="ltx_equationgroup ltx_eqn_table">
+
+<tbody id="Ch0.Ex337X"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_align_right ltx_eqn_cell"><math id="Ch0.Ex337X.m2" class="ltx_Math" alttext="\displaystyle y_{n+1}" display="inline"><msub><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></math></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex337X.m3" class="ltx_Math" alttext="\displaystyle=y_{n}+\left(\frac{1}{6}\xi+\frac{1}{3}\xi+\frac{1}{6}\xi^{2}+%
+\frac{1}{3}\xi+\frac{1}{6}\xi^{2}+\frac{1}{12}\xi^{3}+\frac{1}{6}\xi+\frac{1}{%
+6}\xi^{2}+\frac{1}{12}\xi^{3}+\frac{1}{24}\xi^{4}\right)y_{n}" display="inline"><mrow><mi></mi><mo>=</mo><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>+</mo><mrow><mrow><mo>(</mo><mrow><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>6</mn></mfrac></mstyle><mo>⁢</mo><mi>ξ</mi></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo>⁢</mo><mi>ξ</mi></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>6</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>ξ</mi><mn>2</mn></msup></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo>⁢</mo><mi>ξ</mi></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>6</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>ξ</mi><mn>2</mn></msup></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>12</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>ξ</mi><mn>3</mn></msup></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>6</mn></mfrac></mstyle><mo>⁢</mo><mi>ξ</mi></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>6</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>ξ</mi><mn>2</mn></msup></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>12</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>ξ</mi><mn>3</mn></msup></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>24</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>ξ</mi><mn>4</mn></msup></mrow></mrow><mo>)</mo></mrow><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex337Xa"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex337Xa.m2" class="ltx_Math" alttext="\displaystyle=y_{n}+\left(\xi+\frac{1}{2}\xi^{2}+\frac{1}{6}\xi^{3}+\frac{1}{2%
+4}\xi^{4}\right)y_{n}" display="inline"><mrow><mi></mi><mo>=</mo><mrow><msub><mi>y</mi><mi>n</mi></msub><mo>+</mo><mrow><mrow><mo>(</mo><mrow><mi>ξ</mi><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>ξ</mi><mn>2</mn></msup></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>6</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>ξ</mi><mn>3</mn></msup></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>24</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>ξ</mi><mn>4</mn></msup></mrow></mrow><mo>)</mo></mrow><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+<tbody id="Ch0.Ex337Xb"><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_td ltx_eqn_cell"></td>
+<td class="ltx_td ltx_align_left ltx_eqn_cell"><math id="Ch0.Ex337Xb.m2" class="ltx_Math" alttext="\displaystyle=\left(1+\xi+\frac{1}{2}\xi^{2}+\frac{1}{6}\xi^{3}+\frac{1}{24}%
+\xi^{4}\right)y_{n}." display="inline"><mrow><mrow><mi></mi><mo>=</mo><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mi>ξ</mi><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>ξ</mi><mn>2</mn></msup></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>6</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>ξ</mi><mn>3</mn></msup></mrow><mo>+</mo><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>24</mn></mfrac></mstyle><mo>⁢</mo><msup><mi>ξ</mi><mn>4</mn></msup></mrow></mrow><mo>)</mo></mrow><mo>⁢</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Since <math id="Ch0.Sx15.p1.m2" class="ltx_Math" alttext="\lambda\leq 0" display="inline"><mrow><mi>λ</mi><mo>≤</mo><mn>0</mn></mrow></math>, <math id="Ch0.Sx15.p1.m3" class="ltx_Math" alttext="\xi\leq 0" display="inline"><mrow><mi>ξ</mi><mo>≤</mo><mn>0</mn></mrow></math>. Stability condition:</p>
+<table id="Ch0.Ex338" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex338.m1" class="ltx_Math" alttext="\left|1+\xi+\frac{1}{2}\xi^{2}+\frac{1}{6}\xi^{3}+\frac{1}{24}\xi^{4}\right|%
+\leq 1." display="block"><mrow><mrow><mrow><mo>|</mo><mrow><mn>1</mn><mo>+</mo><mi>ξ</mi><mo>+</mo><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⁢</mo><msup><mi>ξ</mi><mn>2</mn></msup></mrow><mo>+</mo><mrow><mfrac><mn>1</mn><mn>6</mn></mfrac><mo>⁢</mo><msup><mi>ξ</mi><mn>3</mn></msup></mrow><mo>+</mo><mrow><mfrac><mn>1</mn><mn>24</mn></mfrac><mo>⁢</mo><msup><mi>ξ</mi><mn>4</mn></msup></mrow></mrow><mo>|</mo></mrow><mo>≤</mo><mn>1</mn></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">By plotting this function over <math id="Ch0.Sx15.p1.m4" class="ltx_Math" alttext="[-3,0]" display="inline"><mrow><mo stretchy="false">[</mo><mrow><mo>−</mo><mn>3</mn></mrow><mo>,</mo><mn>0</mn><mo stretchy="false">]</mo></mrow></math>, we see that the scheme is
+stable when</p>
+<table id="Ch0.Ex339" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex339.m1" class="ltx_Math" alttext="\xi\geq-2.785." display="block"><mrow><mrow><mi>ξ</mi><mo>≥</mo><mrow><mo>−</mo><mn>2.785</mn></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">Replacing <math id="Ch0.Sx15.p1.m5" class="ltx_Math" alttext="\xi" display="inline"><mi>ξ</mi></math> by <math id="Ch0.Sx15.p1.m6" class="ltx_Math" alttext="\Delta t\lambda" display="inline"><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><mi>λ</mi></mrow></math>,</p>
+<table id="Ch0.Ex340" class="ltx_equation ltx_eqn_table">
+
+<tbody><tr class="ltx_equation ltx_eqn_row ltx_align_baseline">
+<td class="ltx_eqn_cell ltx_eqn_center_padleft"></td>
+<td class="ltx_eqn_cell ltx_align_center"><math id="Ch0.Ex340.m1" class="ltx_Math" alttext="\Delta t\lambda\geq-2.785,\qquad\Delta t\leq\frac{-2.785}{\lambda}." display="block"><mrow><mrow><mrow><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi><mo>⁢</mo><mi>λ</mi></mrow><mo>≥</mo><mrow><mo>−</mo><mn>2.785</mn></mrow></mrow><mo rspace="2.167em">,</mo><mrow><mrow><mi mathvariant="normal">Δ</mi><mo>⁢</mo><mi>t</mi></mrow><mo>≤</mo><mfrac><mrow><mo>−</mo><mn>2.785</mn></mrow><mi>λ</mi></mfrac></mrow></mrow><mo lspace="0em">.</mo></mrow></math></td>
+<td class="ltx_eqn_cell ltx_eqn_center_padright"></td>
+</tr></tbody>
+</table>
+<p class="ltx_p">The stability condition for the RK4 scheme, as it turns out, is not as
+strict as the one for the RK2 or FE schemes. This analysis shows that,
+in certain cases, the RK4 scheme should be able to run with a slightly
+larger time step than either the FE or the RK2 scheme, and with a
+higher order of accuracy!</p>
+</div>
+</section>
+<section id="Chx1" class="ltx_chapter">
+<h2 class="ltx_title ltx_title_chapter">References</h2>
+
+</section>
+</article>
+</div>
+<footer class="ltx_page_footer">
+<div class="ltx_page_logo">Generated  on Thu Dec  3 15:05:31 2026 by <a href="http://dlmf.nist.gov/LaTeXML/" class="ltx_LaTeXML_logo"><span style="letter-spacing:-0.2em; margin-right:0.1em;">L<span class="ltx_font_smallcaps" style="position:relative; bottom:2.2pt;">a</span>T<span class="ltx_font_smallcaps" style="font-size:120%;position:relative; bottom:-0.2ex;">e</span></span><span style="font-size:90%; position:relative; bottom:-0.2ex;">XML</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9wKExQZLWTEaOUAAAAddEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIFRoZSBHSU1Q72QlbgAAAdpJREFUKM9tkL+L2nAARz9fPZNCKFapUn8kyI0e4iRHSR1Kb8ng0lJw6FYHFwv2LwhOpcWxTjeUunYqOmqd6hEoRDhtDWdA8ApRYsSUCDHNt5ul13vz4w0vWCgUnnEc975arX6ORqN3VqtVZbfbTQC4uEHANM3jSqXymFI6yWazP2KxWAXAL9zCUa1Wy2tXVxheKA9YNoR8Pt+aTqe4FVVVvz05O6MBhqUIBGk8Hn8HAOVy+T+XLJfLS4ZhTiRJgqIoVBRFIoric47jPnmeB1mW/9rr9ZpSSn3Lsmir1fJZlqWlUonKsvwWwD8ymc/nXwVBeLjf7xEKhdBut9Hr9WgmkyGEkJwsy5eHG5vN5g0AKIoCAEgkEkin0wQAfN9/cXPdheu6P33fBwB4ngcAcByHJpPJl+fn54mD3Gg0NrquXxeLRQAAwzAYj8cwTZPwPH9/sVg8PXweDAauqqr2cDjEer1GJBLBZDJBs9mE4zjwfZ85lAGg2+06hmGgXq+j3+/DsixYlgVN03a9Xu8jgCNCyIegIAgx13Vfd7vdu+FweG8YRkjXdWy329+dTgeSJD3ieZ7RNO0VAXAPwDEAO5VKndi2fWrb9jWl9Esul6PZbDY9Go1OZ7PZ9z/lyuD3OozU2wAAAABJRU5ErkJggg==" alt="Mascot Sammy"></a>
+</div></footer>
+</div>
+</body>
+</html>
